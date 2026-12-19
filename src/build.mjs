@@ -10,7 +10,7 @@ const locales = [
     lang: 'zh-CN', label: '中文', data: zh, home: 'index.html', resume: 'resume.html', pdf: 'Bo-Yu.pdf',
     heading: '于博 Bo Yu | AI 智能体研究与工程', cvTitle: '于博 Bo Yu | 个人简历',
     description: '于博的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。',
-    navigation: '页面导航', skip: '跳到正文', degree: '人工智能硕士', cv: '查看简历',
+    navigation: '页面导航', skip: '跳到正文', degree: '人工智能硕士', cv: '查看简历', fileLabel: '简历 PDF',
     education: '教育背景', internship: '实习经历', projects: '项目经验', tabs: '切换项目',
     copy: '复制网址', play: '复制到浏览器地址栏，打开《挥金如土》。',
     tools: '简历工具', back: '返回主页', focus: '专注模式', download: '下载 PDF', skills: '核心能力'
@@ -19,7 +19,7 @@ const locales = [
     lang: 'en', label: 'English', data: en, home: 'en.html', resume: 'resume-en.html', pdf: 'Bo-Yu-EN.pdf',
     heading: 'Bo Yu | AI agent research and engineering', cvTitle: 'Bo Yu | Résumé',
     description: 'Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including a fund tracing agent at Zhejiang University.',
-    navigation: 'Sections', skip: 'Skip to content', degree: 'Master of Artificial Intelligence', cv: 'View résumé',
+    navigation: 'Sections', skip: 'Skip to content', degree: 'Master of Artificial Intelligence', cv: 'View résumé', fileLabel: 'CV (中文)',
     education: 'Education', internship: 'Research experience', projects: 'Projects', tabs: 'Choose a project',
     copy: 'Copy URL', play: 'Paste this URL into your address bar to play Word Auction.',
     tools: 'Résumé tools', back: 'Home', focus: 'Focus mode', download: 'Download PDF', skills: 'Core skills'
@@ -42,7 +42,7 @@ function language(current, style) {
 }
 
 function page(l, style, body) {
-  const version = style === 'home' ? 'holmes-two' : 'tracing'
+  const version = style === 'home' ? 'presenter-cv' : 'tracing'
   const file = l[style]
   const url = absolute(file)
   const title = style === 'home' ? l.heading : l.cvTitle
@@ -145,6 +145,7 @@ function home(l) {
     <div class="identity">
       <div class="avatar" aria-hidden="true"></div>
       <h1>${person.name}</h1>
+      <a class="cv-pdf" href="files/CV/Bo_Yu_CV.pdf" type="application/pdf" target="_blank" rel="noopener">${l.fileLabel}${more}</a>
       ${language(l, 'home')}
       <p lang="en">${person.headline}</p>
     </div>

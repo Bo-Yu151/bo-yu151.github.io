@@ -3,7 +3,7 @@
   function asset(name, ext = 'webp') {
     const path = 'media/' + name + '.' + ext
     if (name.startsWith('ward-')) return path + '?v=ward-ui'
-    if (name.startsWith('holmes-brief')) return path + '?v=sync2'
+    if (/^holmes-(brief|classic)/.test(name) && ext !== 'webp') return path + '?v=presenter'
     if (name.startsWith('muse')) return path + '?v=conversation'
     return path
   }
@@ -204,11 +204,11 @@
       label: t('侦探猫旧版画布完整讲解乔布斯卷宗', 'Full Steve Jobs briefing on the original canvas'),
       chapters: [
         [0, t('人物简介', 'Profile')],
-        [16, t('创业经历', 'Apple')],
-        [40, t('代表产品', 'Products')],
-        [47.2, t('人物关系', 'People')],
-        [56.1, t('晚年经历', 'Later years')],
-        [70, t('争议与档案', 'Sources')]
+        [15, t('创业经历', 'Apple')],
+        [37.4, t('代表产品', 'Products')],
+        [44.4, t('人物关系', 'People')],
+        [52, t('晚年经历', 'Later years')],
+        [64.4, t('争议与档案', 'Sources')]
       ]
     },
     {
@@ -217,8 +217,8 @@
       label: t('侦探猫新版讲解乔布斯卷宗与卡片追问', 'Steve Jobs briefing and a follow-up on Wozniak’s card'),
       chapters: [
         [0, t('人物简介', 'Profile')],
-        [13, t('事件时间线', 'Timeline')],
-        [42.8, t('卡片追问', 'Follow-up')]
+        [12.5, t('事件时间线', 'Timeline')],
+        [43.8, t('卡片追问', 'Follow-up')]
       ]
     }
   ])

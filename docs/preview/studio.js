@@ -85,7 +85,7 @@ function select(key) {
     pause()
     mark(choices, i)
     const [label, file, description, isVideo] = reels[i]
-    const asset = ext => '../media/' + file + ext + (file === 'holmes-brief' ? '?v=sync2' : file === 'muse' ? '?v=conversation' : '')
+    const asset = ext => '../media/' + file + ext + (key === 'holmes' && ext === '.mp4' ? '?v=presenter' : file === 'muse' ? '?v=conversation' : '')
     const cover = document.createElement(isVideo ? 'button' : 'a')
     const img = new Image()
     img.src = asset('.webp')

@@ -26,6 +26,8 @@ a:focus-visible,.project:focus-visible:not(:target) {outline:2px solid var(--cya
 aside {position:fixed;inset:0 auto 0 0;width:var(--rail);border-right:1px solid var(--rule);background:rgba(18,18,20,.92);padding:40px 28px;display:flex;flex-direction:column;overflow-y:auto}
 .identity {text-align:center}
 .identity .language {position:absolute;top:14px;right:16px}
+.cv-pdf {position:absolute;top:14px;left:16px;display:inline-flex;align-items:center;gap:4px;padding:6px 0;font:500 12px/1.5 var(--mono);color:var(--text);white-space:nowrap}
+.cv-pdf:hover {color:var(--green)}
 .identity .language button {padding:6px 9px;min-width:0;border-radius:10px;color:var(--text);font-size:12px;border-color:rgb(255 255 255 / 12%)}
 .identity .language button:hover {color:var(--green);border-color:var(--outline)}
 .avatar {position:relative;width:88px;height:88px;margin:0 auto 20px}
@@ -135,7 +137,8 @@ footer a:hover {color:var(--green)}
 @media (max-width:900px) {
   aside {position:static;padding:28px 20px;width:auto;overflow:visible;border-right:none;border-bottom:1px solid var(--rule);display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
   .identity {display:contents}
-  .identity .language {position:static;margin-left:auto}
+  .cv-pdf {position:static;margin-left:auto}
+  .identity .language {position:static}
   .avatar {width:56px;height:56px;margin:0}
   h1 {font-size:20px}
   .identity p {width:100%;margin:0;text-align:left}
@@ -154,6 +157,7 @@ footer a:hover {color:var(--green)}
 }
 @media (max-width:345px) {
   main,aside {padding-inline:12px}
+  aside {gap:10px}
   .intro,.project-content {padding-inline:20px}
   nav a {padding-inline:4px;gap:4px;font-size:11px}
 }

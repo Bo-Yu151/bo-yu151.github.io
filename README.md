@@ -1,6 +1,6 @@
 # 于博 · Bo Yu
 
-[个人主页](https://bo-yu151.github.io/) · [在线简历](https://bo-yu151.github.io/resume.html) · [PDF](https://bo-yu151.github.io/output/pdf/Bo-Yu.pdf)
+[个人主页](https://bo-yu151.github.io/) · [在线简历](https://bo-yu151.github.io/resume.html) · [一页简历 PDF](https://bo-yu151.github.io/files/CV/Bo_Yu_CV.pdf) · [详细版 PDF](https://bo-yu151.github.io/output/pdf/Bo-Yu.pdf)
 
 [English homepage](https://bo-yu151.github.io/en.html) · [Résumé](https://bo-yu151.github.io/resume-en.html) · [PDF](https://bo-yu151.github.io/output/pdf/Bo-Yu-EN.pdf)
 
@@ -18,7 +18,7 @@ GitHub Pages 从 `main` 分支的 `docs/` 目录发布纯静态页面。页面�
 主页的交互在 `docs/demos.js` 和 `docs/demos.css` 中，公开截图和录屏在 `docs/media/`。更换视频后要同步更新章节时间、封面和两种语言的说明。截图和录屏保留产品原始界面。浏览器在访客选择章节或播放时才请求视频，切换项目会暂停播放。
 
 - 牧羊犬的实战片段剪自同一局，战术机库和四局推演分别展示预演与独立模拟结果。
-- Holmes 先展示深色旧版画布的完整讲解，再提供新版卡片追问演示和五张界面截图。两段视频保留各自的中文配音，中文字幕按语音分句显示，英文站默认启用同名 `.en.vtt` 字幕。更新录屏时按实际显示时间保留上一帧，尤其要检查停顿处的字幕、画面和讲解是否同步。
+- Holmes 先展示深色旧版画布的完整讲解，再提供新版卡片追问演示和五张界面截图。两段视频均使用 MiniMax 男主持人配音，中文字幕按语音分句显示，英文站默认启用同名 `.en.vtt` 字幕。更新录屏时按实际显示时间保留上一帧，尤其要检查停顿处的字幕、画面和讲解是否同步。
 - 接龙拍卖场展示《挥金如土》的正式网址 `https://holmesagent.com/`，可复制到浏览器地址栏打开。游戏服务器会拒绝从其他站点直接跳转。配有 9 张原版截图，其中接词、估价、拍卖记录和结算来自同一场五轮单人挑战。
 - 安全智能体词鉴 WARD 的独立子页使用 `#ward`，与接龙拍卖场共用主标签。6 张新版值班室截图展示示例词库、人工决定、巡检与模拟服务告警，不连接实际管理后台。
 - Muse 只展示黑胶点唱机。42 秒录屏来自同一次三轮交互，使用示例曲库，智能体实际选曲，播放使用占位音频，成片静音并压缩了等待时间。主页展示完整视频及两张可放大的截图。更换录屏时同步更新主页和交互作品预览。
