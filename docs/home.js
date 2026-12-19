@@ -2,10 +2,17 @@ const navLinks = [...document.querySelectorAll('nav a')]
 const sections = navLinks.map(a => document.querySelector(a.hash))
 const tabs = [...document.querySelectorAll('.tabs a')]
 const panels = tabs.map(a => document.querySelector(a.hash))
+const languageLinks = document.querySelectorAll('.language a')
 
 function markSection() {
-  const line = innerHeight * .5
+  const line = innerHeight * .34
   const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= line)
+  // Scrolling to a section can leave the URL at an earlier anchor.
+  let hash = navLinks[current]?.hash || location.hash
+  if (hash === '#projects') hash = tabs[panels.findIndex(panel => !panel.hidden)]?.hash || hash
+  for (const link of languageLinks) {
+    if (link.hash !== hash) link.hash = hash
+  }
   navLinks.forEach((a, i) => {
     if (i === current) a.setAttribute('aria-current', 'location')
     else a.removeAttribute('aria-current')
@@ -53,6 +60,7 @@ function syncHash() {
   const i = tabs.findIndex(a => a.hash === location.hash)
   if (i !== -1) select(i)
   else if (!location.hash || location.hash === '#projects') select(0)
+  else markSection()
 }
 
 select(0)
@@ -109,7 +117,23 @@ function erase() {
     timer = setTimeout(type, 400)
   }
 }
+// Keep the sections below the typewriter still as sentences wrap and erase.
+function reserveSpace() {
+  typing.style.minHeight = ''
+  if (!motion.matches) return
+  const measure = typing.cloneNode(false)
+  measure.style.cssText = 'position:absolute;visibility:hidden;width:' + typing.offsetWidth + 'px'
+  typing.after(measure)
+  const heights = sentences.map(parts => {
+    measure.textContent = parts.map(([, text]) => text).join('')
+    return measure.offsetHeight
+  })
+  measure.remove()
+  typing.style.minHeight = Math.max(...heights) + 'px'
+}
+window.addEventListener('resize', reserveSpace)
 function play() {
+  reserveSpace()
   clearTimeout(timer)
   line = count = 0
   if (motion.matches) {

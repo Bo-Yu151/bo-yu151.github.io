@@ -1,4 +1,5 @@
 (() => {
+  const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh
   const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext + (name === 'muse' ? '?v=vinyl' : '')
 
   function node(tag, className, text) {
@@ -42,20 +43,22 @@
   const viewer = node('div', 'demo-viewport')
   const toolbar = node('div', 'demo-toolbar')
   const caption = node('span')
+  caption.id = 'demo-caption'
+  dialog.setAttribute('aria-labelledby', caption.id)
   function fit() {
     viewer.classList.remove('actual')
-    size.textContent = '原始大小'
+    size.textContent = t('原始大小', 'Actual size')
     viewer.scrollTo(0, 0)
   }
-  const size = button('原始大小', () => {
+  const size = button(t('原始大小', 'Actual size'), () => {
     if (viewer.classList.contains('actual')) return fit()
     viewer.classList.add('actual')
-    size.textContent = '适应窗口'
+    size.textContent = t('适应窗口', 'Fit to window')
     viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2
     viewer.scrollTop = (viewer.scrollHeight - viewer.clientHeight) / 2
   })
   viewer.append(zoom)
-  toolbar.append(caption, size, button('关闭', () => dialog.close()))
+  toolbar.append(caption, size, button(t('关闭', 'Close'), () => dialog.close()))
   dialog.append(toolbar, viewer)
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
   document.body.append(dialog)
@@ -73,8 +76,8 @@
     image.alt = description
     image.loading = 'lazy'
     const open = button('', () => expandImage(image.src, description), 'demo-still')
-    open.setAttribute('aria-label', '放大查看' + description)
-    open.append(image, node('span', 'demo-expand', '放大 ↗'))
+    open.setAttribute('aria-label', t('放大查看', 'Enlarge ') + description)
+    open.append(image, node('span', 'demo-expand', t('放大 ↗', 'Zoom ↗')))
     stage.replaceChildren(open)
   }
 
@@ -84,7 +87,7 @@
     video.preload = 'none'
     video.setAttribute('aria-label', label)
     const cover = button('', () => jump(0), 'demo-cover')
-    cover.setAttribute('aria-label', '播放' + label)
+    cover.setAttribute('aria-label', t('播放', 'Play ') + label)
     const poster = node('img')
     poster.alt = ''
     poster.loading = 'lazy'
@@ -103,7 +106,7 @@
       video.currentTime = chapters[i][0] + 0.08
       video.play().catch(error => {
         if (error.name === 'AbortError' || !video.isConnected) return
-        const link = node('a', 'demo-fallback', '打开原视频 ↗')
+        const link = node('a', 'demo-fallback', t('打开原视频 ↗', 'Open video ↗'))
         link.href = video.src
         stage.replaceChildren(link)
       })
@@ -151,27 +154,27 @@
   }
 
   gallery('holmes', [
-    ['调查入口', 'holmes-entry', '侦探猫的调查输入框', '输入“调查乔布斯”，从人物的生平、合作关系和作品三个方向整理线索。点「人物卷宗」看调查结果。'],
-    ['人物卷宗', 'holmes-case', '乔布斯人物卷宗全图', '人物卡放在画布中央。左侧是合作伙伴和家人，右侧是关键事件，底部的年份串起了整个调查。'],
-    ['人物关系', 'holmes-people', '人物关系图的分镜讲解', '切到讲解模式，镜头停在乔布斯与沃兹尼亚克等人的连线上。字幕和下面的进度点对应同一段讲解。'],
-    ['事件时间线', 'holmes-timeline', '按时间排列的事件卡片', '时间线把散落的事件排到同一根轴上。沿年份定位到一张卡片，就能把当年的产品和公司变化放在一起读。'],
-    ['行情调查', 'holmes-stock', '伊顿公司的历史行情快照', '换一个调查对象，先从伊顿公司的历史行情中选一段波动，再对照同期财报与新闻。图中为存档数据。']
-  ], '从一个问题到一份卷宗', '界面实拍 · 5 个视图')
+    [t('调查入口', 'Search'), 'holmes-entry', t('侦探猫的调查输入框', 'Research prompt in the detective cat interface'), t('输入“调查乔布斯”，从人物的生平、合作关系和作品三个方向整理线索。点「人物卷宗」看调查结果。', '“Research Steve Jobs” opens three lines of inquiry into his life, collaborators and work. Choose Dossier to see the results.')],
+    [t('人物卷宗', 'Dossier'), 'holmes-case', t('乔布斯人物卷宗全图', 'Full dossier on Steve Jobs'), t('人物卡放在画布中央。左侧是合作伙伴和家人，右侧是关键事件，底部的年份串起了整个调查。', 'Jobs sits at the center of the canvas. Family and colleagues are on the left, key events on the right. The years along the bottom connect the investigation.')],
+    [t('人物关系', 'People'), 'holmes-people', t('人物关系图的分镜讲解', 'Guided view of relationships in the dossier'), t('切到讲解模式，镜头停在乔布斯与沃兹尼亚克等人的连线上。字幕和下面的进度点对应同一段讲解。', 'The guided view pauses on connections between Jobs, Steve Wozniak and others. The subtitles and progress markers follow the same narration.')],
+    [t('事件时间线', 'Timeline'), 'holmes-timeline', t('按时间排列的事件卡片', 'Event cards in chronological order'), t('时间线把散落的事件排到同一根轴上。沿年份定位到一张卡片，就能把当年的产品和公司变化放在一起读。', 'The timeline puts events on a shared axis. Pick a year to see how product releases lined up with changes at the company.')],
+    [t('行情调查', 'Markets'), 'holmes-stock', t('伊顿公司的历史行情快照', 'Archived price chart for Eaton'), t('换一个调查对象，先从伊顿公司的历史行情中选一段波动，再对照同期财报与新闻。图中为存档数据。', 'A separate case starts with a move in Eaton’s share price. Compare the selected period with earnings reports and news from the same dates. This view uses archived data.')]
+  ], t('从一个问题到一份卷宗', 'From question to dossier'), t('界面实拍 · 5 个视图', '5 screenshots · Chinese interface'))
 
   function muse() {
-    const {stage, controls} = mount('muse', 'Muse 黑胶点唱机使用演示')
+    const {stage, controls} = mount('muse', t('Muse 黑胶点唱机使用演示', 'Muse record player demo'))
     const chapters = [
-      [0, '选择歌单', '打开歌单，选中「黄昏散步」，点击「播放整个清单」，把六首歌加入播放队列。'],
-      [6, '取碟落针', '唱片环转到《落日航线》，机械臂取出唱片、翻转并放上转盘。唱针落下后，小臂接着整理后面的唱片。'],
-      [15.8, '播放换碟', '拖动进度条，再点下一首。曲目切到《微光》，机械臂收回上一张唱片，换上新碟。']
+      [0, t('选择歌单', 'Playlist'), t('打开歌单，选中「黄昏散步」，点击「播放整个清单」，把六首歌加入播放队列。', 'Open “Evening Walk” and select Play All to add six songs to the queue.')],
+      [6, t('取碟落针', 'Pickup'), t('唱片环转到《落日航线》，机械臂取出唱片、翻转并放上转盘。唱针落下后，小臂接着整理后面的唱片。', 'The carousel turns to “Sunset Route.” The arm picks up the record, flips it and sets it on the turntable. As the needle drops, the smaller arm sorts the next records.')],
+      [15.8, t('播放换碟', 'Next track'), t('拖动进度条，再点下一首。曲目切到《微光》，机械臂收回上一张唱片，换上新碟。', 'Scrub through the song, then skip to “Glimmer.” The arm puts the previous record away and loads the next one.')]
     ]
     const description = node('div', 'demo-copy')
-    const list = watch(stage, 'muse', 'Muse 黑胶点唱机，从选择歌单到机械臂换碟，静音录屏',
+    const list = watch(stage, 'muse', t('Muse 黑胶点唱机，从选择歌单到机械臂换碟，静音录屏', 'Silent recording of Muse, from choosing a playlist to changing a record'),
       chapters, i => { description.textContent = chapters[i][2] })
     const shots = node('div', 'muse-shots')
     for (const [name, label, alt] of [
-      ['muse-playlist', '歌单', '「黄昏散步」歌单与曲目列表'],
-      ['muse-pickup', '取碟', '机械臂从唱片环取出《落日航线》']
+      ['muse-playlist', t('歌单', 'Playlist'), t('「黄昏散步」歌单与曲目列表', 'The Evening Walk playlist and its six tracks')],
+      ['muse-pickup', t('取碟', 'Pickup'), t('机械臂从唱片环取出《落日航线》', 'The arm lifts Sunset Route from the carousel')]
     ]) {
       const image = node('img')
       image.loading = 'lazy'
@@ -181,44 +184,44 @@
         stage.querySelector('video')?.pause()
         expandImage(image.src, alt)
       })
-      open.setAttribute('aria-label', '放大查看' + label)
+      open.setAttribute('aria-label', t('放大查看', 'Enlarge ') + label)
       open.append(image, node('span', '', label + ' ↗'))
       shots.append(open)
     }
-    controls.append(node('div', 'demo-meta', '操作录屏 · 26 秒 · 静音 · 示例曲库'),
-      node('h4', '', '从歌单到唱盘'), list, description, shots)
+    controls.append(node('div', 'demo-meta', t('操作录屏 · 26 秒 · 静音 · 示例曲库', '26 s · Silent · Sample library')),
+      node('h4', '', t('从歌单到唱盘', 'From playlist to turntable')), list, description, shots)
   }
   muse()
 
   function shepherd() {
-    const {stage, controls} = mount('shepherd', '牧羊犬实战与推演')
+    const {stage, controls} = mount('shepherd', t('牧羊犬实战与推演', 'Shepherd gameplay and simulations'))
     const clips = [
       {
-        file:'battle', title:'把这一局交给牧羊犬', meta:'实战节选 · 57 秒 · 加速静音',
+        file:'battle', title:t('把这一局交给牧羊犬', 'Shepherd plays a match'), meta:t('实战节选 · 57 秒 · 加速静音', '57 s · Sped up · Silent'),
         chapters:[
-          [0, '基地建设', '基地车展开后，牧羊犬先建磁能反应炉，再放下兵营。留意右侧生产栏里移动的光标。'],
-          [10, '步兵集结', '动员兵陆续走出兵营。作战光标把他们编到一起，基地光标同时继续安排生产。'],
-          [20, '遇袭回防', '敌方车辆逼近基地，牧羊犬一边放置哨戒炮，一边调回部队反击。'],
-          [30, '装甲出发', '镜头跟随坦克和防空履带车向前方集结点移动。顶部状态栏实时报告已有多少单位到位。'],
-          [38, '正面交火', '顶部状态切到「第 1 波统一进攻」。坦克在前方交火，V3 火箭发射车从后方支援。'],
-          [51, '基地反击', '第一波损失过大，牧羊犬下令重整。镜头回到基地，剩余部队正在反击来袭的灰熊坦克。']
+          [0, t('基地建设', 'Build'), t('基地车展开后，牧羊犬先建磁能反应炉，再放下兵营。留意右侧生产栏里移动的光标。', 'Once the construction vehicle deploys, Shepherd builds a Tesla reactor and then a barracks. Watch the cursor in the production panel on the right.')],
+          [10, t('步兵集结', 'Rally'), t('动员兵陆续走出兵营。作战光标把他们编到一起，基地光标同时继续安排生产。', 'Conscripts file out of the barracks. One cursor groups them into a squad while the other keeps production going at the base.')],
+          [20, t('遇袭回防', 'Defend'), t('敌方车辆逼近基地，牧羊犬一边放置哨戒炮，一边调回部队反击。', 'Enemy vehicles approach. Shepherd places a sentry gun and calls troops back to counterattack.')],
+          [30, t('装甲出发', 'Advance'), t('镜头跟随坦克和防空履带车向前方集结点移动。顶部状态栏实时报告已有多少单位到位。', 'Follow the tanks and flak tracks to the rally point. The status bar shows how many units have arrived.')],
+          [38, t('正面交火', 'Engage'), t('顶部状态切到「第 1 波统一进攻」。坦克在前方交火，V3 火箭发射车从后方支援。', 'The first coordinated attack begins. Tanks engage at the front while V3 rocket launchers fire from behind the line.')],
+          [51, t('基地反击', 'Regroup'), t('第一波损失过大，牧羊犬下令重整。镜头回到基地，剩余部队正在反击来袭的灰熊坦克。', 'After heavy losses, Shepherd orders the first wave to regroup. Back at base, the remaining troops fight off incoming Grizzly tanks.')]
         ]
       },
       {
-        file:'shepherd', title:'开打之前，先看它怎么理解', meta:'机库预演 · 18 秒 · 无声',
+        file:'shepherd', title:t('开打之前，先看它怎么理解', 'How Shepherd reads the plan'), meta:t('机库预演 · 18 秒 · 无声', '18 s · Hangar preview · Silent'),
         chapters:[
-          [0, '开局', '先派一只警犬探路。左侧沙盘演示行动方向，右侧高亮的是战术板中对应的规则。'],
-          [3.2, '主攻', '步兵、坦克和步兵车凑齐后编队出发。若编队剩余兵力不足四成，就撤回基地。'],
-          [13.3, '遇袭', '部队在外时，基地突然遭到攻击。战术板切到「遇袭」，主力部队转身回防。']
+          [0, t('开局', 'Opening'), t('先派一只警犬探路。左侧沙盘演示行动方向，右侧高亮的是战术板中对应的规则。', 'A dog scouts ahead. The map on the left shows its route while the tactics board highlights the matching rule on the right.')],
+          [3.2, t('主攻', 'Attack'), t('步兵、坦克和步兵车凑齐后编队出发。若编队剩余兵力不足四成，就撤回基地。', 'Infantry, tanks and transports move out together. The group retreats if its remaining strength drops below 40%.')],
+          [13.3, t('遇袭', 'Under fire'), t('部队在外时，基地突然遭到攻击。战术板切到「遇袭」，主力部队转身回防。', 'With the army away, the base comes under attack. The board switches to its defensive rule and the main force turns back.')]
         ]
       }
     ]
     const shots = [
-      ['推演中', 'shepherd-live', '全息作战室同时推演的四局', '同一张战术板分别在双人图、四人图上对战简单电脑。下方显示每局的游戏时间与双方部队价值。'],
-      ['四局结果', 'shepherd-summary', '四局推演的汇总与战术复盘', '本次推演 2 胜、1 负，另 1 局到 12 分钟时仍未决出胜负。那一局资产领先，却没能结束战斗。'],
-      ['败局回放', 'shepherd-replay', '第四局的沙盘回放', '选中输掉的第 4 局，回到第一次丢建筑前后，看看进攻部队和基地守军分别在什么位置。']
+      [t('推演中', 'In progress'), 'shepherd-live', t('全息作战室同时推演的四局', 'Four simulations running in the war room'), t('同一张战术板分别在双人图、四人图上对战简单电脑。下方显示每局的游戏时间与双方部队价值。', 'The same tactic faces an easy opponent on two- and four-player maps. Each panel tracks game time and the value of both armies.')],
+      [t('四局结果', 'Results'), 'shepherd-summary', t('四局推演的汇总与战术复盘', 'Results and tactical review for four matches'), t('本次推演 2 胜、1 负，另 1 局到 12 分钟时仍未决出胜负。那一局资产领先，却没能结束战斗。', 'Two wins and one loss. One match was still undecided at 12 minutes despite a lead in asset value.')],
+      [t('败局回放', 'Replay'), 'shepherd-replay', t('第四局的沙盘回放', 'Tactical map replay of game four'), t('选中输掉的第 4 局，回到第一次丢建筑前后，看看进攻部队和基地守军分别在什么位置。', 'In the loss in game four, rewind to the first building lost. Compare the positions of the attacking force and the defenders back at base.')]
     ]
-    const modes = choices(['实战录像','机库预演','四局推演'], select, 'demo-modes')
+    const modes = choices([t('实战录像', 'Match'),t('机库预演', 'Hangar'),t('四局推演', 'Simulations')], select, 'demo-modes')
     const meta = node('div', 'demo-meta')
     const title = node('h4')
     const content = node('div')
@@ -235,8 +238,8 @@
         content.replaceChildren(watch(stage, clip.file, clip.title, clip.chapters,
           k => { description.textContent = clip.chapters[k][2] }))
       } else {
-        meta.textContent = '作战室实拍 · 另一次独立推演'
-        title.textContent = '同一套打法，四局走向'
+        meta.textContent = t('作战室实拍 · 另一次独立推演', 'War room · Separate simulation')
+        title.textContent = t('同一套打法，四局走向', 'One plan, four games')
         const picker = choices(shots.map(s => s[0]), show)
         content.replaceChildren(picker.group)
         function show(k) {
@@ -253,17 +256,17 @@
   shepherd()
 
   function auctionGallery() {
-    const {stage, controls} = mount('word-auction', '《挥金如土》游戏截图')
+    const {stage, controls} = mount('word-auction', t('《挥金如土》游戏截图', 'Word Auction screenshots'))
     const screens = [
-      ['游戏首页', 'auction', '《挥金如土》主界面'],
-      ['接龙规则', 'auction-guide', '词尾的读音决定下一手能接什么，声调不限。'],
-      ['玩法选择', 'auction-modes', '可以挑战人机、同屏轮流出词，或和朋友开线上房间。'],
-      ['开局设置', 'auction-setup', '单人挑战，标准难度，每人 5 轮，每手 30 秒。'],
-      ['接词输入', 'auction-turn', '对手出了「鸡腿」，用同音的「推」接出「推土机」。'],
-      ['拍品估价', 'auction-price', '这一手「推土机」的游戏估价为 50 万，计入本局总价。'],
-      ['拍卖记录', 'auction-ledger', '左侧汇总双方的拍品和总价，右侧按出手顺序记录每笔成交。'],
-      ['胜负结算', 'auction-result', '五轮结束，按总价判定胜负，并列出本局新解锁的成就。'],
-      ['常客名录', 'auction-guests', '每位常客有自己的偏好，到场时会影响不同类别拍品的估价。']
+      [t('游戏首页', 'Home'), 'auction', t('《挥金如土》主界面', 'Word Auction main menu')],
+      [t('接龙规则', 'Rules'), 'auction-guide', t('词尾的读音决定下一手能接什么，声调不限。', 'The last syllable of a Chinese word sets the first syllable of the next entry. Tones can differ.')],
+      [t('玩法选择', 'Modes'), 'auction-modes', t('可以挑战人机、同屏轮流出词，或和朋友开线上房间。', 'Play against the computer, take turns on one screen or open a private room online.')],
+      [t('开局设置', 'Setup'), 'auction-setup', t('单人挑战，标准难度，每人 5 轮，每手 30 秒。', 'Solo challenge on standard difficulty. Each player has five turns and 30 seconds per move.')],
+      [t('接词输入', 'Word entry'), 'auction-turn', t('对手出了「鸡腿」，用同音的「推」接出「推土机」。', 'The opponent plays “jītuǐ” (chicken leg). Reply with “tuītǔjī” (bulldozer), matching the syllable “tui” across tones.')],
+      [t('拍品估价', 'Valuation'), 'auction-price', t('这一手「推土机」的游戏估价为 50 万，计入本局总价。', 'The model values the bulldozer at 500,000 in game currency and adds it to the running total.')],
+      [t('拍卖记录', 'Ledger'), 'auction-ledger', t('左侧汇总双方的拍品和总价，右侧按出手顺序记录每笔成交。', 'The left panel shows each player’s items and total. The right lists sales in the order they happened.')],
+      [t('胜负结算', 'Results'), 'auction-result', t('五轮结束，按总价判定胜负，并列出本局新解锁的成就。', 'After five rounds, total value determines the winner. Newly unlocked achievements appear alongside the result.')],
+      [t('常客名录', 'Regulars'), 'auction-guests', t('每位常客有自己的偏好，到场时会影响不同类别拍品的估价。', 'Each returning guest has preferences that change the prices of certain categories of items.')]
     ]
     const label = node('div', 'demo-meta')
     const detail = node('div', 'demo-copy')
@@ -284,7 +287,7 @@
       const [title, file, text] = screens[i]
       picker.mark(i)
       still(stage, file, title + ' · ' + text)
-      label.textContent = '《挥金如土》实拍 · ' + title
+      label.textContent = t('《挥金如土》实拍 · ', 'Word Auction · ') + title
       detail.textContent = text
     }
     select(5)

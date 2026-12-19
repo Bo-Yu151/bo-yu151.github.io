@@ -4,68 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>于博 Bo Yu | AI 智能体研究与工程</title>
-  <meta name="description" content="于博 Bo Yu 的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
-  <meta name="theme-color" content="#101012">
+  <meta name="description" content="于博的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
+  <meta name="theme-color" content="#121516">
   <link rel="canonical" href="https://bo-yu151.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bo-yu151.github.io/">
+  <link rel="alternate" hreflang="en" href="https://bo-yu151.github.io/en.html">
   <meta property="og:title" content="于博 Bo Yu | AI 智能体研究与工程">
-  <meta property="og:description" content="于博 Bo Yu 的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
+  <meta property="og:description" content="于博的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="home.css?v=portrait">
-  <script src="home.js" defer></script>
-  <link rel="stylesheet" href="game-address.css">
-  <script src="game-address.js" defer></script>
-  <link rel="stylesheet" href="demos.css?v=address">
-  <script src="demos.js?v=address" defer></script>
+  <link rel="stylesheet" href="home.css?v=bilingual">
+  <script src="home.js?v=bilingual" defer></script>
+  <link rel="stylesheet" href="game-address.css?v=bilingual">
+  <script src="game-address.js?v=bilingual" defer></script>
+  <link rel="stylesheet" href="demos.css?v=bilingual">
+  <script src="demos.js?v=bilingual" defer></script>
 </head>
 <body>
-
   <a class="skip" href="#main">跳到正文</a>
   <aside>
     <div class="identity">
-      <div class="avatar" aria-hidden="true"></div>
-      <h1>于博</h1>
-      <p lang="en">LLM Agent Harness｜Environment｜Evaluation｜Agent Memory</p>
+      <img class="avatar" src="avatar.jpg" width="80" height="80" alt="">
+      <div class="language"><span aria-current="true">中文</span><a lang="en" hreflang="en" href="en.html" aria-label="Switch to English">EN</a></div>
+      <h1>于博 <span lang="en">Bo Yu</span></h1>
+      <p>人工智能硕士<br>莫纳什大学</p>
     </div>
-    <dl>
-      <div><dt>name</dt><dd lang="en">Bo Yu</dd></div>
-      <div><dt>degree</dt><dd>人工智能硕士</dd></div>
-      <div><dt>school</dt><dd>莫纳什大学</dd></div>
-      <div><dt>github</dt><dd><a href="https://github.com/Bo-Yu151">Bo-Yu151<span aria-hidden="true"> ↗</span></a></dd></div>
-    </dl>
-    <nav aria-label="页面导航" lang="en">
-      <a href="#education">education</a>
-      <a href="#internship">internship</a>
-      <a href="#projects">projects</a>
+    <nav aria-label="页面导航">
+      <a href="#education">教育背景</a>
+      <a href="#internship">实习经历</a>
+      <a href="#projects">项目经验</a>
     </nav>
-    <a href="resume.html" class="resume-link" lang="en"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
-  <path d="M3 1.5h6.5L14 6v10.5H3zM9 1.5v5h5M5.5 10h6M5.5 13H11"/>
-</svg>View Resume</a>
+    <div class="links">
+      <a href="resume.html" class="resume-link">查看简历<span aria-hidden="true"> ↗</span></a>
+      <a href="https://github.com/Bo-Yu151">GitHub<span aria-hidden="true"> ↗</span></a>
+    </div>
   </aside>
   <main id="main">
-    <div class="intro panel" lang="en">
-      <div class="command"><span>~</span> $ cat welcome.md</div>
-      <div class="greeting" aria-hidden="true"><span class="plain">Hi, I'm </span><span class="keyword">Bo Yu</span><span class="plain">.</span></div>
-      <script type="application/json" id="lines">[[["plain","Hi, I'm "],["keyword","Bo Yu"],["plain","."]],[["string","I build agents"],["plain"," that can "],["function","listen, act and learn"],["plain","."]],[["function","One question"],["plain"," I keep asking is how to verify an agent’s work."]],[["keyword","A trace"],["plain"," tells me what it tried. "],["string","The world"],["plain"," tells me what changed."]]]</script>
-      <ul class="about"><li>Learning — I reproduce the baseline, then investigate where it fails. A small transfer below a tracing threshold led me to explore multiple paths through a transaction graph.</li>
-<li>Engineering — I build agents for desktops, games and web research. I trace each request from the first tool call to the change I can observe on screen or in a game replay.</li></ul>
-      <ul class="chips" lang="en"><li>Agent Harness / Runtime</li><li>Multimodal Interaction</li><li>Interactive Environments</li><li>Trajectory Evaluation</li><li>Memory & Adaptation</li></ul>
+    <div class="intro">
+      <div class="greeting" aria-hidden="true"><span class="plain">你好，我是</span><span class="keyword">于博</span><span class="plain">。</span></div>
+      <script type="application/json" id="lines">[[["plain","你好，我是"],["keyword","于博"],["plain","。"]],[["plain","我在做能"],["keyword","听懂、行动和学习"],["plain","的智能体。"]],[["plain","怎么验证智能体"],["keyword","做成了什么"],["plain","？"]],[["plain","我看执行轨迹，也看"],["keyword","环境里发生的变化"],["plain","。"]]]</script>
+      <ul class="about"><li><strong>研究</strong> 复现链上资金追踪算法时，我发现一笔低于阈值的小额转账，会让后面整条路径从结果里消失。这让我开始研究，智能体能否沿着多条线索继续追查。</li>
+<li><strong>工程</strong> 我给桌面、游戏和网页调研做智能体。每次拿到一条指令，我都想知道它调用了哪些工具，最后又能从屏幕、对局回放或原始报道里核实什么。</li></ul>
+      <ul class="chips"><li>智能体运行时</li><li>多模态交互</li><li>交互环境</li><li>轨迹评测</li><li>记忆与适应</li></ul>
     </div>
     <section id="education" aria-labelledby="title-education">
-    <div class="label" lang="en">education</div><h2 id="title-education">教育背景</h2>
-    <article class="entry panel">
+    <h2 id="title-education">教育背景</h2>
+    <article class="entry">
     <header><div><h3>莫纳什大学</h3><p>人工智能专业 · 硕士研究生</p></div><span class="dates">2025.02 - 2026.12</span></header>
 
   </article>
-<article class="entry panel">
+<article class="entry">
     <header><div><h3>曼彻斯特大学</h3><p>计算机科学专业 · 学士学位</p></div><span class="dates">2021.09 - 2024.07</span></header>
 
   </article>
   </section>
     <section id="internship" aria-labelledby="title-internship">
-    <div class="label" lang="en">internship</div><h2 id="title-internship">实习经历</h2>
-    <article class="entry panel">
+    <h2 id="title-internship">实习经历</h2>
+    <article class="entry">
     <header><div><h3>浙江大学 Blockchain 实验室</h3><p>研究助理（实习） · XBlockFlow 项目负责人</p></div><span class="dates">2025.12 - 至今</span></header>
     <ul class="points"><li><strong>链上资金追踪与研究立项</strong> 参与链上智能体研发、研究数据构建与模型训练，使用 vLLM 部署本地推理服务。在复现 XBlockFlow 时发现，资金拆分后，按单一转出比例剪枝会同时漏掉小额中转地址和整条下游路径。针对追踪结果对阈值敏感的问题，自主提出并立项多分支调查智能体，主导算法设计、系统开发与实验评估。将路径探索与可疑账户判定解耦，分别验证关键路径能否被找到，以及沿途账户是否有足够证据进入调查名单。</li>
 <li><strong>LLM 规划与多轮补查</strong> 围绕同一案件组织账户查询、路径采样与多跳追踪。LLM 先根据起点和案件摘要规划工具调用，执行器将每轮新增观测、跟进账户和交易路径写入工作区。为避免模型过早结束调查，单独记录已经到达但尚未展开的边界账户，将规则触发的补查动作与模型审查累计证据后提出的动作合并、去重并校验可执行性。没有后续动作、没有新增观测或调用预算耗尽时停止，保留每轮的起点、跟进账户、实际到达账户与停止原因。复核时可以区分某条路径从未展开，还是已经到达却在后续筛选时被排除。</li>
@@ -73,24 +69,37 @@
   </article>
   </section>
     <section id="projects" aria-labelledby="title-projects">
-    <div class="label" lang="en">projects</div><h2 id="title-projects">项目经验</h2>
+    <h2 id="title-projects">项目经验</h2>
 
   <div class="tabs" aria-label="切换项目">
-    <a href="#edith" id="tab-edith">伊迪丝</a>
+    <a href="#xblockflow" id="tab-xblockflow">XBlockFlow</a>
+<a href="#edith" id="tab-edith">伊迪丝</a>
 <a href="#shepherd" id="tab-shepherd">牧羊犬</a>
 <a href="#holmes" id="tab-holmes">Holmes</a>
-<a href="#xblockflow" id="tab-xblockflow">XBlockFlow</a>
 <a href="#subconscious-ai" id="tab-subconscious-ai">潜意识 AI</a>
 <a href="#touditai" id="tab-touditai">投递台</a>
 <a href="#word-auction" id="tab-word-auction">接龙拍卖场</a>
 <a href="#muse" id="tab-muse">Muse</a>
   </div>
-  <article class="project panel" id="edith">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/edith</span>
-    </header>
+  <article class="project" id="xblockflow">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#edith">伊迪丝 — Windows 桌面语音智能体</a></h3><ul class="chips" lang="en"><li>Voice Runtime</li><li>MCP</li><li>Agent Harness</li><li>Skills</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#xblockflow">XBlockFlow <span>链上资金追踪与多分支调查 Agent</span></a></h3>
+        <ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul>
+      </div>
+      <p>针对资金追踪中“漏掉中间一跳，后续路径便无法恢复”的问题，构建以交易图为环境的多分支调查 Agent。系统从案件起点探索资金去向，依据独立检测结果筛选账户，并为最终名单保留可以复核的调查记录。</p>
+      <ul class="points"><li><strong>追踪配置与执行复用</strong> 将分层追踪、逐跳过滤和有向可达搜索封装为不同的图操作。逐跳模式允许组合转出比例、收款方转出特征、资金停留时间和金额条件。将追踪配置与后续筛选阈值分开，同一配置生成的路径记录可供多组票数阈值复用，避免为了调整名单筛选条件而重复访问交易图。</li>
+<li><strong>补查记录与源头关联</strong> 检测器标出的高风险账户可能与本案无关。从案件起点初始化已到达集合，仅当一条补查记录至少有一个起点已在集合中时，才接入该记录并扩展可达范围。重复检查尚未接入的记录，直到集合不再变化，避免将独立的高风险路径误算成本案资金流向。</li>
+<li><strong>路径扩展与账户筛选</strong> 为避免低分中转地址阻断后续追踪，先保留路径上的中间节点，再对候选账户进行筛选。七个检测器在原交易图上独立标记账户，每个检测器对同一账户最多贡献一票。各分支共用检测结果，按自身阈值生成名单，允许追踪经过某个地址但不将其列入最终结果。</li>
+<li><strong>分支共识与证据复核</strong> 同一案件生成多份长度不同的候选名单，逐对计算非空名单间的 Dice 相似度，选择平均重合度最高的一份，并保留对应分支的完整记录。进一步回放逐账户汇总方案，发现它在两组开发样本上的 F1 更高，但部分名单需要跨分支拼接证据，因而将识别效果与复核成本分别考察。</li></ul>
+    </div>
+  </article>
+<article class="project" id="edith">
+    <div class="project-content">
+      <div class="row">
+        <h3><a href="resume.html#edith">伊迪丝 <span>Windows 桌面语音智能体</span></a></h3>
+        <ul class="chips"><li>Voice Runtime</li><li>MCP</li><li>Agent Harness</li><li>Skills</li></ul>
+      </div>
       <p>基于 DeepSeek Harness 独立开发常驻 Windows 的语音 Agent，将连续对话、屏幕感知、跨应用操作与任务调度接入同一语音入口。用户可以在后台任务运行时发起新任务，也可以补充要求、查询进度或单独叫停其中一项。</p>
       <ul class="points"><li><strong>Voice Runtime 与插话判定</strong> 通过 VAD 切分语音，使用 SenseVoice 本地转写、CAM++ 验证说话人。免唤醒模式结合最近一轮回复和跟进时间窗判断用户是否在对助手说话。播报期间检测到新语音时，先排除自身回声，再判断是否打断当前播报，避免把扬声器里的回答当成下一条指令。</li>
 <li><strong>FrontDesk 多任务路由</strong> 针对同一句话同时包含进度查询和新任务的情况，将当前转写、运行中任务摘要与近期对话交给前台调度器，拆分为新建任务、查询进度、补充要求或取消任务。追加指令按任务 ID 发往对应 Worker，若原任务已经结束，则转成新任务处理。</li>
@@ -99,12 +108,12 @@
 <li><strong>执行轨迹与技能复用</strong> 支持用户教新技能，或把刚完成的一组操作绑定到触发词。编译时提取可复现的工具调用，跳过截图、读屏等观测步骤，拒绝依赖绝对坐标的操作，避免窗口移动后误点。下次命中触发词直接执行已保存的脚本，记录运行结果和耗时。</li></ul>
     </div>
   </article>
-<article class="project panel" id="shepherd">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/shepherd</span>
-    </header>
+<article class="project" id="shepherd">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#shepherd">牧羊犬 — 实时策略游戏 AI 搭档与战术推演</a></h3><ul class="chips" lang="en"><li>Tactical Planning</li><li>QuickJS</li><li>Simulation</li><li>Replay</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#shepherd">牧羊犬 <span>实时策略游戏 AI 搭档与战术推演</span></a></h3>
+        <ul class="chips"><li>Tactical Planning</li><li>QuickJS</li><li>Simulation</li><li>Replay</li></ul>
+      </div>
       <p>基于 RA2WEB 和 Chrono Divide 开发红警 2 AI 搭档。玩家在机库里用文字或语音教它一套打法，先看沙盘预演，再让它和电脑打 4 局。实战中可以随时接手一支部队，赛后对照回放一起改战术。</p>
       <ul class="points"><li><strong>战术编译与复述</strong> 将玩家的教导拆成触发条件、执行动作和完成判据。例如“兵营建好后，先出两条狗分头探路”，需要同时落实生产顺序、数量和侦察分工。将原话与战术板修改前后的字段逐项核对，再从可执行规则中提取开局、主攻和遇袭三行摘要。机库沙盘演到哪一步，右侧就点亮对应的安排。</li>
 <li><strong>技能生成与验证</strong> 当已有战术无法表达玩家指定的行为时，由模型补写技能，在 QuickJS 隔离环境中运行测试。记录触发前后的状态和技能发出的动作，检查是否符合原指令。针对同一批地图与随机种子，分别启用和停用新技能进行配对推演，供玩家比较后决定是否采用。</li>
@@ -113,12 +122,12 @@
 <li><strong>赛后复盘与版本管理</strong> 在赛后小结中按时间整理关键事件和玩家接管记录。玩家可以回到当时的局面，讨论为什么回防过晚或进攻中断，再把修改写回战术板。按存档分别保存战术修订、推演战绩和对局记录，支持选择两版战术直接对战。</li></ul>
     </div>
   </article>
-<article class="project panel" id="holmes">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/holmes</span>
-    </header>
+<article class="project" id="holmes">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#holmes">Holmes — 福尔摩斯 · AI 调研与证据工作台</a></h3><ul class="chips" lang="en"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#holmes">Holmes <span>福尔摩斯 · AI 调研与证据工作台</span></a></h3>
+        <ul class="chips"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul>
+      </div>
       <p>面向人物、事件与金融调研构建多阶段调查 Agent。将问题拆成检索计划，逐条复核材料，再生成带出处的简报、时间线与交互式证据卡片。</p>
       <ul class="points"><li><strong>Agent 编排与并发检索</strong> Planner 识别调查对象与任务类型，按阶段拆分检索词。Executor 使用最多 5 个并发线程执行 Web Search，单条查询单独计时并隔离超时和失败。通过 FastAPI 向前端回传计划、查询状态与引用片段，首轮配图检索与文本调查并行，共用本次配图预算。</li>
 <li><strong>歧义澄清与成稿条件</strong> 针对检索接口正常返回、内容却只有“未找到相关信息”的情况，分别统计有效笔记数量和总文本量。对象有歧义时先请求用户补充身份线索，材料不足时返回已查范围和缺失信息，终止后续简报与卡片生成，避免用“未检索到信息”推断事件没有发生。</li>
@@ -127,25 +136,12 @@
 <li><strong>金融事件聚类</strong> 接入 Twelve Data 行情、SEC EDGAR 财报与 SerpAPI 新闻。将标题向量的余弦距离与日期惩罚组合，采用平均链接层次聚类归并同一事件的多篇报道。以接近簇中心的标题代表事件，将 event_id 回写到每条证据，保留来源、发布时间和可信度，支持从行情异动回查相关新闻。</li></ul>
     </div>
   </article>
-<article class="project panel" id="xblockflow">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/xblockflow</span>
-    </header>
+<article class="project" id="subconscious-ai">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#xblockflow">XBlockFlow — 链上资金追踪与多分支调查 Agent</a></h3><ul class="chips" lang="en"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul></div>
-      <p>针对资金追踪中“漏掉中间一跳，后续路径便无法恢复”的问题，构建以交易图为环境的多分支调查 Agent。系统从案件起点探索资金去向，依据独立检测结果筛选账户，并为最终名单保留可以复核的调查记录。</p>
-      <ul class="points"><li><strong>追踪配置与执行复用</strong> 将分层追踪、逐跳过滤和有向可达搜索封装为不同的图操作。逐跳模式允许组合转出比例、收款方转出特征、资金停留时间和金额条件。将追踪配置与后续筛选阈值分开，同一配置生成的路径记录可供多组票数阈值复用，避免为了调整名单筛选条件而重复访问交易图。</li>
-<li><strong>补查记录与源头关联</strong> 检测器标出的高风险账户可能与本案无关。从案件起点初始化已到达集合，仅当一条补查记录至少有一个起点已在集合中时，才接入该记录并扩展可达范围。重复检查尚未接入的记录，直到集合不再变化，避免将独立的高风险路径误算成本案资金流向。</li>
-<li><strong>路径扩展与账户筛选</strong> 为避免低分中转地址阻断后续追踪，先保留路径上的中间节点，再对候选账户进行筛选。七个检测器在原交易图上独立标记账户，每个检测器对同一账户最多贡献一票。各分支共用检测结果，按自身阈值生成名单，允许追踪经过某个地址但不将其列入最终结果。</li>
-<li><strong>分支共识与证据复核</strong> 同一案件生成多份长度不同的候选名单，逐对计算非空名单间的 Dice 相似度，选择平均重合度最高的一份，并保留对应分支的完整记录。进一步回放逐账户汇总方案，发现它在两组开发样本上的 F1 更高，但部分名单需要跨分支拼接证据，因而将识别效果与复核成本分别考察。</li></ul>
-    </div>
-  </article>
-<article class="project panel" id="subconscious-ai">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/subconscious-ai</span>
-    </header>
-    <div class="project-content">
-      <div class="row"><h3><a href="resume.html#subconscious-ai">潜意识 AI — Agent 失败记忆与策略恢复实验</a></h3><ul class="chips" lang="en"><li>Agent Memory</li><li>Ablation</li><li>RaidWorld</li><li>Chrono Divide</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#subconscious-ai">潜意识 AI <span>Agent 失败记忆与策略恢复实验</span></a></h3>
+        <ul class="chips"><li>Agent Memory</li><li>Ablation</li><li>RaidWorld</li><li>Chrono Divide</li></ul>
+      </div>
       <p>一次突袭导致惨败后，策略 Agent 可能对所有相似开局都采取重防守。围绕失败经验的过度泛化，实现在线记忆门控、局后整合与回写，并在简化仿真和实时策略游戏中分别检验误报与恢复。</p>
       <ul class="points"><li><strong>在线记忆门控</strong> 通过局面价值变化与预测误差计算一次经历的影响强度，将高影响记忆暂时隔离。后续决策按局面向量的余弦相似度检索相关经历，结合已学习的区分规则判断是否触发风险提示或能力限制。将原始记忆可见性和风险信号分开控制，便于单独比较两者对决策的影响。</li>
 <li><strong>离线整合与回写</strong> 在局后选取目标记忆及相似经历，生成用于区分真实威胁与安全局面的候选规则。Reviewer 回到实际对局日志检查危险样本召回率和安全样本识别率。相似的安全样本不足时拒绝回写，通过审查后再更新判别规则、衰减影响强度并重新判断记忆能否解除隔离。</li>
@@ -153,12 +149,12 @@
 <li><strong>跨环境预实验与失败分析</strong> 复用牧羊犬的无头对局环境，在 Chrono Divide 中完成 5 组、每组 4 次运行，共 1,020 局预实验。复盘发现，标准对手约 57% 的对局本身就会早期突袭，持续防守可能是对当前威胁的合理响应。原设计无法区分失败记忆残留与重复遭遇突袭的影响。</li></ul>
     </div>
   </article>
-<article class="project panel" id="touditai">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/touditai</span>
-    </header>
+<article class="project" id="touditai">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#touditai">投递台 — JD 驱动的求职与简历工作台</a></h3><ul class="chips" lang="en"><li>Structured Output</li><li>Browser Extension</li><li>D1</li><li>R2</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#touditai">投递台 <span>JD 驱动的求职与简历工作台</span></a></h3>
+        <ul class="chips"><li>Structured Output</li><li>Browser Extension</li><li>D1</li><li>R2</li></ul>
+      </div>
       <p>围绕同一份履历投递多个岗位时出现的事实偏移、重复填表和历史版本混淆，开发岗位采集、简历改写、浏览器辅助填表与投递留档工作台。每条修改能够回查岗位要求、履历原句和用户最终提交的版本。</p>
       <ul class="points"><li><strong>岗位接入与历史快照</strong> 统一招聘来源中的公司、职位、招聘渠道和来源标识，按岗位合并更新并保留首次收藏时的 JD 快照。一次京东招聘接口核验共取得 236 条去重岗位，其中应届生 132 条、实习生 104 条。后续官网变更时保留当时的职位要求、简历版本和待办记录。</li>
 <li><strong>基于原文的改写校验</strong> 以岗位要求和基础履历生成结构化检查指令，导入模型建议后逐项匹配原句，校验改写中新增的数字。对照展示原句、改写建议与岗位依据，未匹配的内容标记为待核实。用户确认后才写入岗位草稿，其他岗位和基础履历保持独立。</li>
@@ -166,12 +162,12 @@
 <li><strong>多账号存储与并发冲突</strong> 以 Cloudflare Workers 提供工作区接口，写入时先在 R2 创建不可变快照，再按用户 ID 与 revision 条件更新 D1 中的版本指针。若其他设备已写入新版本，则清理未生效的快照并返回 HTTP 409，客户端保留本地草稿后重新获取远端状态。</li></ul>
     </div>
   </article>
-<article class="project panel" id="word-auction">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/word-auction</span>
-    </header>
+<article class="project" id="word-auction">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#word-auction">接龙拍卖场 — LLM 估价与在线多人对局系统</a></h3><ul class="chips" lang="en"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#word-auction">接龙拍卖场 <span>LLM 估价与在线多人对局系统</span></a></h3>
+        <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul>
+      </div>
       <p>将 DeepSeek 估价接入词语接龙的回合计分，支持单人、同屏与 2 至 8 人线上好友房。围绕模型调用耗时、网络重试与服务重启，统一管理出词裁定、回合推进和推理预算。</p>
       <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
       <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
@@ -180,12 +176,12 @@
 <li><strong>推理调用与成本归属</strong> 在模型请求入口实现 ModelGuard，统一检查并发上限、有限等待队列、分钟速率和每日 Token 预留量。复用词库与估价缓存，多房间同时等待同一词的估价时只向发起对局归集一次调用。按局记录实际 Token、耗时和缓存命中，用于回查推理开销。</li></ul>
     </div>
   </article>
-<article class="project panel" id="muse">
-    <header><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-      <span lang="en">~/projects/muse</span>
-    </header>
+<article class="project" id="muse">
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#muse">Muse — 语音选曲与三维音乐播放器</a></h3><ul class="chips" lang="en"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul></div>
+      <div class="row">
+        <h3><a href="resume.html#muse">Muse <span>语音选曲与三维音乐播放器</span></a></h3>
+        <ul class="chips"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul>
+      </div>
       <p>面向个人曲库开发对话式音乐播放器。用户可以先说“想听适合晚上写代码的歌”，再补充“节奏再慢一点，别放现场版”。系统将多轮偏好转换为查询条件，重排已有收藏并更新播放队列。</p>
       <ul class="points"><li><strong>对话状态与条件更新</strong> 将近期对话、当前曲目和已有筛选条件一起交给模型，区分播放控制、重新选曲和追加要求。追加请求只合并本轮明确修改的字段，重新选曲时重建条件。暂停、继续等确定性指令由本地处理，避免简单控制动作触发整轮歌单生成。</li>
 <li><strong>多来源曲库与版本识别</strong> 接入网易云音乐歌单、哔哩哔哩收藏夹和本地音频文件，统一曲目标识并缓存歌手、类型和风格标签。区分原唱、翻唱、现场、片段和教学视频，保留用户点名的版本偏好，减少同名歌曲与非音乐内容对候选集的干扰。</li>
@@ -194,7 +190,7 @@
     </div>
   </article>
   </section>
-    <footer><span>2026 于博 · 莫纳什大学</span><div><a class="mobile-resume" href="resume.html">View Resume</a><a href="https://github.com/Bo-Yu151">GitHub<span aria-hidden="true"> ↗</span></a></div></footer>
+    <footer><span>© 2026 于博</span><a href="resume.html">查看简历<span aria-hidden="true"> ↗</span></a><div class="language"><span aria-current="true">中文</span><a lang="en" hreflang="en" href="en.html" aria-label="Switch to English">EN</a></div></footer>
   </main>
 </body>
 </html>

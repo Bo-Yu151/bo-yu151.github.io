@@ -1,3 +1,9 @@
+function syncLinks() {
+  for (const link of document.querySelectorAll('.language a, .back')) link.hash = location.hash
+}
+syncLinks()
+window.addEventListener('hashchange', syncLinks)
+
 const button = document.querySelector('button')
 const toolbar = document.querySelector('nav')
 button.hidden = false

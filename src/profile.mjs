@@ -6,16 +6,16 @@ export const profile = {
   domain: 'bo-yu151.github.io',
   year: '2026',
   greetings: [
-    [['plain', "Hi, I'm "], ['keyword', 'Bo Yu'], ['plain', '.']],
-    [['string', 'I build agents'], ['plain', ' that can '], ['function', 'listen, act and learn'], ['plain', '.']],
-    [['function', 'One question'], ['plain', ' I keep asking is how to verify an agent’s work.']],
-    [['keyword', 'A trace'], ['plain', ' tells me what it tried. '], ['string', 'The world'], ['plain', ' tells me what changed.']]
+    [['plain', '你好，我是'], ['keyword', '于博'], ['plain', '。']],
+    [['plain', '我在做能'], ['keyword', '听懂、行动和学习'], ['plain', '的智能体。']],
+    [['plain', '怎么验证智能体'], ['keyword', '做成了什么'], ['plain', '？']],
+    [['plain', '我看执行轨迹，也看'], ['keyword', '环境里发生的变化'], ['plain', '。']]
   ],
   intro: [
-    ['Learning', 'I reproduce the baseline, then investigate where it fails. A small transfer below a tracing threshold led me to explore multiple paths through a transaction graph.'],
-    ['Engineering', 'I build agents for desktops, games and web research. I trace each request from the first tool call to the change I can observe on screen or in a game replay.']
+    ['研究', '复现链上资金追踪算法时，我发现一笔低于阈值的小额转账，会让后面整条路径从结果里消失。这让我开始研究，智能体能否沿着多条线索继续追查。'],
+    ['工程', '我给桌面、游戏和网页调研做智能体。每次拿到一条指令，我都想知道它调用了哪些工具，最后又能从屏幕、对局回放或原始报道里核实什么。']
   ],
-  tags: ['Agent Harness / Runtime', 'Multimodal Interaction', 'Interactive Environments', 'Trajectory Evaluation', 'Memory & Adaptation'],
+  tags: ['智能体运行时', '多模态交互', '交互环境', '轨迹评测', '记忆与适应'],
   skills: [
     ['Agent Harness 与工具执行', '基于 DeepSeek Harness 和 MCP 开发 Windows 语音智能体，将语音分流、并发任务、桌面操作与授权回执接入同一调度流程。支持任务中途补充指令、单独取消及技能复用。'],
     ['交互环境与策略评测', '将自然语言战术编译为带触发条件和完成判据的引擎操作。关联战术版本、动作和状态快照，用同种子对局比较策略，结合回放定位指令下发与实际执行之间的偏差。'],
@@ -41,6 +41,17 @@ export const internship = {
 }
 
 export const projects = [
+  {
+    id: 'xblockflow', name: 'XBlockFlow', title: '链上资金追踪与多分支调查 Agent',
+    stack: ['Graph Search', 'LLM Planning', 'Evidence', 'Benchmark'],
+    summary: '针对资金追踪中“漏掉中间一跳，后续路径便无法恢复”的问题，构建以交易图为环境的多分支调查 Agent。系统从案件起点探索资金去向，依据独立检测结果筛选账户，并为最终名单保留可以复核的调查记录。',
+    details: [
+      ['追踪配置与执行复用', '将分层追踪、逐跳过滤和有向可达搜索封装为不同的图操作。逐跳模式允许组合转出比例、收款方转出特征、资金停留时间和金额条件。将追踪配置与后续筛选阈值分开，同一配置生成的路径记录可供多组票数阈值复用，避免为了调整名单筛选条件而重复访问交易图。'],
+      ['补查记录与源头关联', '检测器标出的高风险账户可能与本案无关。从案件起点初始化已到达集合，仅当一条补查记录至少有一个起点已在集合中时，才接入该记录并扩展可达范围。重复检查尚未接入的记录，直到集合不再变化，避免将独立的高风险路径误算成本案资金流向。'],
+      ['路径扩展与账户筛选', '为避免低分中转地址阻断后续追踪，先保留路径上的中间节点，再对候选账户进行筛选。七个检测器在原交易图上独立标记账户，每个检测器对同一账户最多贡献一票。各分支共用检测结果，按自身阈值生成名单，允许追踪经过某个地址但不将其列入最终结果。'],
+      ['分支共识与证据复核', '同一案件生成多份长度不同的候选名单，逐对计算非空名单间的 Dice 相似度，选择平均重合度最高的一份，并保留对应分支的完整记录。进一步回放逐账户汇总方案，发现它在两组开发样本上的 F1 更高，但部分名单需要跨分支拼接证据，因而将识别效果与复核成本分别考察。']
+    ]
+  },
   {
     id: 'edith', name: '伊迪丝', title: 'Windows 桌面语音智能体',
     stack: ['Voice Runtime', 'MCP', 'Agent Harness', 'Skills'],
@@ -75,17 +86,6 @@ export const projects = [
       ['CaseGuard 同案核验', '同一天、同一城市发生的相似事件可能被检索模型拼成一条记录。将调查笔记拆为可独立核验的片段，提取引用网址并回查原网页摘要，结合用户问题和目标事件逐条判定。仅将核验通过的片段交给配图、简报和出处模块，保留原始笔记供复核。'],
       ['证据归集与交互呈现', '将笔记中的引用行关联到检索阶段、查询词和原始链接，按案件保存计划与执行记录。Briefing 根据核验后的材料组织叙述，Director 将简报拆成展示场景。用户沿时间线查看事件时，可以从对应卡片回到支持该判断的原始报道。'],
       ['金融事件聚类', '接入 Twelve Data 行情、SEC EDGAR 财报与 SerpAPI 新闻。将标题向量的余弦距离与日期惩罚组合，采用平均链接层次聚类归并同一事件的多篇报道。以接近簇中心的标题代表事件，将 event_id 回写到每条证据，保留来源、发布时间和可信度，支持从行情异动回查相关新闻。']
-    ]
-  },
-  {
-    id: 'xblockflow', name: 'XBlockFlow', title: '链上资金追踪与多分支调查 Agent',
-    stack: ['Graph Search', 'LLM Planning', 'Evidence', 'Benchmark'],
-    summary: '针对资金追踪中“漏掉中间一跳，后续路径便无法恢复”的问题，构建以交易图为环境的多分支调查 Agent。系统从案件起点探索资金去向，依据独立检测结果筛选账户，并为最终名单保留可以复核的调查记录。',
-    details: [
-      ['追踪配置与执行复用', '将分层追踪、逐跳过滤和有向可达搜索封装为不同的图操作。逐跳模式允许组合转出比例、收款方转出特征、资金停留时间和金额条件。将追踪配置与后续筛选阈值分开，同一配置生成的路径记录可供多组票数阈值复用，避免为了调整名单筛选条件而重复访问交易图。'],
-      ['补查记录与源头关联', '检测器标出的高风险账户可能与本案无关。从案件起点初始化已到达集合，仅当一条补查记录至少有一个起点已在集合中时，才接入该记录并扩展可达范围。重复检查尚未接入的记录，直到集合不再变化，避免将独立的高风险路径误算成本案资金流向。'],
-      ['路径扩展与账户筛选', '为避免低分中转地址阻断后续追踪，先保留路径上的中间节点，再对候选账户进行筛选。七个检测器在原交易图上独立标记账户，每个检测器对同一账户最多贡献一票。各分支共用检测结果，按自身阈值生成名单，允许追踪经过某个地址但不将其列入最终结果。'],
-      ['分支共识与证据复核', '同一案件生成多份长度不同的候选名单，逐对计算非空名单间的 Dice 相似度，选择平均重合度最高的一份，并保留对应分支的完整记录。进一步回放逐账户汇总方案，发现它在两组开发样本上的 F1 更高，但部分名单需要跨分支拼接证据，因而将识别效果与复核成本分别考察。']
     ]
   },
   {

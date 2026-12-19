@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bo Yu | Résumé</title>
+  <meta name="description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bo-yu151.github.io/resume-en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://bo-yu151.github.io/resume.html">
+  <link rel="alternate" hreflang="en" href="https://bo-yu151.github.io/resume-en.html">
+  <meta property="og:title" content="Bo Yu | Résumé">
+  <meta property="og:description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://bo-yu151.github.io/resume-en.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="resume.css?v=bilingual">
+  <script src="resume.js?v=bilingual" defer></script>
+</head>
+<body>
+  <nav aria-label="Résumé tools">
+    <a href="en.html" class="back">← Home</a>
+    <button type="button" hidden>Focus mode</button>
+    <div class="language"><a lang="zh-CN" hreflang="zh-CN" href="resume.html" aria-label="切换到中文">中文</a><span aria-current="true">EN</span></div>
+  </nav>
+  <main class="sheet">
+    <header class="heading">
+      <div><h1>Bo Yu</h1><p>LLM agent harnesses, environments, evaluation and memory</p></div>
+      <div class="address"><a class="download" href="output/pdf/Bo-Yu-EN.pdf" download="Bo-Yu-EN.pdf">Download PDF</a>
+        <a href="https://github.com/Bo-Yu151">github.com/Bo-Yu151</a><a href="https://bo-yu151.github.io/en.html">bo-yu151.github.io</a></div>
+    </header>
+    <section>
+      <h2>Core skills</h2>
+      <ul class="skills"><li><strong>Agent runtimes</strong> Built a Windows voice agent with DeepSeek Harness and MCP. One scheduler routes speech, runs concurrent tasks, coordinates desktop access and tracks approvals. Users can revise or cancel individual tasks and save reusable skills.</li>
+<li><strong>Interactive evaluation</strong> Compiled natural-language tactics into engine commands with explicit triggers and completion criteria. Linked actions and state snapshots to tactic versions, compared matches with identical seeds and used replays to locate missed orders.</li>
+<li><strong>Graphs and evidence</strong> Used Python, NetworkX and Neo4j to trace transactions and screen accounts across investigation branches. Checked claims against original sources and grouped reports using text embeddings and publication dates.</li>
+<li><strong>Model experiments</strong> Contributed to dataset construction and model training, and served models locally with vLLM. Tested how memory gating, post-match consolidation and rule updates affect risk detection, false alarms and recovery after a loss.</li></ul>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="school"><h3>Monash University<span>Master of Artificial Intelligence</span></h3><small>Feb 2025 - Dec 2026</small></div>
+<div class="school"><h3>The University of Manchester<span>Bachelor’s degree in Computer Science</span></h3><small>Sep 2021 - Jul 2024</small></div>
+    </section>
+    <section>
+      <h2>Research experience</h2>
+      <article class="intern">
+        <header><h3>Blockchain Lab, Zhejiang University</h3><small>Dec 2025 - Present</small></header>
+        <p>Research Assistant Intern · Project Lead, XBlockFlow</p>
+        <ul class="points"><li><strong>Tracing split transfers</strong> I worked on blockchain agents, research datasets and model training, and deployed local inference with vLLM. While reproducing XBlockFlow, I found that pruning by a single transfer ratio could lose an intermediary and every subsequent hop when funds split. I proposed and led a multi-branch investigation project, from algorithm design through evaluation. I separated two questions. Can we find the path? Which accounts on it have enough evidence to warrant investigation?</li>
+<li><strong>Following up on leads</strong> An LLM plans account lookups, path sampling and multi-hop traces from the case summary and seed accounts. Each round records observations and keeps a separate list of accounts reached but still unexplored. The executor merges rule-based follow-ups with the model’s suggestions, removes duplicates and validates each action. It stops when it runs out of actions, new evidence or tool calls. The trace shows whether we missed a path or reached an account and later filtered it out.</li>
+<li><strong>Account-level evaluation</strong> I ran each agent five times on 22 cases derived from CryptoFlowBench and 51 from AMLGuard. I computed F1, AUROC, AUPRC and AP per case, macro-averaged within each dataset and reported the mean and standard deviation across runs. On these development sets, macro F1 rose from 0.327 to 0.427 and from 0.468 to 0.527. The multi-branch agent used more tracing calls, so these gains reflect the full system. I also replayed two selection rules on fixed candidate lists to isolate their effects. Paper submitted for review.</li></ul>
+      </article>
+    </section>
+    <section class="portfolio">
+      <h2>Projects</h2>
+      <article class="work" id="xblockflow">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#xblockflow">XBlockFlow — Tracing blockchain transactions across multiple leads</a></h3><ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul></header>
+      <p>A missed transfer can hide every account downstream. I built an agent that explores a transaction graph along multiple branches, screens accounts using independent detectors and keeps the evidence behind each shortlist.</p>
+      <ul class="points"><li><strong>Reusable traces</strong> I implemented layered tracing, per-hop filtering and directed reachability as separate graph operations. Filters combine the share of funds transferred, the recipient’s outgoing activity, holding time and amount. Separating tracing from screening lets me test several vote thresholds on the same paths without querying the graph again.</li>
+<li><strong>Connecting leads to a case</strong> A detector may flag a risky account unrelated to the investigation. Starting with the case seeds, I attach a follow-up trace only if at least one of its starting accounts is already reachable. I revisit pending traces until the reachable set stops growing. This keeps disconnected flows out of the case.</li>
+<li><strong>Screening accounts</strong> An intermediary can carry funds even when it scores low. The agent keeps it in the path during exploration. Seven independent detectors each cast at most one vote per account on the original graph. Branches share those votes and apply their own thresholds, so the final list can omit an address the trace passed through.</li>
+<li><strong>Consensus and review</strong> I calculated pairwise Dice similarity between nonempty shortlists and selected the list with the highest average overlap, retaining its full branch history. Pooling votes by account scored higher on F1 in both development sets, but some decisions required evidence from several branches. I evaluated accuracy and review effort separately.</li></ul>
+    </article>
+<article class="work" id="edith">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#edith">Edith — A voice agent for the Windows desktop</a></h3><ul class="chips"><li>Voice Runtime</li><li>MCP</li><li>Agent Harness</li><li>Skills</li></ul></header>
+      <p>I built a resident Windows agent on DeepSeek Harness. A single voice interface handles conversation, screen context and tasks across apps. While work runs in the background, users can start another task, add a constraint, ask for progress or stop one job.</p>
+      <ul class="points"><li><strong>When to listen</strong> Voice activity detection segments speech, SenseVoice transcribes it locally and CAM++ verifies the speaker. In wake-word-free mode, the last reply and a follow-up window help determine whether speech is meant for Edith. During playback, the runtime checks for its own echo before deciding to interrupt.</li>
+<li><strong>Routing mixed requests</strong> A user can ask for progress and give a new instruction in one breath. FrontDesk reads the transcript, active task summaries and recent dialogue, then splits it into starts, status checks, updates or cancellations. Updates go to the worker by task ID. If that task has finished, Edith opens a new one.</li>
+<li><strong>Desktop tools</strong> I exposed 55 Python MCP tools over stdio for screen reading, windows, input, app control and memory. Edith first looks up controls by name or index in the foreground window’s accessibility tree. Screenshots, magnified regions and the pointer fill in gaps. After acting, it waits for the expected window or control to appear or disappear.</li>
+<li><strong>Sharing the screen</strong> A warm pool supplies independent dsh worker processes. Background jobs run in parallel. A GUI lease keeps sequences of screenshots, mouse actions and keystrokes together until the task ends or the screen goes idle. Users confirm sensitive actions by voice or dialog and can follow the steps in a control panel.</li>
+<li><strong>Teaching a skill</strong> Users can teach a sequence or give a completed task a trigger phrase. The compiler extracts repeatable tool calls, skips observations such as screen reads and rejects absolute coordinates that could misfire after a window moves. The next time it hears the phrase, Edith runs the script and logs the outcome and duration.</li></ul>
+    </article>
+<article class="work" id="shepherd">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#shepherd">Shepherd — A real-time strategy teammate you can coach</a></h3><ul class="chips"><li>Tactical Planning</li><li>QuickJS</li><li>Simulation</li><li>Replay</li></ul></header>
+      <p>I built an AI teammate for Red Alert 2 with RA2WEB and Chrono Divide. Players teach a tactic by voice or text in the hangar, preview it on a tactical map and test it in four matches against the computer. They can take over a squad in play and revise the plan from the replay.</p>
+      <ul class="points"><li><strong>Compiling instructions</strong> “Once the barracks are ready, train two dogs and scout in different directions” specifies a trigger, production order, count and division of work. I check each change to the tactics board against the original instruction. Executable rules yield a short summary of the opening, attack and defense. The preview highlights each step as it happens.</li>
+<li><strong>Testing new skills</strong> When existing tactics cannot express a request, the model writes a skill and runs tests in an isolated QuickJS environment. I log state before and after the trigger and inspect the actions it issued. Paired simulations on the same maps and seeds, with the skill on and off, let players decide whether to adopt it.</li>
+<li><strong>Four parallel matches</strong> The war room runs four headless games and streams terrain, unit positions and army values from each. Players switch between matches on one map driven by the game clock. A post-match check compares instructions with recorded events, and each replay helps locate the first departure from the plan.</li>
+<li><strong>Verifying actions</strong> Build, train and move commands carry a tactic version and task ID. For a building, I follow the order through the queue, placement and appearance of the building itself. When the player moves a group of tanks manually, the agent yields those units temporarily while the rest continue the plan.</li>
+<li><strong>Revising a tactic</strong> The review places key events and player interventions on a timeline. Players can revisit a late retreat or stalled attack, discuss the cause and edit the tactics board. Each save keeps revisions, simulation scores and match records. Two versions can play directly against each other.</li></ul>
+    </article>
+<article class="work" id="holmes">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#holmes">Holmes — A research workspace for checking evidence</a></h3><ul class="chips"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul></header>
+      <p>I built a research agent for people, events and financial markets. It plans searches, verifies individual claims and turns the resulting evidence into sourced briefs, timelines and interactive cards.</p>
+      <ul class="points"><li><strong>Parallel search</strong> The planner identifies the subject and task, then breaks the search into stages. Up to five threads run queries with independent timers and failure handling. FastAPI streams the plan, query status and cited excerpts to the interface. The first image search runs alongside text research and draws on the same image budget as later stages.</li>
+<li><strong>When to stop</strong> A successful search response may contain only “no relevant information found.” I check both the number of useful notes and the volume of evidence. Holmes asks for identifying details when a name is ambiguous. If evidence is sparse, it reports the search scope and gaps, then stops before drafting a brief or cards.</li>
+<li><strong>Separating similar events</strong> Reports of two incidents in one city on the same day can end up in a single note. CaseGuard breaks notes into checkable claims, retrieves summaries from the cited URLs and tests each claim against the question and target event. Only verified claims reach the brief, images and references. Original notes remain available for review.</li>
+<li><strong>Reading back to the source</strong> Each citation retains the search stage, query and source URL. The case stores its plan and execution history. Briefing writes from verified material and Director breaks the narrative into scenes. Readers can pick an event on the timeline and follow its evidence card back to the article that supports it.</li>
+<li><strong>Grouping market news</strong> I combined Twelve Data prices, SEC EDGAR filings and SerpAPI news. Average-linkage clustering uses cosine distance between headline embeddings plus a date penalty. A headline near the cluster center represents each event. Writing its ID back to the evidence preserves the source, time and credibility of reports behind a price move.</li></ul>
+    </article>
+<article class="work" id="subconscious-ai">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#subconscious-ai">Subconscious AI — How agents recover after a loss</a></h3><ul class="chips"><li>Agent Memory</li><li>Ablation</li><li>RaidWorld</li><li>Chrono Divide</li></ul></header>
+      <p>After one disastrous raid, an agent may defend heavily in every similar opening. I tested whether gating memories during play and revising them afterward could reduce false alarms and help the agent recover.</p>
+      <ul class="points"><li><strong>Memory gating</strong> Changes in state value and prediction error determine how strongly an experience affects the agent. I temporarily isolate high-impact memories and retrieve similar states by cosine similarity. Separate switches control access to the memory and the warning or action limit triggered by a learned rule.</li>
+<li><strong>Post-match review</strong> The agent compares a memory with similar episodes and proposes rules to separate threats from safe states. A reviewer checks threat recall and safe-state recognition against logs. It rejects updates with too few safe examples. Accepted rules reduce the memory’s impact and trigger a review of its isolation.</li>
+<li><strong>RaidWorld ablation</strong> I ran each combination of gating and consolidation 30 times, tracking false alarms, sensitivity d′ and games to recovery. Gating alone raised the false alarm rate from 0.45 to 0.74. The full mechanism showed no statistically significant difference from baseline on either primary measure.</li>
+<li><strong>Chrono Divide pilot</strong> I ran 1,020 matches in Shepherd’s headless environment across five groups with four runs each. The standard opponent launched an early raid in about 57% of games. Sustained defense could be rational. The design could not separate the effect of an earlier loss from repeated attacks.</li></ul>
+    </article>
+<article class="work" id="touditai">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#touditai">Touditai — A workspace for job applications</a></h3><ul class="chips"><li>Structured Output</li><li>Browser Extension</li><li>D1</li><li>R2</li></ul></header>
+      <p>I built a workspace for tailoring one résumé to several roles. Each edit links back to the job description, the original wording and the version submitted. A browser extension helps fill repeated forms.</p>
+      <ul class="points"><li><strong>Job snapshots</strong> I normalized employers, roles, channels and source IDs, merged updates and kept the first saved description. One check of JD.com’s recruitment API returned 236 distinct roles, including 132 graduate positions and 104 internships. Saved requirements, résumés and tasks survive changes to the listing.</li>
+<li><strong>Checking edits</strong> The job description and base résumé feed a structured review prompt. Each suggestion is matched to its source sentence and checked for new numbers. The interface shows the original, proposed edit and supporting requirement together. Unmatched claims are flagged. Approved edits apply only to that role’s draft.</li>
+<li><strong>Form filling</strong> Answer reuse is scoped by data type, employer and role. The extension previews its choices and skips populated, hidden, read-only or ambiguous fields. A page change invalidates the preview. Marking an application as submitted freezes its résumé and answers for later review.</li>
+<li><strong>Concurrent edits</strong> Cloudflare Workers writes an immutable snapshot to R2, then updates the D1 pointer only if the user ID and revision match. If another device has saved a newer draft, the server removes the unused snapshot and returns HTTP 409. The client keeps local edits while fetching the latest version.</li></ul>
+    </article>
+<article class="work" id="word-auction">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#word-auction">Word Auction — Multiplayer word chains with AI pricing</a></h3><ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul></header>
+      <p>DeepSeek assigns a price to each item in a word chain. Players can play solo, share a screen or join private rooms for two to eight. I designed scoring and turn progression around inference delays, retries and server restarts.</p>
+      <ul class="points"><li><strong>Checking valuations</strong> The model returns a structured item, category and in-game reference price. For banned words, I check the ruling against the matched term and the current rule set. Missing or contradictory fields leave the request in a failed state, keeping invalid prices out of the score.</li>
+<li><strong>Preventing duplicates</strong> Each submission ID is tied to a seat and game revision. Retries return the original ruling. Reusing an ID for a different word or action fails. Final results are keyed by game ID so a repeated settlement cannot count twice in a player’s record.</li>
+<li><strong>Recovering a room</strong> Private snapshots retain rooms, seats, rules, receipts and settlement status. Reconnecting clients check server progress and reuse completed valuations. Requests interrupted mid-inference keep a failure receipt under the old ID. Players retry with a new ID to avoid scoring an uncertain result.</li>
+<li><strong>Inference costs</strong> ModelGuard enforces concurrency, queue length, per-minute limits and a daily token reserve. A dictionary and price cache let rooms waiting for the same word share one call, charged to the initiating match. Each game records actual tokens, latency and cache hits.</li></ul>
+    </article>
+<article class="work" id="muse">
+      <header><h3><a href="https://bo-yu151.github.io/en.html#muse">Muse — A voice-controlled 3D record player</a></h3><ul class="chips"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul></header>
+      <p>“Play something for a late night of coding.” Then, “A little slower, and skip live versions.” Muse turns the conversation into filters, reranks tracks in a personal library and updates the queue.</p>
+      <ul class="points"><li><strong>Following a conversation</strong> Recent dialogue, the current track and active filters help distinguish playback commands, a fresh search and a refinement. A follow-up changes only the fields the listener mentions. Starting over resets the filters. Pause and resume run locally without rebuilding the playlist.</li>
+<li><strong>Recognizing versions</strong> I combined NetEase Cloud Music playlists, Bilibili favorites and local audio under shared track IDs. Cached artist, genre and style tags support retrieval. Separating originals, covers, live takes, clips and tutorials helps preserve the requested recording and filter out unrelated videos.</li>
+<li><strong>Ranking and fallback</strong> The local ranker records matches on title, artist, mood, activity and genre. It downweights recent plays and spaces out songs by the same artist. When a query is too narrow, Muse keeps the named artist or song, relaxes other filters first and flags that change in the interface.</li>
+<li><strong>Handling records</strong> Track IDs map the queue to positions in a three.js carousel. One arm places the first record on the turntable while a smaller arm sorts the rest. Audio and animation run independently. Rapid skips change the audio immediately and the arm catches up with the final selection.</li></ul>
+    </article>
+    </section>
+  </main>
+</body>
+</html>

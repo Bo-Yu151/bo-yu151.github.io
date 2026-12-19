@@ -10,13 +10,16 @@ async function printResume() {
   const browser = await chromium.launch({ channel: 'chrome' })
   try {
     const page = await browser.newPage()
-    await page.goto(pathToFileURL(path.join(docs, 'resume.html')).href)
     await page.emulateMedia({media:'print'})
-    await page.evaluate(() => document.fonts.ready)
-    await page.pdf({
-      format:'A4', preferCSSPageSize:true, printBackground:true, tagged:true,
-      path: path.join(out, 'Bo-Yu.pdf')
-    })
+    for (const file of ['resume.html', 'resume-en.html']) {
+      await page.goto(pathToFileURL(path.join(docs, file)).href)
+      await page.evaluate(() => document.fonts.ready)
+      const filename = await page.locator('.download').getAttribute('download')
+      await page.pdf({
+        format:'A4', preferCSSPageSize:true, printBackground:true, tagged:true,
+        path: path.join(out, filename)
+      })
+    }
   } finally {
     await browser.close()
   }
