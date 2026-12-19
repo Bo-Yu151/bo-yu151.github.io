@@ -96,3 +96,9 @@ h1 span {font:italic 17px Georgia,serif;color:var(--muted);letter-spacing:.01em}
   .number {top:10px}
   .other div {gap:16px 7px}
 }
+#options.auction-options {display:grid;grid-template-columns:repeat(3,max-content);gap:0 22px}
+.controls:has(.auction-options) {align-items:baseline}
+@media (max-width:510px) {
+  #options.auction-options {column-gap:13px}
+  .controls:has(.auction-options) {gap:8px}
+}

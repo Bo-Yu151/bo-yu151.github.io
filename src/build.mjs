@@ -32,8 +32,8 @@ function page(file, title, style, body) {
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="${style}.css${style === 'home' ? '?v=portrait' : ''}">
   <script src="${style}.js" defer></script>${style === 'home' ? `
-  <link rel="stylesheet" href="demos.css?v=vinyl">
-  <script src="demos.js?v=vinyl" defer></script>` : ''}
+  <link rel="stylesheet" href="demos.css?v=auction">
+  <script src="demos.js?v=auction" defer></script>` : ''}
 </head>
 <body>
 ${body}
@@ -75,7 +75,7 @@ const projectMarkup = `
       <span lang="en">~/projects/${p.id}</span>
     </header>
     <div class="project-content">
-      <div class="row"><h3><a href="${resume}#${p.id}">${p.name} — ${p.title}</a></h3>${chips(p.stack)}</div>
+      <div class="row"><h3><a href="${resume}#${p.id}">${p.name} — ${p.title}</a>${p.playUrl ? ` <a class="play-link" href="${p.playUrl}" target="_blank" rel="noopener noreferrer">进入游戏${more}</a>` : ''}</h3>${chips(p.stack)}</div>
       <p>${p.summary}</p>
       ${list(p.details)}
     </div>

@@ -252,73 +252,42 @@
   }
   shepherd()
 
-  // Three rounds of the target-price variant. Only preset, in-browser values.
-  function auction() {
-    const {stage, controls} = mount('word-auction', '极限身价接龙试玩')
+  function auctionGallery() {
+    const {stage, controls} = mount('word-auction', '《挥金如土》游戏截图')
     const screens = [
-      ['auction', '接龙拍卖场首页'], ['auction-guide', '原版接龙规则'], ['auction-modes', '原版玩法选择']
+      ['游戏首页', 'auction', '《挥金如土》主界面'],
+      ['接龙规则', 'auction-guide', '词尾的读音决定下一手能接什么，声调不限。'],
+      ['玩法选择', 'auction-modes', '可以挑战人机、同屏轮流出词，或和朋友开线上房间。'],
+      ['开局设置', 'auction-setup', '单人挑战，标准难度，每人 5 轮，每手 30 秒。'],
+      ['接词输入', 'auction-turn', '对手出了「鸡腿」，用同音的「推」接出「推土机」。'],
+      ['拍品估价', 'auction-price', '这一手「推土机」的游戏估价为 50 万，计入本局总价。'],
+      ['拍卖记录', 'auction-ledger', '左侧汇总双方的拍品和总价，右侧按出手顺序记录每笔成交。'],
+      ['胜负结算', 'auction-result', '五轮结束，按总价判定胜负，并列出本局新解锁的成就。'],
+      ['常客名录', 'auction-guests', '每位常客有自己的偏好，到场时会影响不同类别拍品的估价。']
     ]
-    const words = {
-      zi: [['字典',80,'dian'],['紫砂壶',680,'hu'],['自行车',1280,'che']],
-      dian: [['电饭煲',420,'bao'],['电脑',2400,'nao'],['电扇',120,'shan']],
-      hu: [['护目镜',120,'jing'],['胡琴',920,'qin'],['户外灯',320,'deng']],
-      che: [['车灯',380,'deng'],['车轮',920,'lun'],['车模',220,'mo']],
-      bao: [['保温杯',360],['宝石',2500],['报纸',2]],
-      nao: [['闹钟',60],['脑电仪',3500],['挠痒器',20]],
-      shan: [['山地车',2600],['扇子',50],['珊瑚珠',380]],
-      jing: [['镜头',2170],['颈枕',80],['净水器',2350]],
-      qin: [['琴弦',90],['琴凳',470],['琴盒',1390]],
-      deng: [['灯罩',90],['登山杖',280],['灯具',1340]],
-      lun: [['轮胎',780],['轮滑鞋',390],['轮椅',1290]],
-      mo: [['墨水',45],['模型',1490],['磨豆机',1780]]
+    const label = node('div', 'demo-meta')
+    const detail = node('div', 'demo-copy')
+    detail.setAttribute('aria-live', 'polite')
+    const picker = choices(screens.map(s => s[0]), select, 'auction-shots')
+    screens.forEach(([title, file], i) => {
+      const thumb = node('img')
+      thumb.alt = ''
+      thumb.loading = 'lazy'
+      thumb.src = asset(file)
+      const target = picker.group.children[i]
+      target.setAttribute('aria-label', title)
+      target.title = title
+      target.replaceChildren(thumb)
+    })
+    controls.append(label, picker.group, detail)
+    function select(i) {
+      const [title, file, text] = screens[i]
+      picker.mark(i)
+      still(stage, file, title + ' · ' + text)
+      label.textContent = '《挥金如土》实拍 · ' + title
+      detail.textContent = text
     }
-    const budget = 3000
-    let next = 'zi', total = 0
-    const history = []
-    const result = node('div', 'demo-result')
-    result.setAttribute('aria-live', 'polite')
-    const buttons = node('div', 'demo-choices auction-options')
-    const reset = button('重新开始', () => {
-      history.length = 0
-      total = 0
-      next = 'zi'
-      draw()
-      buttons.firstChild.focus({preventScroll:true})
-    }, 'demo-reset')
-    const heading = node('div', 'auction-heading')
-    heading.append(node('h4', '', '极限身价'), reset)
-    controls.append(node('div', 'demo-meta', '原版截图 · 三回合试玩 · 预设估价'), heading,
-      node('div', 'demo-copy', '按尾字拼音接词，声调不限。三件拍品总价越接近 ¥3,000 越好，超出即出局。'), result, buttons)
-    function draw() {
-      const done = history.length === 3 || total > budget
-      const remaining = budget - total
-      const chain = ['杯子', ...history.map(w => w[0])].join(' → ')
-      const last = history.at(-1)
-      const tip = !done ? '接「' + next + '」' :
-        remaining < 0 ? '超出 ¥' + (-remaining) + '，出局' :
-        remaining === 0 ? '正好命中！' : '距目标差 ¥' + remaining
-      result.replaceChildren(node('div', 'auction-chain', chain),
-        node('div', 'auction-tally', (last ? last[0] + ' +¥' + last[1] + ' · ' : '') + '总价 ¥' + total + ' · ' + tip))
-      still(stage, ...screens[Math.min(history.length, 2)])
-      buttons.replaceChildren()
-      reset.disabled = !last
-      if (done) {
-        const again = button('再来一局', () => reset.click())
-        buttons.append(again)
-        again.focus({preventScroll:true})
-        return
-      }
-      for (const word of words[next]) {
-        buttons.append(button(word[0], () => {
-          history.push(word)
-          total += word[1]
-          next = word[2]
-          draw()
-        }))
-      }
-      if (last) buttons.firstChild.focus({preventScroll:true})
-    }
-    draw()
+    select(5)
   }
-  auction()
+  auctionGallery()
 })()

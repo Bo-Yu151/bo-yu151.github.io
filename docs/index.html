@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="home.css?v=portrait">
   <script src="home.js" defer></script>
-  <link rel="stylesheet" href="demos.css?v=vinyl">
-  <script src="demos.js?v=vinyl" defer></script>
+  <link rel="stylesheet" href="demos.css?v=auction">
+  <script src="demos.js?v=auction" defer></script>
 </head>
 <body>
 
@@ -169,7 +169,7 @@
       <span lang="en">~/projects/word-auction</span>
     </header>
     <div class="project-content">
-      <div class="row"><h3><a href="resume.html#word-auction">接龙拍卖场 — LLM 估价与在线多人对局系统</a></h3><ul class="chips" lang="en"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul></div>
+      <div class="row"><h3><a href="resume.html#word-auction">接龙拍卖场 — LLM 估价与在线多人对局系统</a> <a class="play-link" href="https://holmesagent.com/" target="_blank" rel="noopener noreferrer">进入游戏<span aria-hidden="true"> ↗</span></a></h3><ul class="chips" lang="en"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul></div>
       <p>将 DeepSeek 估价接入词语接龙的回合计分，支持单人、同屏与 2 至 8 人线上好友房。围绕模型调用耗时、网络重试与服务重启，统一管理出词裁定、回合推进和推理预算。</p>
       <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
 <li><strong>提交幂等与结算一致性</strong> 针对网络抖动造成的重复出词，将提交 ID、座位和对局版本关联。重复请求返回原裁定，同一 ID 更换词语或操作类型时拒绝处理。对局结束后以 gameId 标识结算记录，玩家档案遇到已计入的对局时跳过更新，避免重试导致战绩重复累计。</li>

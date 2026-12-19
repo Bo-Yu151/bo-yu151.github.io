@@ -112,6 +112,7 @@ export const projects = [
   },
   {
     id: 'word-auction', name: '接龙拍卖场', title: 'LLM 估价与在线多人对局系统',
+    playUrl: 'https://holmesagent.com/',
     stack: ['LLM Judge', 'Multiplayer', 'Idempotency', 'Inference Budget'],
     summary: '将 DeepSeek 估价接入词语接龙的回合计分，支持单人、同屏与 2 至 8 人线上好友房。围绕模型调用耗时、网络重试与服务重启，统一管理出词裁定、回合推进和推理预算。',
     details: [

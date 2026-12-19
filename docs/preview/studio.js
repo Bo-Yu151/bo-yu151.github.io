@@ -26,12 +26,18 @@ const exhibits = {
     ]
   },
   'word-auction': {
-    title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '试玩三回合',
-    text: '接出一个物品名，AI 给它估价。既要满足接龙规则，又要尽量卖个好价钱。同一局里重复出现的物品沿用第一次的价格。',
+    title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '进入游戏', url: 'https://holmesagent.com/',
+    text: '对手刚出了「鸡腿」，你可以接「推土机」。只要读音接得上，拍品就从餐桌跳到了工地。AI 给每件拍品估价，五轮后按双方总价决出胜负。',
     reels: [
-      ['游戏首页', 'auction', '接龙拍卖场首页'],
-      ['玩法选择', 'auction-modes', '单人、同屏与在线对战'],
-      ['新手指南', 'auction-guide', '接龙拍卖场操作指南']
+      ['拍品估价', 'auction-price', '推土机的游戏估价为 50 万'],
+      ['接词输入', 'auction-turn', '用推土机接鸡腿'],
+      ['拍卖记录', 'auction-ledger', '双方总价和拍卖记录'],
+      ['胜负结算', 'auction-result', '本局胜负和新成就'],
+      ['游戏首页', 'auction', '挥金如土首页'],
+      ['接龙规则', 'auction-guide', '按尾字的读音接词'],
+      ['玩法选择', 'auction-modes', '单人、同屏和在线对战'],
+      ['开局设置', 'auction-setup', '单人挑战的开局设置'],
+      ['常客名录', 'auction-guests', '常客的偏好与估价倍率']
     ]
   }
 }
@@ -54,13 +60,16 @@ function mark(list, index) {
 function select(key) {
   if (!Object.hasOwn(exhibits, key) || selected === key) return
   selected = key
-  const {title, sub, text, link, reels} = exhibits[key]
+  const {title, sub, text, link, url, reels} = exhibits[key]
   const index = items.findIndex(el => el.hash === '#' + key)
   mark(items, index)
   get('title').textContent = title
   get('subtitle').textContent = sub
   get('body').textContent = text
-  get('detail').href = '../index.html#' + key
+  get('detail').href = url || '../index.html#' + key
+  get('detail').target = url ? '_blank' : '_self'
+  get('detail').rel = url ? 'noopener noreferrer' : ''
+  get('options').classList.toggle('auction-options', key === 'word-auction')
   get('detail').textContent = link + ' ↗'
   const choices = reels.map(([label], i) => {
     const button = document.createElement('button')

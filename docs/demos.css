@@ -68,17 +68,26 @@
 .demo-gallery button {grid-column:span 2}
 .demo-gallery button:nth-child(n+4) {grid-column:span 3}
 .demo-modes {display:flex;gap:20px;border-bottom:1px solid #ffffff13;padding-bottom:1px;margin-bottom:3px}
-.demo-modes button,.demo-modes button[aria-pressed],.demo button.demo-reset {border:none;background:none;border-radius:0;padding:0}
+.demo-modes button,.demo-modes button[aria-pressed] {border:none;background:none;border-radius:0;padding:0}
 .demo-modes button[aria-pressed=true] {box-shadow:0 2px var(--green)}
-.auction-heading,.demo-toolbar {display:flex;justify-content:space-between;align-items:center;gap:8px}
-.auction-heading {margin-block:-9px}
-.auction-heading h4 {margin:0}
-.demo button.demo-reset {color:var(--text);font-size:11px}
-.demo button.demo-reset:hover {color:var(--green)}
-.demo button.demo-reset:disabled {visibility:hidden}
-.auction-chain {color:var(--ink);font-size:13px;line-height:1.8}
-.auction-tally {font-size:12px;color:var(--green);font-variant-numeric:tabular-nums;margin-top:4px}
-.auction-options button:only-child {grid-column:1 / -1;color:var(--green)}
+.demo-toolbar {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row .play-link {
+  display:inline-block;white-space:nowrap;margin-left:8px;padding:6px 12px;border-radius:8px;
+  font:500 13px/1.5 var(--mono);color:var(--green);background:var(--tint);border:1px solid var(--outline);
+}
+.row .play-link:hover {color:var(--ink);background:#30d15822}
+.demo .auction-shots button {
+  padding:0;overflow:hidden;aspect-ratio:8/5;position:relative;background:#090909;
+}
+.demo .auction-shots button[aria-pressed=true] {border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.demo .auction-shots button[aria-pressed=false]:hover {border-color:var(--text)}
+.auction-shots img {display:block;width:100%;height:100%;object-fit:cover}
+#word-auction .demo-copy {min-height:3.6em}
+@container (max-width:675px) {
+  #word-auction .row h3 {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  #word-auction .row h3 a:first-child {word-break:keep-all;overflow-wrap:anywhere}
+  .row .play-link {margin-left:0}
+}
 .muse-shots {display:flex;gap:18px;border-top:1px solid var(--rule);padding-top:12px}
 .demo .muse-shots button {display:flex;align-items:center;gap:8px;border:none;padding:0;background:none}
 .demo .muse-shots button:hover {color:var(--green)}
