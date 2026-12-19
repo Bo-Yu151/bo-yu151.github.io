@@ -86,11 +86,20 @@
     stage.replaceChildren(open)
   }
 
-  function watch(stage, name, label, chapters, onTime) {
+  function watch(stage, name, label, chapters, onTime, subtitles) {
     const video = node('video')
     video.playsInline = true
     video.preload = 'none'
     video.setAttribute('aria-label', label)
+    if (subtitles) {
+      const track = node('track')
+      track.kind = 'subtitles'
+      track.label = 'English'
+      track.srclang = 'en'
+      track.src = asset(subtitles, 'vtt')
+      track.default = document.documentElement.lang === 'en'
+      video.append(track)
+    }
     const cover = button('', () => jump(0), 'demo-cover')
     cover.setAttribute('aria-label', t('播放', 'Play ') + label)
     const poster = node('img')
@@ -144,19 +153,40 @@
     onPanelChange.observe(panel, {attributes:true, attributeFilter:['hidden']})
   }
 
-  function gallery(id, items, title) {
+  function gallery(id, items, title, clip) {
     const {stage, controls} = mount(id, title)
     const detail = node('div', 'demo-copy')
     detail.setAttribute('aria-live', 'polite')
     const picker = choices(items.map(item => item[0]), select, 'demo-gallery')
-    controls.append(picker.group, detail)
     function select(i) {
       const [, file, alt, text] = items[i]
       picker.mark(i)
       still(stage, file, alt)
       detail.textContent = text
     }
-    select(0)
+    if (!clip) {
+      controls.append(picker.group, detail)
+      return select(0)
+    }
+    const modes = choices([t('讲解与追问', 'Guided demo'), t('界面截图', 'Screenshots')], switchMode, 'demo-modes')
+    const panel = node('div')
+    controls.append(modes.group, panel)
+    let current
+    function switchMode(i) {
+      if (current === i) return
+      current = i
+      stage.querySelector('video')?.pause()
+      modes.mark(i)
+      if (i === 0) {
+        detail.remove()
+        panel.replaceChildren(watch(stage, clip.file, clip.label, clip.chapters, null, clip.subtitles))
+      } else {
+        panel.replaceChildren(picker.group)
+        controls.append(detail)
+        select(0)
+      }
+    }
+    switchMode(0)
   }
 
   gallery('holmes', [
@@ -165,7 +195,15 @@
     [t('人物关系', 'People'), 'holmes-people', t('人物关系图的分镜讲解', 'Guided view of relationships in the dossier'), t('切到讲解模式，镜头停在乔布斯与沃兹尼亚克等人的连线上。字幕和下面的进度点对应同一段讲解。', 'The guided view pauses on connections between Jobs, Steve Wozniak and others. The subtitles and progress markers follow the same narration.')],
     [t('事件时间线', 'Timeline'), 'holmes-timeline', t('按时间排列的事件卡片', 'Event cards in chronological order'), t('时间线把散落的事件排到同一根轴上。沿年份定位到一张卡片，就能把当年的产品和公司变化放在一起读。', 'The timeline puts events on a shared axis. Pick a year to see how product releases lined up with changes at the company.')],
     [t('行情调查', 'Markets'), 'holmes-stock', t('伊顿公司的历史行情快照', 'Archived price chart for Eaton'), t('换一个调查对象，先从伊顿公司的历史行情中选一段波动，再对照同期财报与新闻。图中为存档数据。', 'A separate case starts with a move in Eaton’s share price. Compare the selected period with earnings reports and news from the same dates. This view uses archived data.')]
-  ], t('Holmes 调研界面', 'Holmes research views'))
+  ], t('Holmes 调研界面', 'Holmes research views'), {
+    file: 'holmes-brief', subtitles: 'holmes-brief.en',
+    label: t('侦探猫讲解乔布斯卷宗与卡片追问', 'Steve Jobs briefing and a follow-up on Wozniak’s card'),
+    chapters: [
+      [0, t('人物简介', 'Profile')],
+      [13, t('事件时间线', 'Timeline')],
+      [42.8, t('卡片追问', 'Follow-up')]
+    ]
+  })
 
   gallery('ward', [
     [t('值班首页', 'Overview'), 'ward-home', t('词鉴值班室列出需要复核的肠粉和核电站', 'WARD lists two entries for review, rice noodle rolls and a nuclear power plant'), t('“肠粉”多次被拒，“核电站”却按空厂房计价。词鉴把这两条记录列在首页，点开就能查原因。', 'The game repeatedly rejected “rice noodle rolls” and priced a nuclear power plant as an empty factory. WARD flags both entries for review.')],
