@@ -127,12 +127,12 @@ const copy = {
   },
   muse: {
     name: 'Muse', title: 'A voice-controlled 3D record player',
-    summary: '“I’m exhausted.” Then, “I want to hear Leehom Wang.” Finally, “Play Huo Li Quan Kai.” Muse builds a playlist for the listener’s mood, switches to an artist and finds a specific track. Each request sends a new queue to the 3D record player, which picks up and changes records.',
+    summary: 'I built an AI plug-in for Muse that takes requests in multiple languages by text or in Mandarin by voice. Listeners can ask for “Huo Li Quan Kai,” name an artist like Leehom Wang or simply say “I’m exhausted” for a relaxing playlist. Muse also chats and explains music theory. The agent sends the queue to a 3D turntable that changes records automatically.',
     details: [
-      ['Following a conversation', 'Recent dialogue, the current track and active filters help distinguish playback commands, a fresh search and a refinement. A follow-up changes only the fields the listener mentions. Starting over resets the filters. Pause and resume run locally without rebuilding the playlist.'],
+      ['Conversation context', 'Muse uses the recent conversation, current track and active filters to tell a new request from a refinement. Follow-ups update only the preferences mentioned. Pause and resume run locally.'],
       ['Recognizing versions', 'I combined NetEase Cloud Music playlists, Bilibili favorites and local audio under shared track IDs. Cached artist, genre and style tags support retrieval. Separating originals, covers, live takes, clips and tutorials helps preserve the requested recording and filter out unrelated videos.'],
       ['Ranking and fallback', 'The local ranker records matches on title, artist, mood, activity and genre. It downweights recent plays and spaces out songs by the same artist. When a query is too narrow, Muse keeps the named artist or song, relaxes other filters first and flags that change in the interface.'],
-      ['Handling records', 'Track IDs map the queue to positions in a three.js carousel. One arm places the first record on the turntable while a smaller arm sorts the rest. Audio and animation run independently. Rapid skips change the audio immediately and the arm catches up with the final selection.']
+      ['Handling records', 'Track IDs locate records on a three.js carousel. One arm loads the first record while another sorts the rest. Audio runs independently, so a rapid skip changes the music immediately and the arm catches up.']
     ]
   }
 }

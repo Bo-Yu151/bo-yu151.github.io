@@ -3,8 +3,8 @@ const exhibits = {
     title: '牧羊犬', sub: '实时策略游戏里的 AI 搭档', link: '查看项目与实战记录',
     text: '你教它一套打法，它先在沙盘上演给你看。看它怎样派兵探路、集结进攻，又在基地遇袭时掉头回防。',
     reels: [
-      ['战术预演', 'shepherd', '牧羊犬在沙盘上预演玩家的战术', '00:18'],
-      ['实战节选', 'battle', '一局实战中的建设、集结、回防与反击', '00:57']
+      ['战术预演', 'shepherd', '牧羊犬在沙盘上预演玩家的战术', true],
+      ['实战节选', 'battle', '一局实战中的建设、集结、回防与反击', true]
     ]
   },
   holmes: {
@@ -17,13 +17,9 @@ const exhibits = {
     ]
   },
   muse: {
-    title: 'Muse', sub: '三句话，唱机换了三张碟', link: '查看歌单、取碟细节与项目介绍',
-    text: '先说心情，再选歌手，最后点一首歌。智能体根据每轮对话重排播放队列，驱动黑胶点唱机自动取碟、换碟。录屏使用示例曲库，静音并压缩了等待时间。',
-    reels: [
-      ['说心情', 'muse', '“我好累啊。”智能体排出 20 首歌，先放林俊杰的《她说》。', '00:42', 0],
-      ['换歌手', 'muse', '“我想听王力宏。”唱机换上王力宏精选的第一首《依然爱你》。', '00:42', 13],
-      ['点单曲', 'muse', '“我想听火力全开。”智能体找到单曲，唱机换碟播放。', '00:42', 27]
-    ]
+    title: 'Muse', link: '查看项目介绍',
+    text: '一台可以聊天的黑胶唱机。Muse 能根据心情编排歌单，也能在听歌时讲解节奏和和声。',
+    reels: [['', 'muse', 'Muse 黑胶点唱机', true]]
   },
   'word-auction': {
     title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '查看项目介绍',
@@ -64,14 +60,17 @@ function select(key) {
   const index = items.findIndex(el => el.hash === '#' + key)
   mark(items, index)
   get('title').textContent = title
-  get('subtitle').textContent = sub
+  get('subtitle').hidden = !sub
+  get('subtitle').textContent = sub || ''
   get('body').textContent = text
   get('detail').href = '../index.html#' + key
   get('detail').hidden = key === 'word-auction'
   get('game-address').hidden = key !== 'word-auction'
   get('options').classList.toggle('auction-options', key === 'word-auction')
   get('detail').textContent = link + ' ↗'
-  const choices = reels.map(([label], i) => {
+  const single = reels.length === 1
+  get('options').parentElement.hidden = single
+  const choices = single ? [] : reels.map(([label], i) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = label
@@ -83,16 +82,14 @@ function select(key) {
   function show(i, direct = false) {
     pause()
     mark(choices, i)
-    const [label, file, description, duration, offset = 0] = reels[i]
+    const [label, file, description, isVideo] = reels[i]
     const asset = ext => '../media/' + file + ext + (file === 'muse' ? '?v=conversation' : '')
-    get('medium').textContent = '0' + (index + 1) + ' / 04　' + (duration ? '录屏' : '界面实拍')
-    get('duration').textContent = duration ? duration + ' · 静音' : '0' + (i+1) + ' / 0' + reels.length
-    const cover = document.createElement(duration ? 'button' : 'a')
+    const cover = document.createElement(isVideo ? 'button' : 'a')
     const img = new Image()
     img.src = asset('.webp')
     img.alt = description
     cover.append(img)
-    if (duration) {
+    if (isVideo) {
       cover.type = 'button'
       cover.className = 'play'
       cover.setAttribute('aria-label', '播放' + title + label)
@@ -102,12 +99,6 @@ function select(key) {
         video.setAttribute('aria-label', description)
         video.poster = img.src
         video.src = asset('.mp4')
-        video.currentTime = offset
-        if (reels.every(reel => reel[1] === file)) {
-          video.addEventListener('timeupdate', () => {
-            mark(choices, reels.findLastIndex(reel => video.currentTime >= (reel[4] || 0)))
-          })
-        }
         screenArea.replaceChildren(video)
         if (!direct) video.focus({preventScroll:true})
         video.play().catch(error => {
@@ -126,7 +117,7 @@ function select(key) {
       cover.setAttribute('aria-label', '放大查看' + description)
     }
     screenArea.replaceChildren(cover)
-    if (duration && direct) cover.click()
+    if (isVideo && direct) cover.click()
   }
   show(0)
 }

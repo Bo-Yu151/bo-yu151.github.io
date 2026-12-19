@@ -108,7 +108,7 @@
         if (document.activeElement === document.body) video.focus({preventScroll:true})
       }
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block:'nearest'})
-      video.currentTime = chapters[i][0] + 0.08
+      if (chapters) video.currentTime = chapters[i][0] + 0.08
       video.play().catch(error => {
         if (error.name === 'AbortError' || !video.isConnected) return
         const link = node('a', 'demo-fallback', t('打开原视频 ↗', 'Open video ↗'))
@@ -116,6 +116,7 @@
         stage.replaceChildren(link)
       })
     }
+    if (!chapters) return
     const list = choices(chapters.map(ch => ch[1]), jump, 'demo-chapters')
     let last = -1
     function sync() {
@@ -143,12 +144,12 @@
     onPanelChange.observe(panel, {attributes:true, attributeFilter:['hidden']})
   }
 
-  function gallery(id, items, title, label) {
+  function gallery(id, items, title) {
     const {stage, controls} = mount(id, title)
     const detail = node('div', 'demo-copy')
     detail.setAttribute('aria-live', 'polite')
     const picker = choices(items.map(item => item[0]), select, 'demo-gallery')
-    controls.append(node('div', 'demo-meta', label), node('h4', '', title), picker.group, detail)
+    controls.append(picker.group, detail)
     function select(i) {
       const [, file, alt, text] = items[i]
       picker.mark(i)
@@ -164,7 +165,7 @@
     [t('人物关系', 'People'), 'holmes-people', t('人物关系图的分镜讲解', 'Guided view of relationships in the dossier'), t('切到讲解模式，镜头停在乔布斯与沃兹尼亚克等人的连线上。字幕和下面的进度点对应同一段讲解。', 'The guided view pauses on connections between Jobs, Steve Wozniak and others. The subtitles and progress markers follow the same narration.')],
     [t('事件时间线', 'Timeline'), 'holmes-timeline', t('按时间排列的事件卡片', 'Event cards in chronological order'), t('时间线把散落的事件排到同一根轴上。沿年份定位到一张卡片，就能把当年的产品和公司变化放在一起读。', 'The timeline puts events on a shared axis. Pick a year to see how product releases lined up with changes at the company.')],
     [t('行情调查', 'Markets'), 'holmes-stock', t('伊顿公司的历史行情快照', 'Archived price chart for Eaton'), t('换一个调查对象，先从伊顿公司的历史行情中选一段波动，再对照同期财报与新闻。图中为存档数据。', 'A separate case starts with a move in Eaton’s share price. Compare the selected period with earnings reports and news from the same dates. This view uses archived data.')]
-  ], t('从一个问题到一份卷宗', 'From question to dossier'), t('界面实拍 · 5 个视图', '5 screenshots · Chinese interface'))
+  ], t('Holmes 调研界面', 'Holmes research views'))
 
   gallery('ward', [
     [t('值班首页', 'Overview'), 'ward-home', t('词鉴值班室列出需要复核的肠粉和核电站', 'WARD lists two entries for review, rice noodle rolls and a nuclear power plant'), t('“肠粉”多次被拒，“核电站”却按空厂房计价。词鉴把这两条记录列在首页，点开就能查原因。', 'The game repeatedly rejected “rice noodle rolls” and priced a nuclear power plant as an empty factory. WARD flags both entries for review.')],
@@ -173,37 +174,21 @@
     [t('人工决定', 'Decision'), 'ward-note', t('在词鉴的人工决定表单中填写核电站的处理意见', 'Recording a review decision for the power plant'), t('维护者在「人工决定」里写下“为核电站单独建词条，保留其他厂房的价格”。保存后可以查回这条意见，游戏里的报价保持不变。', 'A reviewer proposes a separate entry for the plant. WARD can retrieve that note on the next visit. The game price stays unchanged pending review.')],
     [t('安全巡检', 'Monitoring'), 'ward-health', t('词鉴的站外巡检结果和站内服务错误告警', 'External checks and a server error alert in WARD'), t('这次本地演练中，首页和健康接口都能访问，游戏服务却接连报错。词鉴把站外巡检结果和站内告警放在一起，方便对照。', 'In this local simulation, the home page and health endpoint respond while the game logs a burst of errors. WARD shows both sets of observations together.')],
     [t('恢复记录', 'Recovery'), 'ward-timeline', t('同一告警的触发和解除记录', 'Timeline of the same alert opening and clearing'), t('“今天网站告警有什么变化？”词鉴列出触发和解除的时间。解除说明当前已不满足告警条件，根因还要继续查。', '“What changed today?” WARD shows when the alert opened and cleared. The current error rate has fallen below the threshold. The cause still needs investigation.')]
-  ], t('词鉴值班室', 'Inside WARD'), t('本地界面实拍 · 示例数据', 'Local build · Sample data'))
+  ], t('词鉴值班室', 'Inside WARD'))
 
   function muse() {
     const {stage, controls} = mount('muse', t('Muse 黑胶点唱机使用演示', 'Muse record player demo'))
-    const chapters = [
-      [0, t('说心情', 'Mood'), t('“我好累啊。”Muse 排出 20 首适合休息的歌，先放林俊杰的《她说》。唱机取出第一张唱片，小臂开始整理后面的歌。', '“I’m exhausted.” Muse queues 20 songs to unwind to, starting with JJ Lin’s “She Says.” One arm lifts the first record while the other arranges the rest.')],
-      [13, t('换歌手', 'Artist'), t('“我想听王力宏。”Muse 重新选出 10 首歌，从《依然爱你》开始。唱机收回上一张唱片，换上新碟。', '“I want to hear Leehom Wang.” Muse builds a ten-song selection and the player swaps records to start “Still in Love with You.”')],
-      [27, t('点单曲', 'Song'), t('“我想听火力全开。”这次 Muse 直接找出王力宏的《火力全开》，把单曲交给唱机。机械臂换好唱片，唱针落下，歌曲开始播放。', '“Play Huo Li Quan Kai.” Muse finds the requested track by Leehom Wang and sends it straight to the player. The arm changes the record and the needle drops.')]
-    ]
-    const description = node('div', 'demo-copy')
-    const list = watch(stage, 'muse', t('Muse 黑胶点唱机，从三轮对话选曲到机械臂换碟，静音录屏', 'Silent recording of Muse, from three typed requests to a change of record'),
-      chapters, i => { description.textContent = chapters[i][2] })
-    const shots = node('div', 'muse-shots')
-    for (const [name, label, alt] of [
-      ['muse-playlist', t('歌单', 'Playlist'), t('王力宏精选歌单，前三首是《依然爱你》《唯一》和《心中的日月》', 'The first three tracks in the Leehom Wang selection')],
-      ['muse-pickup', t('取碟', 'Pickup'), t('机械臂为王力宏精选歌单取出《依然爱你》', 'The arm lifts a record from the Leehom Wang selection')]
+    watch(stage, 'muse', t('Muse 黑胶点唱机', 'Muse record player'))
+    controls.classList.add('muse-shots')
+    controls.addEventListener('click', () => stage.querySelector('video')?.pause())
+    for (const [name, label] of [
+      ['muse-playlist', t('歌单', 'Playlist')],
+      ['muse-pickup', t('取碟', 'Record pickup')]
     ]) {
-      const image = node('img')
-      image.loading = 'lazy'
-      image.alt = ''
-      image.src = asset(name)
-      const open = button('', () => {
-        stage.querySelector('video')?.pause()
-        expandImage(image.src, alt)
-      })
-      open.setAttribute('aria-label', t('放大查看', 'Enlarge ') + label)
-      open.append(image, node('span', '', label + ' ↗'))
-      shots.append(open)
+      const shot = node('div', 'demo-stage')
+      still(shot, name, label)
+      controls.append(shot)
     }
-    controls.append(node('div', 'demo-meta', t('42 秒 · 静音 · 示例曲库 · 等待已加速', '42 s · Silent · Sample library · Waits shortened')),
-      node('h4', '', t('三句话，唱机换了三张碟', 'Three requests, three records')), list, description, shots)
   }
   muse()
 
@@ -211,7 +196,7 @@
     const {stage, controls} = mount('shepherd', t('牧羊犬实战与推演', 'Shepherd gameplay and simulations'))
     const clips = [
       {
-        file:'battle', title:t('把这一局交给牧羊犬', 'Shepherd plays a match'), meta:t('实战节选 · 57 秒 · 加速静音', '57 s · Sped up · Silent'),
+        file:'battle', label:t('牧羊犬实战录像', 'Shepherd match'),
         chapters:[
           [0, t('基地建设', 'Build'), t('基地车展开后，牧羊犬先建磁能反应炉，再放下兵营。留意右侧生产栏里移动的光标。', 'Once the construction vehicle deploys, Shepherd builds a Tesla reactor and then a barracks. Watch the cursor in the production panel on the right.')],
           [10, t('步兵集结', 'Rally'), t('动员兵陆续走出兵营。作战光标把他们编到一起，基地光标同时继续安排生产。', 'Conscripts file out of the barracks. One cursor groups them into a squad while the other keeps production going at the base.')],
@@ -222,7 +207,7 @@
         ]
       },
       {
-        file:'shepherd', title:t('开打之前，先看它怎么理解', 'How Shepherd reads the plan'), meta:t('机库预演 · 18 秒 · 无声', '18 s · Hangar preview · Silent'),
+        file:'shepherd', label:t('牧羊犬机库预演', 'Shepherd tactics preview'),
         chapters:[
           [0, t('开局', 'Opening'), t('先派一只警犬探路。左侧沙盘演示行动方向，右侧高亮的是战术板中对应的规则。', 'A dog scouts ahead. The map on the left shows its route while the tactics board highlights the matching rule on the right.')],
           [3.2, t('主攻', 'Attack'), t('步兵、坦克和步兵车凑齐后编队出发。若编队剩余兵力不足四成，就撤回基地。', 'Infantry, tanks and transports move out together. The group retreats if its remaining strength drops below 40%.')],
@@ -236,24 +221,18 @@
       [t('败局回放', 'Replay'), 'shepherd-replay', t('第四局的沙盘回放', 'Tactical map replay of game four'), t('选中输掉的第 4 局，回到第一次丢建筑前后，看看进攻部队和基地守军分别在什么位置。', 'In the loss in game four, rewind to the first building lost. Compare the positions of the attacking force and the defenders back at base.')]
     ]
     const modes = choices([t('实战录像', 'Match'),t('机库预演', 'Hangar'),t('四局推演', 'Simulations')], select, 'demo-modes')
-    const meta = node('div', 'demo-meta')
-    const title = node('h4')
     const content = node('div')
     const description = node('div', 'demo-copy')
-    controls.append(modes.group, meta, title, content, description)
+    controls.append(modes.group, content, description)
     function select(i) {
       stage.querySelector('video')?.pause()
       stage.classList.toggle('game-footage', i === 0)
       modes.mark(i)
       if (i < 2) {
         const clip = clips[i]
-        meta.textContent = clip.meta
-        title.textContent = clip.title
-        content.replaceChildren(watch(stage, clip.file, clip.title, clip.chapters,
+        content.replaceChildren(watch(stage, clip.file, clip.label, clip.chapters,
           k => { description.textContent = clip.chapters[k][2] }))
       } else {
-        meta.textContent = t('作战室实拍 · 另一次独立推演', 'War room · Separate simulation')
-        title.textContent = t('同一套打法，四局走向', 'One plan, four games')
         const picker = choices(shots.map(s => s[0]), show)
         content.replaceChildren(picker.group)
         function show(k) {
@@ -282,7 +261,6 @@
       [t('胜负结算', 'Results'), 'auction-result', t('五轮结束，按总价判定胜负，并列出本局新解锁的成就。', 'After five rounds, total value determines the winner. Newly unlocked achievements appear alongside the result.')],
       [t('常客名录', 'Regulars'), 'auction-guests', t('每位常客有自己的偏好，到场时会影响不同类别拍品的估价。', 'Each returning guest has preferences that change the prices of certain categories of items.')]
     ]
-    const label = node('div', 'demo-meta')
     const detail = node('div', 'demo-copy')
     detail.setAttribute('aria-live', 'polite')
     const picker = choices(screens.map(s => s[0]), select, 'auction-shots')
@@ -296,12 +274,11 @@
       target.title = title
       target.replaceChildren(thumb)
     })
-    controls.append(label, picker.group, detail)
+    controls.append(picker.group, detail)
     function select(i) {
       const [title, file, text] = screens[i]
       picker.mark(i)
       still(stage, file, title + ' · ' + text)
-      label.textContent = t('《挥金如土》实拍 · ', 'Word Auction · ') + title
       detail.textContent = text
     }
     select(5)

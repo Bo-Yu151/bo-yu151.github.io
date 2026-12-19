@@ -42,7 +42,7 @@ function language(current, style) {
 }
 
 function page(l, style, body) {
-  const version = style === 'home' ? 'ward-ui' : 'tracing'
+  const version = style === 'home' ? 'muse-copy' : 'tracing'
   const file = l[style]
   const url = absolute(file)
   const title = style === 'home' ? l.heading : l.cvTitle
