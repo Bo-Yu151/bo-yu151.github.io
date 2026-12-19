@@ -87,13 +87,13 @@
 <li><strong>赛后复盘与版本管理</strong> 在赛后小结中按时间整理关键事件和玩家接管记录。玩家可以回到当时的局面，讨论为什么回防过晚或进攻中断，再把修改写回战术板。按存档分别保存战术修订、推演战绩和对局记录，支持选择两版战术直接对战。</li></ul>
     </article>
 <article class="work" id="holmes">
-      <header><h3><a href="https://bo-yu151.github.io/#holmes">Holmes — 福尔摩斯 · AI 调研与证据工作台</a></h3><ul class="chips"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul></header>
-      <p>面向人物、事件与金融调研构建多阶段调查 Agent。将问题拆成检索计划，逐条复核材料，再生成带出处的简报、时间线与交互式证据卡片。</p>
-      <ul class="points"><li><strong>Agent 编排与并发检索</strong> Planner 识别调查对象与任务类型，按阶段拆分检索词。Executor 使用最多 5 个并发线程执行 Web Search，单条查询单独计时并隔离超时和失败。通过 FastAPI 向前端回传计划、查询状态与引用片段，首轮配图检索与文本调查并行，共用本次配图预算。</li>
-<li><strong>歧义澄清与成稿条件</strong> 针对检索接口正常返回、内容却只有“未找到相关信息”的情况，分别统计有效笔记数量和总文本量。对象有歧义时先请求用户补充身份线索，材料不足时返回已查范围和缺失信息，终止后续简报与卡片生成，避免用“未检索到信息”推断事件没有发生。</li>
-<li><strong>CaseGuard 同案核验</strong> 同一天、同一城市发生的相似事件可能被检索模型拼成一条记录。将调查笔记拆为可独立核验的片段，提取引用网址并回查原网页摘要，结合用户问题和目标事件逐条判定。仅将核验通过的片段交给配图、简报和出处模块，保留原始笔记供复核。</li>
-<li><strong>证据归集与交互呈现</strong> 将笔记中的引用行关联到检索阶段、查询词和原始链接，按案件保存计划与执行记录。Briefing 根据核验后的材料组织叙述，Director 将简报拆成展示场景。用户沿时间线查看事件时，可以从对应卡片回到支持该判断的原始报道。</li>
-<li><strong>金融事件聚类</strong> 接入 Twelve Data 行情、SEC EDGAR 财报与 SerpAPI 新闻。将标题向量的余弦距离与日期惩罚组合，采用平均链接层次聚类归并同一事件的多篇报道。以接近簇中心的标题代表事件，将 event_id 回写到每条证据，保留来源、发布时间和可信度，支持从行情异动回查相关新闻。</li></ul>
+      <header><h3><a href="https://bo-yu151.github.io/#holmes">Holmes — 侦探猫 · AI 调研与证据工作台</a></h3><ul class="chips"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul></header>
+      <p>我希望 AI 能指着画面讲解，用户也能指着画面追问。我开发的调研智能体「侦探猫」可以围绕人物、事件和金融市场开展多阶段调查，把核验过的资料整理成动态简报。随着语音讲解，镜头在人物关系图和事件时间线之间移动，字幕和卡片高亮同步更新。用户选中的证据卡片会成为下一次追问的上下文。</p>
+      <ul class="points"><li><strong>分镜与画面渲染</strong> 模型把讲稿拆成分镜，用 JSON 标明每一段讲什么、镜头该对准哪张卡片。我把卡片布局、运镜和高亮做成可复用的前端组件。换一份简报，只需传入新的数据和分镜，省去反复生成网页和动画代码的 token 开销。</li>
+<li><strong>围绕证据卡片追问</strong> 讲到乔布斯和沃兹尼亚克的合作时，用户可以点选人物卡，直接问“这条的出处呢？”侦探猫会在卡片旁展开相关摘录和原始链接。如果现有资料回答不了追问，用户可以带着选中的人物和问题发起新调查。</li>
+<li><strong>多阶段检索</strong> Planner 识别调查对象，按阶段规划检索词。Executor 并发执行多条查询，配图检索与首轮文字调查同步进行。遇到同名人物时先请用户补充身份线索，证据不足时只列出已查范围和缺失的信息。</li>
+<li><strong>CaseGuard 同案核验</strong> 同一天、同一城市发生的相似事件容易被混在一起。我将调查笔记拆成可独立核验的片段，逐条回查引用网页的摘要，确认每条材料都指向目标事件，再用于撰写简报和制作卡片。</li>
+<li><strong>金融事件聚类</strong> 整合 Twelve Data 行情、SEC EDGAR 财报和 SerpAPI 新闻。根据标题向量的余弦距离和报道的时间间隔，用层次聚类归并同一事件的多篇报道。用户可以从一段股价波动回查同期财报，比较不同媒体对同一事件的描述。</li></ul>
     </article>
 <article class="work" id="subconscious-ai">
       <header><h3><a href="https://bo-yu151.github.io/#subconscious-ai">潜意识 AI — Agent 失败记忆与策略恢复实验</a></h3><ul class="chips"><li>Agent Memory</li><li>Ablation</li><li>RaidWorld</li><li>Chrono Divide</li></ul></header>
