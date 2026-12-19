@@ -31,7 +31,9 @@ function page(file, title, style, body) {
   <meta property="og:url" content="${url}">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="${style}.css">
-  <script src="${style}.js" defer></script>
+  <script src="${style}.js" defer></script>${style === 'home' ? `
+  <link rel="stylesheet" href="demos.css">
+  <script src="demos.js" defer></script>` : ''}
 </head>
 <body>
 ${body}

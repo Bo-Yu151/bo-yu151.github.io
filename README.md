@@ -11,4 +11,13 @@ GitHub Pages 从 `main` 分支的 `docs/` 目录发布纯静态页面。页面�
 3. 使用已安装的 Chrome 和 Playwright 运行 `node src/pdf.cjs` 导出 PDF。首次使用可运行 `npm install --no-save --no-package-lock playwright`。导出后核对三页 A4 中的字体与分页。
 4. 将源文件和生成的 `docs/` 一起提交到 `main`。
 
+## 项目演示
+
+主页的交互在 `docs/demos.js` 和 `docs/demos.css` 中，公开截图和静音录屏在 `docs/media/`。更换视频后要同步更新章节时间和封面。浏览器在访客选择章节或播放时才请求视频，切换项目会暂停播放。
+
+- 牧羊犬的实战片段剪自同一局，战术机库和四局推演分别展示预演与独立模拟结果。
+- Holmes 使用存档截图，人物卷宗和历史行情为两个独立案例。
+- 接龙拍卖场使用原版截图和单独实现的三回合试玩。估价来自预设词表，所有计算在浏览器本地完成。
+- Muse 的录屏包含 11 个场景，每段 122 帧，帧率为 24 fps。
+
 页面结构与排版参考 [龙万洲的个人主页](https://champlong29.github.io/)。头像使用 AI 生成的原创插画。
