@@ -4,9 +4,8 @@ const tabs = [...document.querySelectorAll('.tabs a')]
 const panels = tabs.map(a => document.querySelector(a.hash))
 
 function markSection() {
-  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-  const current = bottom ? sections.length - 1 :
-    sections.findLastIndex(section => section.getBoundingClientRect().top < window.innerHeight * .35)
+  const line = innerHeight * .5
+  const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= line)
   navLinks.forEach((a, i) => {
     if (i === current) a.setAttribute('aria-current', 'location')
     else a.removeAttribute('aria-current')
@@ -63,28 +62,60 @@ window.addEventListener('scroll', markSection, {passive:true})
 window.addEventListener('resize', markSection)
 window.addEventListener('load', markSection)
 
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !location.hash) {
-  const greeting = document.querySelector('.greeting')
-  const text = greeting.innerText.replace(/\n/g, ' ')
-  const walker = document.createTreeWalker(greeting, NodeFilter.SHOW_TEXT)
-  const chunks = []
-  let offset = 0
-  while (walker.nextNode()) {
-    const node = walker.currentNode
-    chunks.push({node, offset, value:node.data})
-    offset += node.length
-  }
-  greeting.style.minHeight = greeting.offsetHeight + 'px'
-  greeting.setAttribute('aria-label', text)
-  const start = performance.now()
-  function type(now) {
-    const length = Math.max(3, Math.floor((now - start) / 27))
-    for (const chunk of chunks) {
-      chunk.node.data = chunk.value.slice(0, Math.max(0, length - chunk.offset))
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+if (motion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      target.classList.remove('waiting')
+      reveal.unobserve(target)
     }
-    greeting.querySelector('br').hidden = length < chunks.at(-1).offset
-    if (length < offset) requestAnimationFrame(type)
-    else greeting.style.removeProperty('min-height')
-  }
-  requestAnimationFrame(type)
+  }, {threshold:.05, rootMargin:'0px 0px -40px 0px'})
+  const blocks = [document.querySelector('.intro'), ...sections]
+  blocks.forEach((block, index) => {
+    block.style.setProperty('--delay', (index * 100) + 'ms')
+    block.classList.add('reveal', 'waiting')
+    reveal.observe(block)
+  })
 }
+
+const typing = document.querySelector('.greeting')
+const sentences = JSON.parse(document.querySelector('#lines').textContent)
+let timer, line = 0, count = 0
+function write(length) {
+  const parts = []
+  for (const [style, text] of sentences[line]) {
+    if (length <= 0) break
+    const part = document.createElement('span')
+    part.className = style
+    part.textContent = text.slice(0, length)
+    parts.push(part)
+    length -= text.length
+  }
+  typing.replaceChildren(...parts)
+}
+function type() {
+  const total = sentences[line].reduce((n, part) => n + part[1].length, 0)
+  write(++count)
+  timer = count < total ? setTimeout(type, 30 + Math.random()*40) : setTimeout(erase, 2000)
+}
+function erase() {
+  write(--count)
+  if (count > 0) {
+    timer = setTimeout(erase, 20 + Math.random()*15)
+  } else {
+    line = (line+1) % sentences.length
+    timer = setTimeout(type, 400)
+  }
+}
+function play() {
+  clearTimeout(timer)
+  line = count = 0
+  if (motion.matches) {
+    write(0)
+    timer = setTimeout(type, 600)
+  } else write(Infinity)
+}
+motion.addEventListener('change', play)
+play()
