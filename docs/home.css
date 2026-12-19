@@ -33,7 +33,7 @@ aside {position:fixed;inset:0 auto 0 0;width:var(--rail);border-right:1px solid 
 .avatar {position:relative;width:88px;height:88px;margin:0 auto 20px}
 .avatar::before,.avatar::after {content:"";position:absolute;border-radius:50%}
 .avatar::before {inset:-3px;opacity:.7;background:conic-gradient(var(--green),var(--cyan),var(--blue),var(--purple),var(--green))}
-.avatar::after {inset:0;background:#f9f9fb url(avatar.jpg) center top / cover no-repeat}
+.avatar::after {inset:0;background:#fff url(avatar.jpg?v=portrait) center top / cover no-repeat}
 h1 {margin-bottom:4px;font:400 26px/1.6 var(--display);color:var(--cyan)}
 @supports (background-clip:text) {
   h1 {background:linear-gradient(135deg,var(--green),var(--cyan),var(--blue),var(--purple)) 0 50%/200% 200%;background-clip:text;color:transparent}

@@ -42,7 +42,7 @@ function language(current, style) {
 }
 
 function page(l, style, body) {
-  const version = style === 'home' ? 'presenter-cv' : 'tracing'
+  const version = style === 'home' ? 'portrait' : 'tracing'
   const file = l[style]
   const url = absolute(file)
   const title = style === 'home' ? l.heading : l.cvTitle
