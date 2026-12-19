@@ -43,12 +43,13 @@ export const internship = {
 const copy = {
   xblockflow: {
     name: 'XBlockFlow', title: 'Tracing blockchain transactions across multiple leads',
-    summary: 'A missed transfer can hide every account downstream. I built an agent that explores a transaction graph along multiple branches, screens accounts using independent detectors and keeps the evidence behind each shortlist.',
+    summary: 'Given starting addresses and transaction records, XBlockFlow produces a shortlist of suspicious accounts and an investigation report. Investigators can trace the flow of funds and check why each account made the list.',
     details: [
-      ['Reusable traces', 'I implemented layered tracing, per-hop filtering and directed reachability as separate graph operations. Filters combine the share of funds transferred, the recipient’s outgoing activity, holding time and amount. Separating tracing from screening lets me test several vote thresholds on the same paths without querying the graph again.'],
-      ['Connecting leads to a case', 'A detector may flag a risky account unrelated to the investigation. Starting with the case seeds, I attach a follow-up trace only if at least one of its starting accounts is already reachable. I revisit pending traces until the reachable set stops growing. This keeps disconnected flows out of the case.'],
-      ['Screening accounts', 'An intermediary can carry funds even when it scores low. The agent keeps it in the path during exploration. Seven independent detectors each cast at most one vote per account on the original graph. Branches share those votes and apply their own thresholds, so the final list can omit an address the trace passed through.'],
-      ['Consensus and review', 'I calculated pairwise Dice similarity between nonempty shortlists and selected the list with the highest average overlap, retaining its full branch history. Pooling votes by account scored higher on F1 in both development sets, but some decisions required evidence from several branches. I evaluated accuracy and review effort separately.']
+      ['Tracing strategies', 'I mapped transfers between accounts as a directed graph. An LLM uses the distribution of transfer amounts and account activity to propose several strategies. One branch might follow the largest shares of a payment. Another might follow funds that move on quickly.'],
+      ['Following up on leads', 'I built tools for account lookup, path sampling and multi-hop tracing. After each round, the system checks which recipients still have unexplored outgoing transfers. Those leads can trigger another round even if the model suggests stopping.'],
+      ['Linking evidence to the case', 'Suppose a follow-up reveals that A paid B. The system checks whether it can trace funds from the starting addresses to A. If it cannot, it sets the record aside and checks again as new paths emerge.'],
+      ['Screening accounts', 'Detectors flag accounts based on signals such as transaction counts and fund flows. Each detector gets at most one vote per account. Branches can apply different vote thresholds to a shared trace without repeating queries.'],
+      ['Choosing a shortlist', 'I used the Dice coefficient to compare pairs of nonempty lists and kept the one with the highest average overlap. Reviewers can check every entry against a single investigation history without assembling evidence from several branches.']
     ]
   },
   edith: {
@@ -109,7 +110,7 @@ const copy = {
     summary: 'Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.',
     details: [
       ['Checking valuations', 'I validate the item, category and price, then check banned words against the rules for that match. Incomplete or contradictory responses never enter the score.'],
-      ['WARD security agent', 'Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. Refining the criteria cut candidate pairs from 227 to 23 in an offline test on 667 items. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.'],
+      ['WARD security agent', 'Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.'],
       ['Preventing duplicates', 'I bind submissions to a seat and game revision. Retries return the original ruling. Changing the word or action requires a new ID. Results count once per game ID.'],
       ['Recovering a room', 'Snapshots preserve seats, rules, receipts and results. After reconnecting, players keep completed valuations. An interrupted call keeps its failure receipt and requires a fresh submission ID.'],
       ['Inference costs', 'ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.']
