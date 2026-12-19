@@ -15,7 +15,7 @@
   width:100%;
   aspect-ratio:16 / 10;
   overflow:hidden;
-  border-radius:4px;
+  border-radius:9px;
   background:#090909;
   isolation:isolate;
   align-self:center;
@@ -32,7 +32,7 @@
 .demo button,.demo-dialog button {
   appearance:none;
   border:1px solid #ffffff1f;
-  border-radius:4px;
+  border-radius:7px;
   background:#ffffff04;
   color:#c9c9ce;
   font:inherit;
@@ -61,7 +61,7 @@
 .demo-controls {min-width:0;display:grid;gap:12px}
 .demo-meta {font:11px/1.55 var(--mono);color:#9c9ca3;letter-spacing:.03em}
 .demo h4 {font-size:15px;line-height:1.45;color:var(--ink);font-weight:600;margin:-6px 0 0}
-.demo-copy {font-size:13px;line-height:1.7;text-wrap:pretty}
+.demo-copy {font-size:12px;line-height:1.8;text-wrap:pretty}
 .demo-choices {display:grid;gap:6px;grid-template-columns:repeat(3, minmax(0,1fr))}
 .demo-choices button {padding-inline:4px}
 .demo-gallery {grid-template-columns:repeat(6,1fr)}

@@ -25,9 +25,11 @@ const locales = [
     tools: 'Résumé tools', back: 'Home', focus: 'Focus mode', download: 'Download PDF', skills: 'Core skills'
   }
 ]
-const sections = ['education', 'internship', 'projects']
 const absolute = file => base + (file === 'index.html' ? '' : file)
-const version = 'ward'
+const version = 'classic'
+const documentIcon = `<svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+  <path d="M3 1.5h6.5L14 6v10.5H3zM9 1.5v5h5M5.5 10h6M5.5 13H11"/>
+</svg>`
 
 function language(current, style) {
   const other = locales.find(l => l !== current)
@@ -52,7 +54,7 @@ function page(l, style, body) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${l.description}">
-  <meta name="theme-color" content="${style === 'home' ? '#121516' : '#ffffff'}">
+  <meta name="theme-color" content="${style === 'home' ? '#101012' : '#ffffff'}">
   <link rel="canonical" href="${url}">
   ${locales.map(alt => `<link rel="alternate" hreflang="${alt.lang}" href="${absolute(alt[style])}">`).join('\n  ')}
   <meta property="og:title" content="${title}">
@@ -82,7 +84,7 @@ function chips(labels) {
 }
 
 function entry(title, subtitle, dates, text = '') {
-  return `<article class="entry">
+  return `<article class="entry panel">
     <header><div><h3>${title}</h3><p>${subtitle}</p></div><span class="dates">${dates}</span></header>
     ${text}
   </article>`
@@ -90,7 +92,7 @@ function entry(title, subtitle, dates, text = '') {
 
 function section(id, title, contents) {
   return `<section id="${id}" aria-labelledby="title-${id}">
-    <h2 id="title-${id}">${title}</h2>
+    <div class="label" lang="en">${id}</div><h2 id="title-${id}">${title}</h2>
     ${contents}
   </section>`
 }
@@ -102,10 +104,11 @@ function home(l) {
   <div class="tabs" aria-label="${l.tabs}">
     ${projects.map(p => `<a href="#${p.id}" id="tab-${p.id}"${p.tab ? ` aria-label="${p.name}"` : ''}>${p.tab || p.name}</a>`).join('\n')}
   </div>
-  ${projects.map(p => `<article class="project" id="${p.id}">
+  ${projects.map(p => `<article class="project panel" id="${p.id}">
+    <header lang="en">~/projects/${p.id}</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="${l.resume}#${p.id}">${p.name} <span>${p.title}</span></a></h3>
+        <h3><a href="${l.resume}#${p.id}">${p.name} — ${p.title}</a></h3>
         ${chips(p.stack)}
       </div>
       <p>${p.summary}</p>${p.playUrl ? `
@@ -117,30 +120,36 @@ function home(l) {
   page(l, 'home', `  <a class="skip" href="#main">${l.skip}</a>
   <aside>
     <div class="identity">
-      <img class="avatar" src="avatar.jpg" width="80" height="80" alt="">
+      <div class="avatar" aria-hidden="true"></div>
+      <h1>${person.name}</h1>
       ${language(l, 'home')}
-      <h1>${person.name}${l.data === zh ? ` <span lang="en">${person.english}</span>` : ''}</h1>
-      <p>${l.degree}<br>${education[0][0]}</p>
+      <p lang="en">${person.headline}</p>
     </div>
-    <nav aria-label="${l.navigation}">
-      ${sections.map(id => `<a href="#${id}">${l[id]}</a>`).join('\n      ')}
+    <dl>
+      <div><dt>name</dt><dd lang="en">${person.english}</dd></div>
+      <div><dt>degree</dt><dd>${l.degree}</dd></div>
+      <div><dt>school</dt><dd>${education[0][0]}</dd></div>
+      <div><dt>github</dt><dd><a href="${github}">${person.github}${more}</a></dd></div>
+    </dl>
+    <nav aria-label="${l.navigation}" lang="en">
+      <a href="#education">education</a>
+      <a href="#internship">internship</a>
+      <a href="#projects">projects</a>
     </nav>
-    <div class="links">
-      <a href="${l.resume}" class="resume-link">${l.cv}${more}</a>
-      <a href="${github}">GitHub${more}</a>
-    </div>
+    <a href="${l.resume}" class="resume-link">${documentIcon}${l.cv}</a>
   </aside>
   <main id="main">
-    <div class="intro">
+    <div class="intro panel">
+      <div class="command" lang="en"><span>~</span> $ cat welcome.md</div>
       <div class="greeting" aria-hidden="true">${greeting}</div>
       <script type="application/json" id="lines">${JSON.stringify(person.greetings)}</script>
-      ${list(person.intro, 'about')}
+      <ul class="about">${person.intro.map(([what, text]) => `<li>${what} — ${text}</li>`).join('\n')}</ul>
       ${chips(person.tags)}
     </div>
     ${section('education', l.education, education.map(row => entry(...row)).join('\n'))}
     ${section('internship', l.internship, entry(internship.lab, internship.position, internship.dates, list(internship.details)))}
     ${section('projects', l.projects, projectMarkup)}
-    <footer><span>© ${person.year} ${person.name}</span><a href="${l.resume}">${l.cv}${more}</a></footer>
+    <footer><span>${person.year} ${person.name} · ${education[0][0]}</span><div><a class="mobile-resume" href="${l.resume}">${l.cv}</a><a href="${github}">GitHub${more}</a></div></footer>
   </main>`)
 }
 

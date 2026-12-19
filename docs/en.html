@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Bo Yu | AI agent research and engineering</title>
   <meta name="description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.">
-  <meta name="theme-color" content="#121516">
+  <meta name="theme-color" content="#101012">
   <link rel="canonical" href="https://bo-yu151.github.io/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://bo-yu151.github.io/">
   <link rel="alternate" hreflang="en" href="https://bo-yu151.github.io/en.html">
@@ -14,19 +14,20 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/en.html">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="language.css?v=ward">
-  <link rel="stylesheet" href="home.css?v=ward">
-  <script src="home.js?v=ward" defer></script>
-  <link rel="stylesheet" href="game-address.css?v=ward">
-  <script src="game-address.js?v=ward" defer></script>
-  <link rel="stylesheet" href="demos.css?v=ward">
-  <script src="demos.js?v=ward" defer></script>
+  <link rel="stylesheet" href="language.css?v=classic">
+  <link rel="stylesheet" href="home.css?v=classic">
+  <script src="home.js?v=classic" defer></script>
+  <link rel="stylesheet" href="game-address.css?v=classic">
+  <script src="game-address.js?v=classic" defer></script>
+  <link rel="stylesheet" href="demos.css?v=classic">
+  <script src="demos.js?v=classic" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside>
     <div class="identity">
-      <img class="avatar" src="avatar.jpg" width="80" height="80" alt="">
+      <div class="avatar" aria-hidden="true"></div>
+      <h1>Bo Yu</h1>
       <form class="language" action="index.html">
     <button type="submit" lang="zh-CN">
       <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -34,41 +35,46 @@
       </svg>中文
     </button>
   </form>
-      <h1>Bo Yu</h1>
-      <p>Master of Artificial Intelligence<br>Monash University</p>
+      <p lang="en">LLM agent harnesses, environments, evaluation and memory</p>
     </div>
-    <nav aria-label="Sections">
-      <a href="#education">Education</a>
-      <a href="#internship">Research experience</a>
-      <a href="#projects">Projects</a>
+    <dl>
+      <div><dt>name</dt><dd lang="en">Bo Yu</dd></div>
+      <div><dt>degree</dt><dd>Master of Artificial Intelligence</dd></div>
+      <div><dt>school</dt><dd>Monash University</dd></div>
+      <div><dt>github</dt><dd><a href="https://github.com/Bo-Yu151">Bo-Yu151<span aria-hidden="true"> ↗</span></a></dd></div>
+    </dl>
+    <nav aria-label="Sections" lang="en">
+      <a href="#education">education</a>
+      <a href="#internship">internship</a>
+      <a href="#projects">projects</a>
     </nav>
-    <div class="links">
-      <a href="resume-en.html" class="resume-link">View résumé<span aria-hidden="true"> ↗</span></a>
-      <a href="https://github.com/Bo-Yu151">GitHub<span aria-hidden="true"> ↗</span></a>
-    </div>
+    <a href="resume-en.html" class="resume-link"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+  <path d="M3 1.5h6.5L14 6v10.5H3zM9 1.5v5h5M5.5 10h6M5.5 13H11"/>
+</svg>View résumé</a>
   </aside>
   <main id="main">
-    <div class="intro">
+    <div class="intro panel">
+      <div class="command" lang="en"><span>~</span> $ cat welcome.md</div>
       <div class="greeting" aria-hidden="true"><span class="plain">Hi, I'm </span><span class="keyword">Bo Yu</span><span class="plain">.</span></div>
       <script type="application/json" id="lines">[[["plain","Hi, I'm "],["keyword","Bo Yu"],["plain","."]],[["plain","I build agents that "],["keyword","listen, act and learn"],["plain","."]],[["plain","How do we "],["keyword","verify"],["plain"," an agent’s work?"]],[["plain","I look at the trace and "],["keyword","what changed"],["plain","."]]]</script>
-      <ul class="about"><li><strong>Research</strong> While reproducing a blockchain tracing algorithm, I found that a small transfer below the cutoff could hide an entire downstream path. That led me to ask whether an agent could follow several leads at once.</li>
-<li><strong>Engineering</strong> I build agents for desktops, games and web research. I follow a request from the first tool call to what I can verify on screen, in a match replay or in the original reporting.</li></ul>
+      <ul class="about"><li>Research — While reproducing a blockchain tracing algorithm, I found that a small transfer below the cutoff could hide an entire downstream path. That led me to ask whether an agent could follow several leads at once.</li>
+<li>Engineering — I build agents for desktops, games and web research. I follow a request from the first tool call to what I can verify on screen, in a match replay or in the original reporting.</li></ul>
       <ul class="chips"><li>Agent runtimes</li><li>Multimodal interaction</li><li>Interactive environments</li><li>Trajectory evaluation</li><li>Memory and adaptation</li></ul>
     </div>
     <section id="education" aria-labelledby="title-education">
-    <h2 id="title-education">Education</h2>
-    <article class="entry">
+    <div class="label" lang="en">education</div><h2 id="title-education">Education</h2>
+    <article class="entry panel">
     <header><div><h3>Monash University</h3><p>Master of Artificial Intelligence</p></div><span class="dates">Feb 2025 - Dec 2026</span></header>
 
   </article>
-<article class="entry">
+<article class="entry panel">
     <header><div><h3>The University of Manchester</h3><p>Bachelor’s degree in Computer Science</p></div><span class="dates">Sep 2021 - Jul 2024</span></header>
 
   </article>
   </section>
     <section id="internship" aria-labelledby="title-internship">
-    <h2 id="title-internship">Research experience</h2>
-    <article class="entry">
+    <div class="label" lang="en">internship</div><h2 id="title-internship">Research experience</h2>
+    <article class="entry panel">
     <header><div><h3>Blockchain Lab, Zhejiang University</h3><p>Research Assistant Intern · Project Lead, XBlockFlow</p></div><span class="dates">Dec 2025 - Present</span></header>
     <ul class="points"><li><strong>Tracing split transfers</strong> I worked on blockchain agents, research datasets and model training, and deployed local inference with vLLM. While reproducing XBlockFlow, I found that pruning by a single transfer ratio could lose an intermediary and every subsequent hop when funds split. I proposed and led a multi-branch investigation project, from algorithm design through evaluation. I separated two questions. Can we find the path? Which accounts on it have enough evidence to warrant investigation?</li>
 <li><strong>Following up on leads</strong> An LLM plans account lookups, path sampling and multi-hop traces from the case summary and seed accounts. Each round records observations and keeps a separate list of accounts reached but still unexplored. The executor merges rule-based follow-ups with the model’s suggestions, removes duplicates and validates each action. It stops when it runs out of actions, new evidence or tool calls. The trace shows whether we missed a path or reached an account and later filtered it out.</li>
@@ -76,7 +82,7 @@
   </article>
   </section>
     <section id="projects" aria-labelledby="title-projects">
-    <h2 id="title-projects">Projects</h2>
+    <div class="label" lang="en">projects</div><h2 id="title-projects">Projects</h2>
 
   <div class="tabs" aria-label="Choose a project">
     <a href="#xblockflow" id="tab-xblockflow">XBlockFlow</a>
@@ -88,10 +94,11 @@
 <a href="#word-auction" id="tab-word-auction">Word Auction</a>
 <a href="#muse" id="tab-muse">Muse</a>
   </div>
-  <article class="project" id="xblockflow">
+  <article class="project panel" id="xblockflow">
+    <header lang="en">~/projects/xblockflow</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#xblockflow">XBlockFlow <span>Tracing blockchain transactions across multiple leads</span></a></h3>
+        <h3><a href="resume-en.html#xblockflow">XBlockFlow — Tracing blockchain transactions across multiple leads</a></h3>
         <ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul>
       </div>
       <p>A missed transfer can hide every account downstream. I built an agent that explores a transaction graph along multiple branches, screens accounts using independent detectors and keeps the evidence behind each shortlist.</p>
@@ -101,10 +108,11 @@
 <li><strong>Consensus and review</strong> I calculated pairwise Dice similarity between nonempty shortlists and selected the list with the highest average overlap, retaining its full branch history. Pooling votes by account scored higher on F1 in both development sets, but some decisions required evidence from several branches. I evaluated accuracy and review effort separately.</li></ul>
     </div>
   </article>
-<article class="project" id="edith">
+<article class="project panel" id="edith">
+    <header lang="en">~/projects/edith</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#edith">Edith <span>A voice agent for the Windows desktop</span></a></h3>
+        <h3><a href="resume-en.html#edith">Edith — A voice agent for the Windows desktop</a></h3>
         <ul class="chips"><li>Voice Runtime</li><li>MCP</li><li>Agent Harness</li><li>Skills</li></ul>
       </div>
       <p>I built a resident Windows agent on DeepSeek Harness. A single voice interface handles conversation, screen context and tasks across apps. While work runs in the background, users can start another task, add a constraint, ask for progress or stop one job.</p>
@@ -115,10 +123,11 @@
 <li><strong>Teaching a skill</strong> Users can teach a sequence or give a completed task a trigger phrase. The compiler extracts repeatable tool calls, skips observations such as screen reads and rejects absolute coordinates that could misfire after a window moves. The next time it hears the phrase, Edith runs the script and logs the outcome and duration.</li></ul>
     </div>
   </article>
-<article class="project" id="shepherd">
+<article class="project panel" id="shepherd">
+    <header lang="en">~/projects/shepherd</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#shepherd">Shepherd <span>A real-time strategy teammate you can coach</span></a></h3>
+        <h3><a href="resume-en.html#shepherd">Shepherd — A real-time strategy teammate you can coach</a></h3>
         <ul class="chips"><li>Tactical Planning</li><li>QuickJS</li><li>Simulation</li><li>Replay</li></ul>
       </div>
       <p>I built an AI teammate for Red Alert 2 with RA2WEB and Chrono Divide. Players teach a tactic by voice or text in the hangar, preview it on a tactical map and test it in four matches against the computer. They can take over a squad in play and revise the plan from the replay.</p>
@@ -129,10 +138,11 @@
 <li><strong>Revising a tactic</strong> The review places key events and player interventions on a timeline. Players can revisit a late retreat or stalled attack, discuss the cause and edit the tactics board. Each save keeps revisions, simulation scores and match records. Two versions can play directly against each other.</li></ul>
     </div>
   </article>
-<article class="project" id="holmes">
+<article class="project panel" id="holmes">
+    <header lang="en">~/projects/holmes</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#holmes">Holmes <span>A research workspace for checking evidence</span></a></h3>
+        <h3><a href="resume-en.html#holmes">Holmes — A research workspace for checking evidence</a></h3>
         <ul class="chips"><li>Agent Workflow</li><li>Web Search</li><li>Evidence</li><li>Clustering</li></ul>
       </div>
       <p>I built a research agent for people, events and financial markets. It plans searches, verifies individual claims and turns the resulting evidence into sourced briefs, timelines and interactive cards.</p>
@@ -143,10 +153,11 @@
 <li><strong>Grouping market news</strong> I combined Twelve Data prices, SEC EDGAR filings and SerpAPI news. Average-linkage clustering uses cosine distance between headline embeddings plus a date penalty. A headline near the cluster center represents each event. Writing its ID back to the evidence preserves the source, time and credibility of reports behind a price move.</li></ul>
     </div>
   </article>
-<article class="project" id="subconscious-ai">
+<article class="project panel" id="subconscious-ai">
+    <header lang="en">~/projects/subconscious-ai</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#subconscious-ai">Subconscious AI <span>How agents recover after a loss</span></a></h3>
+        <h3><a href="resume-en.html#subconscious-ai">Subconscious AI — How agents recover after a loss</a></h3>
         <ul class="chips"><li>Agent Memory</li><li>Ablation</li><li>RaidWorld</li><li>Chrono Divide</li></ul>
       </div>
       <p>After one disastrous raid, an agent may defend heavily in every similar opening. I tested whether gating memories during play and revising them afterward could reduce false alarms and help the agent recover.</p>
@@ -156,10 +167,11 @@
 <li><strong>Chrono Divide pilot</strong> I ran 1,020 matches in Shepherd’s headless environment across five groups with four runs each. The standard opponent launched an early raid in about 57% of games. Sustained defense could be rational. The design could not separate the effect of an earlier loss from repeated attacks.</li></ul>
     </div>
   </article>
-<article class="project" id="touditai">
+<article class="project panel" id="touditai">
+    <header lang="en">~/projects/touditai</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#touditai">Touditai <span>A workspace for job applications</span></a></h3>
+        <h3><a href="resume-en.html#touditai">Touditai — A workspace for job applications</a></h3>
         <ul class="chips"><li>Structured Output</li><li>Browser Extension</li><li>D1</li><li>R2</li></ul>
       </div>
       <p>I built a workspace for tailoring one résumé to several roles. Each edit links back to the job description, the original wording and the version submitted. A browser extension helps fill repeated forms.</p>
@@ -169,10 +181,11 @@
 <li><strong>Concurrent edits</strong> Cloudflare Workers writes an immutable snapshot to R2, then updates the D1 pointer only if the user ID and revision match. If another device has saved a newer draft, the server removes the unused snapshot and returns HTTP 409. The client keeps local edits while fetching the latest version.</li></ul>
     </div>
   </article>
-<article class="project" id="word-auction">
+<article class="project panel" id="word-auction">
+    <header lang="en">~/projects/word-auction</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#word-auction">Word Auction <span>Multiplayer word chains with AI pricing</span></a></h3>
+        <h3><a href="resume-en.html#word-auction">Word Auction — Multiplayer word chains with AI pricing</a></h3>
         <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Security Agent</li><li>ModelGuard</li></ul>
       </div>
       <p>Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.</p>
@@ -184,10 +197,11 @@
 <li><strong>Inference costs</strong> ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.</li></ul>
     </div>
   </article>
-<article class="project" id="muse">
+<article class="project panel" id="muse">
+    <header lang="en">~/projects/muse</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume-en.html#muse">Muse <span>A voice-controlled 3D record player</span></a></h3>
+        <h3><a href="resume-en.html#muse">Muse — A voice-controlled 3D record player</a></h3>
         <ul class="chips"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul>
       </div>
       <p>“Play something for a late night of coding.” Then, “A little slower, and skip live versions.” Muse turns the conversation into filters, reranks tracks in a personal library and updates the queue.</p>
@@ -198,7 +212,7 @@
     </div>
   </article>
   </section>
-    <footer><span>© 2026 Bo Yu</span><a href="resume-en.html">View résumé<span aria-hidden="true"> ↗</span></a></footer>
+    <footer><span>2026 Bo Yu · Monash University</span><div><a class="mobile-resume" href="resume-en.html">View résumé</a><a href="https://github.com/Bo-Yu151">GitHub<span aria-hidden="true"> ↗</span></a></div></footer>
   </main>
 </body>
 </html>
