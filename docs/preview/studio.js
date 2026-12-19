@@ -17,12 +17,12 @@ const exhibits = {
     ]
   },
   muse: {
-    title: 'Muse', sub: '从歌单到唱盘', link: '查看歌单、取碟细节与项目介绍',
-    text: '在「黄昏散步」里按下播放，唱片环转到第一首。机械臂取碟、翻面、落针，小臂把接下来的歌排好。试着跳到换碟那一段，看它怎样收回旧唱片、送上下一张。录屏使用示例曲库。',
+    title: 'Muse', sub: '三句话，唱机换了三张碟', link: '查看歌单、取碟细节与项目介绍',
+    text: '先说心情，再选歌手，最后点一首歌。智能体根据每轮对话重排播放队列，驱动黑胶点唱机自动取碟、换碟。录屏使用示例曲库，静音并压缩了等待时间。',
     reels: [
-      ['选择歌单', 'muse', '在黑胶点唱机里选择「黄昏散步」歌单', '00:26', 0],
-      ['取碟落针', 'muse', '机械臂取出唱片并放上转盘', '00:26', 6],
-      ['播放换碟', 'muse', '拖动播放进度，再切换到下一张唱片', '00:26', 15.8]
+      ['说心情', 'muse', '“我好累啊。”智能体排出 20 首歌，先放林俊杰的《她说》。', '00:42', 0],
+      ['换歌手', 'muse', '“我想听王力宏。”唱机换上王力宏精选的第一首《依然爱你》。', '00:42', 13],
+      ['点单曲', 'muse', '“我想听火力全开。”智能体找到单曲，唱机换碟播放。', '00:42', 27]
     ]
   },
   'word-auction': {
@@ -84,7 +84,7 @@ function select(key) {
     pause()
     mark(choices, i)
     const [label, file, description, duration, offset = 0] = reels[i]
-    const asset = ext => '../media/' + file + ext + (file === 'muse' ? '?v=vinyl' : '')
+    const asset = ext => '../media/' + file + ext + (file === 'muse' ? '?v=conversation' : '')
     get('medium').textContent = '0' + (index + 1) + ' / 04　' + (duration ? '录屏' : '界面实拍')
     get('duration').textContent = duration ? duration + ' · 静音' : '0' + (i+1) + ' / 0' + reels.length
     const cover = document.createElement(duration ? 'button' : 'a')

@@ -14,13 +14,13 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="language.css?v=classic">
-  <link rel="stylesheet" href="home.css?v=classic">
-  <script src="home.js?v=classic" defer></script>
-  <link rel="stylesheet" href="game-address.css?v=classic">
-  <script src="game-address.js?v=classic" defer></script>
-  <link rel="stylesheet" href="demos.css?v=classic">
-  <script src="demos.js?v=classic" defer></script>
+  <link rel="stylesheet" href="language.css?v=conversations">
+  <link rel="stylesheet" href="home.css?v=conversations">
+  <script src="home.js?v=conversations" defer></script>
+  <link rel="stylesheet" href="game-address.css?v=conversations">
+  <script src="game-address.js?v=conversations" defer></script>
+  <link rel="stylesheet" href="demos.css?v=conversations">
+  <script src="demos.js?v=conversations" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -75,7 +75,7 @@
     <section id="internship" aria-labelledby="title-internship">
     <div class="label" lang="en">internship</div><h2 id="title-internship">实习经历</h2>
     <article class="entry panel">
-    <header><div><h3>浙江大学 Blockchain 实验室</h3><p>研究助理（实习） · XBlockFlow 项目负责人</p></div><span class="dates">2025.12 - 至今</span></header>
+    <header><div><h3>浙江大学 Blockchain 实验室</h3><p>研究助理（实习） · 链上追踪智能体项目负责人</p></div><span class="dates">2025.12 - 至今</span></header>
     <ul class="points"><li><strong>链上资金追踪</strong> 复现 XBlockFlow 算法时发现，原算法会过滤占比较小的转账，可能因此漏掉整条资金路径。针对这一问题，提出并主导多分支调查智能体项目，负责算法设计、系统开发和评测。</li>
 <li><strong>智能体设计</strong> 让智能体先沿多条路径追踪资金，再判断哪些账户可疑。大模型根据每轮查到的交易记录规划后续查询，即使中转账户风险较低，也能沿着这条线索继续追查。</li>
 <li><strong>模型训练与部署</strong> 参与研究数据集构建和模型训练，使用 vLLM 在本地部署大模型推理服务。</li>
@@ -86,7 +86,7 @@
     <div class="label" lang="en">projects</div><h2 id="title-projects">项目经验</h2>
 
   <div class="tabs" aria-label="切换项目">
-    <a href="#xblockflow" id="tab-xblockflow">XBlockFlow</a>
+    <a href="#xblockflow" id="tab-xblockflow" aria-label="面向链上洗钱调查的多分支资金追踪智能体">链上追踪智能体</a>
 <a href="#edith" id="tab-edith">伊迪丝</a>
 <a href="#shepherd" id="tab-shepherd">牧羊犬</a>
 <a href="#holmes" id="tab-holmes">Holmes</a>
@@ -96,18 +96,16 @@
 <a href="#muse" id="tab-muse">Muse</a>
   </div>
   <article class="project panel" id="xblockflow">
-    <header lang="en">~/projects/xblockflow</header>
+    <header lang="en">~/projects/on-chain-tracing</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="resume.html#xblockflow">XBlockFlow — 链上资金追踪与多分支调查 Agent</a></h3>
-        <ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul>
+        <h3><a href="resume.html#xblockflow">面向链上洗钱调查的多分支资金追踪智能体</a></h3>
+        <ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Tool Use</li><li>Evaluation</li></ul>
       </div>
-      <p>给定案件的起始地址和链上交易记录，XBlockFlow 会生成一份可疑账户名单和调查报告。调查人员可以据此核对资金经过了哪些地址、每个账户为什么入选。</p>
-      <ul class="points"><li><strong>多分支追踪</strong> 以账户为节点、转账为边构建有向图，统计交易金额分布和账户活跃度。大模型据此设计不同的追踪方案。例如，一个分支关注资金主要流向哪些账户，另一个分支关注哪些账户在收款后迅速转出资金。</li>
-<li><strong>多轮查询与补查</strong> 将账户查询、路径采样和多跳追踪封装成工具，供大模型按需调用。每轮结束后，系统会检查哪些收款方的后续转账还没查过。即使模型认为可以结束调查，这些线索仍能触发新一轮查询。</li>
-<li><strong>核对资金来源</strong> 一个账户被标为高风险，并不意味着它与本案有关。例如，补查发现 A 向 B 转过账，系统会先核对从案件起点能否追到 A。暂时接不上的记录会保留下来，等发现新路径后再核对。</li>
-<li><strong>检测器投票</strong> 多个检测器从交易笔数、资金流入流出等角度独立标记可疑账户，每个检测器对同一账户最多投一票。各分支可以设置不同的入选票数。只要追踪规则相同，就能共用一份追踪记录，无需重复查询。</li>
-<li><strong>名单比对与复核</strong> 各分支给出的名单长短不一。系统用 Dice 系数两两比较非空名单，选出与其余名单平均重合度最高的一份。调查人员可以沿着该分支的查询记录复核整份名单，省去跨分支拼接证据的工作。</li></ul>
+      <p>一笔资金被拆成多笔转出后，应该跟着金额最大的那一笔走，还是优先查收款后立刻转出的账户？我让智能体从同一组涉案地址出发，沿不同分支分别验证这些线索，最后给出可疑账户名单和可供复核的转账路径。</p>
+      <ul class="points"><li><strong>资金追踪算法的统一表示与解构</strong> 我把不同算法拆成查找后续交易、分摊涉案金额、筛选转账等步骤，统一每一步的输入和输出。以 Haircut 和 Poison 为例，两者可以共用一套追踪流程，只需替换金额分摊规则。前者按各笔转账的金额占比分摊，后者把每笔转出都按全额计入。</li>
+<li><strong>基于执行反馈的追踪流程自适应组合</strong> 每追一跳，智能体都会统计新发现的地址。如果剩余查询额度不足以逐一查完，就分别按转出与转入的金额比、分摊比例和资金停留时间试筛。比较各方案能保留多少地址、覆盖多少资金后，再决定下一跳怎么查。</li>
+<li><strong>无标注条件下的追踪策略自我修正</strong> 调查时还不知道哪些账户涉案，怎么判断新规则是否可用？我让智能体先预估调整规则后要查多少个账户，再开一个分支实际跑一遍。若名单为空或仍超出复核范围，就换一套规则重试。两次都不合适时，保留原分支。</li></ul>
     </div>
   </article>
 <article class="project panel" id="edith">
@@ -190,13 +188,26 @@
         <h3><a href="resume.html#word-auction">接龙拍卖场 — LLM 估价与在线多人对局系统</a></h3>
         <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Security Agent</li><li>ModelGuard</li></ul>
       </div>
-      <p>玩家用上一个词的尾音接出新拍品，由 DeepSeek 估价，按累计总价决出胜负。支持单人、同屏与 2 至 8 人线上好友房。内置 WARD（词鉴）安全智能体，协助排查异常估价和服务告警。</p>
-      <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
-      <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
-<li><strong>WARD 安全智能体</strong> “墙纸”和“壁纸”曾被分别估为 50 和 100。WARD 在同类拍品中查找同义词，按价差筛选后交给模型复核，调价由人工确认。WARD 还监测登录失败、请求限流和结算写入异常。维护者追问“第二条告警恢复了吗”时，系统按原列表定位事件，再用最新记录核实状态。</li>
+      <div class="auction-tabs" aria-label="接龙拍卖场介绍">
+        <a href="#word-auction" id="tab-auction-game">游戏与玩法</a>
+        <a href="#ward" id="tab-ward">安全智能体 · 词鉴 WARD</a>
+      </div>
+      <div id="auction-game">
+        <p>玩家用上一个词的尾音接出新拍品，由 DeepSeek 估价，按累计总价决出胜负。支持单人、同屏与 2 至 8 人线上好友房。我还为游戏开发了安全智能体「词鉴」，负责巡查估价和服务异常。</p>
+        <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
+        <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
 <li><strong>提交幂等与结算一致性</strong> 针对网络抖动造成的重复出词，将提交 ID、座位和对局版本关联。重复请求返回原裁定，同一 ID 更换词语或操作类型时拒绝处理。对局结束后以 gameId 标识结算记录，玩家档案遇到已计入的对局时跳过更新，避免重试导致战绩重复累计。</li>
 <li><strong>断线重连与中断恢复</strong> 服务端用私有快照保存房间、座位、规则、提交回执和结算状态。重连时先查询服务端进度，已完成的估价沿用原结果。重启前仍在推理的请求恢复为可重试失败，旧 ID 保留失败回执，用户以新 ID 再次出词，避免不确定的模型结果被计分。</li>
 <li><strong>推理调用与成本归属</strong> 在模型请求入口实现 ModelGuard，统一检查并发上限、有限等待队列、分钟速率和每日 Token 预留量。复用词库与估价缓存，多房间同时等待同一词的估价时只向发起对局归集一次调用。按局记录实际 Token、耗时和缓存命中，用于回查推理开销。</li></ul>
+      </div>
+      <div id="ward">
+        <p>“墙纸”估价 50，“壁纸”却值 100。两个词指的是同一种东西，为什么换个说法就能多得一倍分？为了查清这类问题，我开发了安全智能体词鉴（WARD）。她能解释一件拍品的报价，追查改价会影响哪些词，也会在对局结算和服务出现异常时提醒维护者。</p>
+        <ul class="points"><li><strong>查清报价依据</strong> 词鉴先找出同类拍品中可能同义、报价却差得较远的词，再交给模型复核。点开一个词，可以对照原始报价、现行计价单位和关联词，查清是估价有偏差，还是两个词指向了不同的物品。</li>
+<li><strong>沿着清单追问</strong> 问完“哪些词要担心”，可以接着问“第一个怎么了”“改了会影响谁”。词鉴按刚才那份清单定位词条，列出共用同一价格的拍品。只有词条关联记录时，她会说明还无法判断涉及多少玩家。</li>
+<li><strong>跟进对局与服务告警</strong> 词鉴记录慢请求、限流和对局结算失败，也记录重试成功的时间。追问“第二条告警恢复了吗”，她会按原来的顺序找到那条告警，再查最新状态，把触发、解除和实际采取的措施分开说明。</li>
+<li><strong>自动防护</strong> 同一来源连续登录失败时，词鉴可以暂时限制该来源登录训练场，玩家仍能正常对局。模型调用频繁失败或费用达到预算时，她会暂停自己的模型请求，保留本地问答和规则巡检。</li>
+<li><strong>保留人工决定</strong> 维护者可以写下处理理由，之后按词条查回近期的审核决定。对话只能查询，保存备注也不会改变游戏里的价格。正式改价仍需人工审核和发布。</li></ul>
+      </div>
     </div>
   </article>
 <article class="project panel" id="muse">
@@ -206,7 +217,7 @@
         <h3><a href="resume.html#muse">Muse — 语音选曲与三维音乐播放器</a></h3>
         <ul class="chips"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul>
       </div>
-      <p>面向个人曲库开发对话式音乐播放器。用户可以先说“想听适合晚上写代码的歌”，再补充“节奏再慢一点，别放现场版”。系统将多轮偏好转换为查询条件，重排已有收藏并更新播放队列。</p>
+      <p>从“我好累啊”到“我想听王力宏”，再到“我想听火力全开”，用户可以边听边改变主意。Muse 根据心情编排歌单，按歌手重新选曲，或直接播放点名的歌。每次选曲后，智能体都会把播放队列交给前端，驱动黑胶唱机取碟、换碟。</p>
       <ul class="points"><li><strong>对话状态与条件更新</strong> 将近期对话、当前曲目和已有筛选条件一起交给模型，区分播放控制、重新选曲和追加要求。追加请求只合并本轮明确修改的字段，重新选曲时重建条件。暂停、继续等确定性指令由本地处理，避免简单控制动作触发整轮歌单生成。</li>
 <li><strong>多来源曲库与版本识别</strong> 接入网易云音乐歌单、哔哩哔哩收藏夹和本地音频文件，统一曲目标识并缓存歌手、类型和风格标签。区分原唱、翻唱、现场、片段和教学视频，保留用户点名的版本偏好，减少同名歌曲与非音乐内容对候选集的干扰。</li>
 <li><strong>本地排序与条件回退</strong> 根据歌名、歌手、情绪、场景和曲风计算匹配得分，记录每首歌的命中依据。对最近播放过的歌曲降权，分散同一歌手的连续曲目。若点名歌手后附加条件过严导致无结果，优先保留歌手或歌名再放宽其他条件，并向界面返回放宽标记。</li>

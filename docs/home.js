@@ -2,9 +2,19 @@ const navLinks = [...document.querySelectorAll('nav a')]
 const sections = navLinks.map(a => document.querySelector(a.hash))
 const tabs = [...document.querySelectorAll('.tabs a')]
 const panels = tabs.map(a => document.querySelector(a.hash))
+const auctionTabs = [...document.querySelectorAll('.auction-tabs a')]
+const auctionPanels = ['auction-game', 'ward'].map(id => document.getElementById(id))
+const auctionIndex = tabs.findIndex(tab => tab.hash === '#word-auction')
 const language = document.querySelector('.language')
 
 function currentSection() {
+  // A selected project can share the viewport with the end of the internship.
+  const active = panels.find(panel => !panel.hidden)
+  if (active && (location.hash === '#' + active.id || location.hash === '#ward')) {
+    const bounds = active.getBoundingClientRect()
+    if (bounds.top < innerHeight * .75 && bounds.bottom > 80) return sections.length - 1
+  }
+  if (scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) return sections.length - 1
   return sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .34)
 }
 
@@ -12,9 +22,10 @@ language.addEventListener('submit', event => {
   event.preventDefault()
   const target = new URL(language.action)
   const current = navLinks[currentSection()]?.hash
-  target.hash = current === '#projects'
-    ? tabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.hash || current
-    : current || location.hash
+  const project = tabs.find(tab => tab.getAttribute('aria-selected') === 'true')
+  const active = project === tabs[auctionIndex]
+    ? auctionTabs.find(tab => tab.getAttribute('aria-selected') === 'true') : project
+  target.hash = current === '#projects' ? active.hash : current || location.hash
   location.assign(target)
 })
 
@@ -26,46 +37,57 @@ function markSection() {
   })
 }
 
-function select(index) {
-  tabs.forEach((tab, i) => {
-    tab.tabIndex = i === index ? 0 : -1
-    tab.setAttribute('aria-selected', String(i === index))
-    panels[i].hidden = i !== index
+function activate(links, views, index) {
+  links.forEach((link, i) => {
+    link.tabIndex = i === index ? 0 : -1
+    link.setAttribute('aria-selected', String(i === index))
+    views[i].hidden = i !== index
   })
+}
+
+function select(index, subpage = 0) {
+  activate(tabs, panels, index)
+  activate(auctionTabs, auctionPanels, subpage)
   markSection()
 }
 
-document.querySelector('.tabs').role = 'tablist'
-tabs.forEach((tab, i) => {
-  const panel = panels[i]
-  tab.role = 'tab'
-  tab.setAttribute('aria-controls', panel.id)
-  panel.role = 'tabpanel'
-  panel.tabIndex = 0
-  panel.setAttribute('aria-labelledby', tab.id)
-  tab.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
-    event.preventDefault()
-    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
-    select(i)
+function setupTabs(links, views, onSelect) {
+  links[0].parentElement.role = 'tablist'
+  links.forEach((tab, i) => {
+    const panel = views[i]
+    tab.role = 'tab'
+    tab.setAttribute('aria-controls', panel.id)
+    panel.role = 'tabpanel'
+    panel.tabIndex = 0
+    panel.setAttribute('aria-labelledby', tab.id)
+    tab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
+      event.preventDefault()
+      if (location.hash !== tab.hash) history.pushState(null, '', tab.hash)
+      onSelect(i)
+    })
+    tab.addEventListener('keydown', event => {
+      const n = links.length
+      const keys = {
+        ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n,
+        Home: 0, End: n - 1, ' ': i
+      }
+      if (!Object.hasOwn(keys, event.key)) return
+      event.preventDefault()
+      const next = links[keys[event.key]]
+      next.focus({preventScroll:true})
+      next.click()
+    })
   })
-  tab.addEventListener('keydown', event => {
-    const n = tabs.length
-    const keys = {
-      ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n,
-      Home: 0, End: n - 1, ' ': i
-    }
-    if (!Object.hasOwn(keys, event.key)) return
-    event.preventDefault()
-    const next = tabs[keys[event.key]]
-    next.focus({preventScroll:true})
-    next.click()
-  })
-})
+}
+
+setupTabs(tabs, panels, select)
+setupTabs(auctionTabs, auctionPanels, i => select(auctionIndex, i))
 
 function syncHash() {
   const i = tabs.findIndex(a => a.hash === location.hash)
-  if (i !== -1) select(i)
+  if (location.hash === '#ward') select(auctionIndex, 1)
+  else if (i !== -1) select(i)
   else if (!location.hash || location.hash === '#projects') select(0)
   else markSection()
 }
@@ -88,7 +110,10 @@ if (motion.matches && 'IntersectionObserver' in window) {
     }
   }, {threshold:.05, rootMargin:'0px 0px -40px 0px'})
   const blocks = [document.querySelector('.intro'), ...sections]
+  // Direct links should show the destination as soon as the browser scrolls to it.
+  const destination = document.getElementById(location.hash.slice(1))
   blocks.forEach((block, index) => {
+    if (destination && block.contains(destination)) return
     block.style.setProperty('--delay', (index * 100) + 'ms')
     block.classList.add('reveal', 'waiting')
     reveal.observe(block)

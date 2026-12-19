@@ -18,7 +18,7 @@ const locales = [
   {
     lang: 'en', label: 'English', data: en, home: 'en.html', resume: 'resume-en.html', pdf: 'Bo-Yu-EN.pdf',
     heading: 'Bo Yu | AI agent research and engineering', cvTitle: 'Bo Yu | Résumé',
-    description: 'Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.',
+    description: 'Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including a fund tracing agent at Zhejiang University.',
     navigation: 'Sections', skip: 'Skip to content', degree: 'Master of Artificial Intelligence', cv: 'View résumé',
     education: 'Education', internship: 'Research experience', projects: 'Projects', tabs: 'Choose a project',
     copy: 'Copy URL', play: 'Paste this URL into your address bar to play Word Auction.',
@@ -42,7 +42,7 @@ function language(current, style) {
 }
 
 function page(l, style, body) {
-  const version = style === 'home' ? 'classic' : 'research'
+  const version = style === 'home' ? 'conversations' : 'tracing'
   const file = l[style]
   const url = absolute(file)
   const title = style === 'home' ? l.heading : l.cvTitle
@@ -97,6 +97,29 @@ function section(id, title, contents) {
   </section>`
 }
 
+function projectTitle(p) {
+  return p.title ? p.name + ' — ' + p.title : p.name
+}
+
+function projectBody(p, l) {
+  if (!p.ward) return `<p>${p.summary}</p>
+      ${list(p.details)}`
+  const { ward } = p
+  return `<div class="auction-tabs" aria-label="${ward.sections}">
+        <a href="#word-auction" id="tab-auction-game">${ward.game}</a>
+        <a href="#ward" id="tab-ward">${ward.tab}</a>
+      </div>
+      <div id="auction-game">
+        <p>${p.summary}</p>
+        <div class="game-address"><code>${p.playUrl}</code><button hidden type="button">${l.copy}</button><small role="status">${l.play}</small></div>
+        ${list(p.details.filter(([term]) => !term.startsWith('WARD ')))}
+      </div>
+      <div id="ward">
+        <p>${ward.summary}</p>
+        ${list(ward.details)}
+      </div>`
+}
+
 function home(l) {
   const { profile: person, education, internship, projects } = l.data
   // Both locales use the English welcome.md panel.
@@ -107,15 +130,13 @@ function home(l) {
     ${projects.map(p => `<a href="#${p.id}" id="tab-${p.id}"${p.tab ? ` aria-label="${p.name}"` : ''}>${p.tab || p.name}</a>`).join('\n')}
   </div>
   ${projects.map(p => `<article class="project panel" id="${p.id}">
-    <header lang="en">~/projects/${p.id}</header>
+    <header lang="en">~/projects/${p.id === 'xblockflow' ? 'on-chain-tracing' : p.id}</header>
     <div class="project-content">
       <div class="row">
-        <h3><a href="${l.resume}#${p.id}">${p.name} — ${p.title}</a></h3>
+        <h3><a href="${l.resume}#${p.id}">${projectTitle(p)}</a></h3>
         ${chips(p.stack)}
       </div>
-      <p>${p.summary}</p>${p.playUrl ? `
-      <div class="game-address"><code>${p.playUrl}</code><button hidden type="button">${l.copy}</button><small role="status">${l.play}</small></div>` : ''}
-      ${list(p.details)}
+      ${projectBody(p, l)}
     </div>
   </article>`).join('\n')}`
 
@@ -161,7 +182,7 @@ function resume(l) {
   const siteLink = `<a href="${homeUrl}">${person.domain}</a>`
   function printProject(p) {
     return `<article class="work" id="${p.id}">
-      <header><h3><a href="${homeUrl}#${p.id}">${p.name} — ${p.title}</a></h3>${chips(p.stack)}</header>
+      <header><h3><a href="${homeUrl}#${p.id}">${projectTitle(p)}</a></h3>${chips(p.stack)}</header>
       <p>${p.summary}</p>
       ${list(p.details)}
     </article>`

@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Bo Yu | Résumé</title>
-  <meta name="description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.">
+  <meta name="description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including a fund tracing agent at Zhejiang University.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://bo-yu151.github.io/resume-en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://bo-yu151.github.io/resume.html">
   <link rel="alternate" hreflang="en" href="https://bo-yu151.github.io/resume-en.html">
   <meta property="og:title" content="Bo Yu | Résumé">
-  <meta property="og:description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.">
+  <meta property="og:description" content="Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including a fund tracing agent at Zhejiang University.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/resume-en.html">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="language.css?v=research">
-  <link rel="stylesheet" href="resume.css?v=research">
-  <script src="resume.js?v=research" defer></script>
+  <link rel="stylesheet" href="language.css?v=tracing">
+  <link rel="stylesheet" href="resume.css?v=tracing">
+  <script src="resume.js?v=tracing" defer></script>
 </head>
 <body>
   <nav aria-label="Résumé tools">
@@ -52,7 +52,7 @@
       <h2>Research experience</h2>
       <article class="intern">
         <header><h3>Blockchain Lab, Zhejiang University</h3><small>Dec 2025 - Present</small></header>
-        <p>Research Assistant Intern · Project Lead, XBlockFlow</p>
+        <p>Research Assistant Intern · Project Lead, On-Chain Tracing Agent</p>
         <ul class="points"><li><strong>Fund tracing</strong> Reproduced XBlockFlow and found that a transfer below the cutoff could hide an entire chain of transactions. Proposed a multi-branch investigation agent and led its design, development and evaluation.</li>
 <li><strong>Agent design</strong> Separated fund tracing from account screening. An LLM uses the latest transaction records to decide which accounts to investigate next. The agent can follow funds through a low-risk account without flagging it as suspicious.</li>
 <li><strong>Model training and deployment</strong> Helped build research datasets and train models. Deployed a local inference service with vLLM.</li>
@@ -62,13 +62,11 @@
     <section class="portfolio">
       <h2>Projects</h2>
       <article class="work" id="xblockflow">
-      <header><h3><a href="https://bo-yu151.github.io/en.html#xblockflow">XBlockFlow — Tracing blockchain transactions across multiple leads</a></h3><ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Evidence</li><li>Benchmark</li></ul></header>
-      <p>Given starting addresses and transaction records, XBlockFlow produces a shortlist of suspicious accounts and an investigation report. Investigators can trace the flow of funds and check why each account made the list.</p>
-      <ul class="points"><li><strong>Tracing strategies</strong> I mapped transfers between accounts as a directed graph. An LLM uses the distribution of transfer amounts and account activity to propose several strategies. One branch might follow the largest shares of a payment. Another might follow funds that move on quickly.</li>
-<li><strong>Following up on leads</strong> I built tools for account lookup, path sampling and multi-hop tracing. After each round, the system checks which recipients still have unexplored outgoing transfers. Those leads can trigger another round even if the model suggests stopping.</li>
-<li><strong>Linking evidence to the case</strong> Suppose a follow-up reveals that A paid B. The system checks whether it can trace funds from the starting addresses to A. If it cannot, it sets the record aside and checks again as new paths emerge.</li>
-<li><strong>Screening accounts</strong> Detectors flag accounts based on signals such as transaction counts and fund flows. Each detector gets at most one vote per account. Branches can apply different vote thresholds to a shared trace without repeating queries.</li>
-<li><strong>Choosing a shortlist</strong> I used the Dice coefficient to compare pairs of nonempty lists and kept the one with the highest average overlap. Reviewers can check every entry against a single investigation history without assembling evidence from several branches.</li></ul>
+      <header><h3><a href="https://bo-yu151.github.io/en.html#xblockflow">A Multi-Branch Fund Tracing Agent for On-Chain Money Laundering Investigations</a></h3><ul class="chips"><li>Graph Search</li><li>LLM Planning</li><li>Tool Use</li><li>Evaluation</li></ul></header>
+      <p>When funds split across several accounts, should investigators follow the largest payment or the recipient who moved the money on immediately? I built an agent that tests both leads in separate branches from the same starting addresses. It returns a shortlist of suspicious accounts with the transfer paths behind each lead.</p>
+      <ul class="points"><li><strong>A common representation for tracing algorithms</strong> I defined common inputs and outputs for looking up transfers, allocating funds and filtering payments. Haircut and Poison can then share a workflow. Only the allocation rule changes. Haircut splits the traced amount in proportion to the outgoing payments. Poison counts each outgoing payment in full.</li>
+<li><strong>Adapting the workflow to execution feedback</strong> After each hop, the agent counts the new addresses. If the remaining budget is tight, it tests filters based on the fraction of funds forwarded, the share allocated to each payment and the time held. It compares how many addresses and how much money each filter retains before choosing the next step.</li>
+<li><strong>Correcting a strategy without labels</strong> Investigators do not know in advance which accounts are suspicious. The agent tests a proposed rule change on a separate branch and compares the actual shortlist size with its estimate. If the list is empty or still too long, it tries an alternative. If neither works, it keeps the original branch for review.</li></ul>
     </article>
 <article class="work" id="edith">
       <header><h3><a href="https://bo-yu151.github.io/en.html#edith">Edith — A voice agent for the Windows desktop</a></h3><ul class="chips"><li>Voice Runtime</li><li>MCP</li><li>Agent Harness</li><li>Skills</li></ul></header>
@@ -117,14 +115,14 @@
       <header><h3><a href="https://bo-yu151.github.io/en.html#word-auction">Word Auction — Multiplayer word chains with AI pricing</a></h3><ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Security Agent</li><li>ModelGuard</li></ul></header>
       <p>Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.</p>
       <ul class="points"><li><strong>Checking valuations</strong> I validate the item, category and price, then check banned words against the rules for that match. Incomplete or contradictory responses never enter the score.</li>
-<li><strong>WARD security agent</strong> Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.</li>
+<li><strong>WARD security agent</strong> Two words for wallpaper received bids of 50 and 100. I built WARD to flag price gaps between synonyms, explain valuations and preserve review decisions. It tracks failed settlements, limits repeated login attempts and pauses its own model calls when spending reaches the budget.</li>
 <li><strong>Preventing duplicates</strong> I bind submissions to a seat and game revision. Retries return the original ruling. Changing the word or action requires a new ID. Results count once per game ID.</li>
 <li><strong>Recovering a room</strong> Snapshots preserve seats, rules, receipts and results. After reconnecting, players keep completed valuations. An interrupted call keeps its failure receipt and requires a fresh submission ID.</li>
 <li><strong>Inference costs</strong> ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.</li></ul>
     </article>
 <article class="work" id="muse">
       <header><h3><a href="https://bo-yu151.github.io/en.html#muse">Muse — A voice-controlled 3D record player</a></h3><ul class="chips"><li>Conversational UI</li><li>Retrieval</li><li>Ranking</li><li>three.js</li></ul></header>
-      <p>“Play something for a late night of coding.” Then, “A little slower, and skip live versions.” Muse turns the conversation into filters, reranks tracks in a personal library and updates the queue.</p>
+      <p>“I’m exhausted.” Then, “I want to hear Leehom Wang.” Finally, “Play Huo Li Quan Kai.” Muse builds a playlist for the listener’s mood, switches to an artist and finds a specific track. Each request sends a new queue to the 3D record player, which picks up and changes records.</p>
       <ul class="points"><li><strong>Following a conversation</strong> Recent dialogue, the current track and active filters help distinguish playback commands, a fresh search and a refinement. A follow-up changes only the fields the listener mentions. Starting over resets the filters. Pause and resume run locally without rebuilding the playlist.</li>
 <li><strong>Recognizing versions</strong> I combined NetEase Cloud Music playlists, Bilibili favorites and local audio under shared track IDs. Cached artist, genre and style tags support retrieval. Separating originals, covers, live takes, clips and tutorials helps preserve the requested recording and filter out unrelated videos.</li>
 <li><strong>Ranking and fallback</strong> The local ranker records matches on title, artist, mood, activity and genre. It downweights recent plays and spaces out songs by the same artist. When a query is too narrow, Muse keeps the named artist or song, relaxes other filters first and flags that change in the interface.</li>

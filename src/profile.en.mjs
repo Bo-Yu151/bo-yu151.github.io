@@ -30,7 +30,7 @@ export const education = [
 
 export const internship = {
   lab: 'Blockchain Lab, Zhejiang University',
-  position: 'Research Assistant Intern · Project Lead, XBlockFlow',
+  position: 'Research Assistant Intern · Project Lead, On-Chain Tracing Agent',
   dates: 'Dec 2025 - Present',
   details: [
     ['Fund tracing', 'Reproduced XBlockFlow and found that a transfer below the cutoff could hide an entire chain of transactions. Proposed a multi-branch investigation agent and led its design, development and evaluation.'],
@@ -42,14 +42,12 @@ export const internship = {
 
 const copy = {
   xblockflow: {
-    name: 'XBlockFlow', title: 'Tracing blockchain transactions across multiple leads',
-    summary: 'Given starting addresses and transaction records, XBlockFlow produces a shortlist of suspicious accounts and an investigation report. Investigators can trace the flow of funds and check why each account made the list.',
+    name: 'A Multi-Branch Fund Tracing Agent for On-Chain Money Laundering Investigations', tab: 'Fund Tracing',
+    summary: 'When funds split across several accounts, should investigators follow the largest payment or the recipient who moved the money on immediately? I built an agent that tests both leads in separate branches from the same starting addresses. It returns a shortlist of suspicious accounts with the transfer paths behind each lead.',
     details: [
-      ['Tracing strategies', 'I mapped transfers between accounts as a directed graph. An LLM uses the distribution of transfer amounts and account activity to propose several strategies. One branch might follow the largest shares of a payment. Another might follow funds that move on quickly.'],
-      ['Following up on leads', 'I built tools for account lookup, path sampling and multi-hop tracing. After each round, the system checks which recipients still have unexplored outgoing transfers. Those leads can trigger another round even if the model suggests stopping.'],
-      ['Linking evidence to the case', 'Suppose a follow-up reveals that A paid B. The system checks whether it can trace funds from the starting addresses to A. If it cannot, it sets the record aside and checks again as new paths emerge.'],
-      ['Screening accounts', 'Detectors flag accounts based on signals such as transaction counts and fund flows. Each detector gets at most one vote per account. Branches can apply different vote thresholds to a shared trace without repeating queries.'],
-      ['Choosing a shortlist', 'I used the Dice coefficient to compare pairs of nonempty lists and kept the one with the highest average overlap. Reviewers can check every entry against a single investigation history without assembling evidence from several branches.']
+      ['A common representation for tracing algorithms', 'I defined common inputs and outputs for looking up transfers, allocating funds and filtering payments. Haircut and Poison can then share a workflow. Only the allocation rule changes. Haircut splits the traced amount in proportion to the outgoing payments. Poison counts each outgoing payment in full.'],
+      ['Adapting the workflow to execution feedback', 'After each hop, the agent counts the new addresses. If the remaining budget is tight, it tests filters based on the fraction of funds forwarded, the share allocated to each payment and the time held. It compares how many addresses and how much money each filter retains before choosing the next step.'],
+      ['Correcting a strategy without labels', 'Investigators do not know in advance which accounts are suspicious. The agent tests a proposed rule change on a separate branch and compares the actual shortlist size with its estimate. If the list is empty or still too long, it tries an alternative. If neither works, it keeps the original branch for review.']
     ]
   },
   edith: {
@@ -106,11 +104,22 @@ const copy = {
     ]
   },
   'word-auction': {
+    ward: {
+      sections: 'Word Auction sections', game: 'The game', tab: 'WARD · Security agent',
+      summary: 'Two Chinese words for wallpaper once received different bids. “墙纸” was valued at 50 and “壁纸” at 100. That discrepancy led me to build WARD, the Word Auction Risk Detector. Maintainers can ask where a price came from, which other entries a change would affect and what went wrong during a match.',
+      details: [
+        ['Explaining a price', 'WARD looks for likely synonyms with large price gaps in the same category and sends them for model review. Maintainers can compare the original quote, the current unit of sale and related entries to see whether the terms refer to the same item.'],
+        ['Following up in context', 'After “Which words need attention?”, a maintainer can ask “What happened to the first one?” and “What else would change?” WARD follows the original list and identifies other terms that share a price. It flags when the records cannot establish how many players are affected.'],
+        ['Tracking incidents', 'WARD records slow responses, rate limits and failed match settlements, including successful retries. Ask “Has the second alert cleared?” and it looks up the original event, checks its latest status and distinguishes recovery from any action taken.'],
+        ['Automatic safeguards', 'Repeated failed logins can briefly pause access to the training area for that source while games continue. If model errors spike or spending reaches the budget, WARD suspends its own model calls and keeps local queries and rule checks available.'],
+        ['Keeping a decision history', 'Maintainers can save their reasoning and revisit earlier decisions by item. Chat is read-only and a note leaves the price unchanged. A price change still requires human review and publication.']
+      ]
+    },
     name: 'Word Auction', title: 'Multiplayer word chains with AI pricing',
     summary: 'Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.',
     details: [
       ['Checking valuations', 'I validate the item, category and price, then check banned words against the rules for that match. Incomplete or contradictory responses never enter the score.'],
-      ['WARD security agent', 'Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.'],
+      ['WARD security agent', 'Two words for wallpaper received bids of 50 and 100. I built WARD to flag price gaps between synonyms, explain valuations and preserve review decisions. It tracks failed settlements, limits repeated login attempts and pauses its own model calls when spending reaches the budget.'],
       ['Preventing duplicates', 'I bind submissions to a seat and game revision. Retries return the original ruling. Changing the word or action requires a new ID. Results count once per game ID.'],
       ['Recovering a room', 'Snapshots preserve seats, rules, receipts and results. After reconnecting, players keep completed valuations. An interrupted call keeps its failure receipt and requires a fresh submission ID.'],
       ['Inference costs', 'ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.']
@@ -118,7 +127,7 @@ const copy = {
   },
   muse: {
     name: 'Muse', title: 'A voice-controlled 3D record player',
-    summary: '“Play something for a late night of coding.” Then, “A little slower, and skip live versions.” Muse turns the conversation into filters, reranks tracks in a personal library and updates the queue.',
+    summary: '“I’m exhausted.” Then, “I want to hear Leehom Wang.” Finally, “Play Huo Li Quan Kai.” Muse builds a playlist for the listener’s mood, switches to an artist and finds a specific track. Each request sends a new queue to the 3D record player, which picks up and changes records.',
     details: [
       ['Following a conversation', 'Recent dialogue, the current track and active filters help distinguish playback commands, a fresh search and a refinement. A follow-up changes only the fields the listener mentions. Starting over resets the filters. Pause and resume run locally without rebuilding the playlist.'],
       ['Recognizing versions', 'I combined NetEase Cloud Music playlists, Bilibili favorites and local audio under shared track IDs. Cached artist, genre and style tags support retrieval. Separating originals, covers, live takes, clips and tutorials helps preserve the requested recording and filter out unrelated videos.'],

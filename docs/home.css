@@ -19,7 +19,7 @@ body {background:#0a0a0a;color:var(--ink);margin:0;font:16px/1.6 -apple-system,B
 h1,h2,h3,p,dl,dd,ul {margin:0}
 ul {list-style:none;padding:0}
 a {color:inherit;text-decoration:none;transition:color .2s}
-a:focus-visible,.project:focus-visible {outline:2px solid var(--cyan);outline-offset:3px}
+a:focus-visible,.project:focus-visible:not(:target) {outline:2px solid var(--cyan);outline-offset:3px}
 .skip {position:fixed;left:12px;top:-70px;z-index:3;padding:9px 16px;background:#fff;color:#101010}
 .skip:focus {top:12px}
 
@@ -93,13 +93,27 @@ h3 {font-size:14px;font-weight:600}
 .entry .points li::before {top:7px;height:0;width:0;background:none;transform:none;border-left:4px solid var(--green);border-block:3px solid transparent}
 
 .tabs {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--rule);background:rgb(255 255 255 / 2%);border-radius:14px;gap:6px;padding:4px;margin-bottom:20px}
-.tabs a {display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font:11px/1.18 var(--mono);border-radius:10px;padding:10px 2px;border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
+.tabs a {text-wrap:balance;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font:11px/1.18 var(--mono);border-radius:10px;padding:10px 2px;border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
 .tabs a:hover {color:var(--text);background:rgb(255 255 255 / 3%)}
 .tabs a[aria-selected="true"] {color:var(--green);background:var(--tint);border-color:rgb(48 209 88 / 15%)}
 .project {overflow:hidden;scroll-margin-top:104px;transition:border-color .4s}
 .tabs:not([role]) ~ .project {margin-bottom:20px}
 .project header {display:flex;align-items:center;background:rgb(0 0 0 / 30%);gap:8px;padding:14px 20px;border-bottom:1px solid var(--rule);font:10px/1.6 var(--mono);color:var(--muted)}
 .project-content {padding:28px}
+.auction-tabs {display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid #ffffff16;margin:-3px 0 16px}
+.auction-tabs a {font-size:13px;padding:9px 0;color:var(--text);border-bottom:2px solid transparent}
+.auction-tabs a:hover {color:var(--ink)}
+.auction-tabs a[aria-selected="true"] {color:var(--green);border-color:currentColor}
+#ward {scroll-margin-top:240px}
+.auction-tabs ~ [role="tabpanel"]:focus-visible {outline:2px solid var(--cyan);outline-offset:4px}
+.project:target:focus,.auction-tabs ~ [role="tabpanel"]:target:focus {outline:none}
+.project:target:focus > header {box-shadow:inset 2px 0 var(--green)}
+.auction-tabs ~ [role="tabpanel"]:target:focus > p {border-inline-start:2px solid var(--green);margin-inline-start:-10px;padding-inline-start:8px}
+@media (max-width:620px) {
+  .auction-tabs {gap:0 14px}
+  .auction-tabs a {font-size:12px}
+  #ward {scroll-margin-top:200px}
+}
 .row {align-items:center;gap:16px;margin-bottom:12px}
 .row h3 {font-size:16px;line-height:1.4}
 .row .chips {gap:6px}

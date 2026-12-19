@@ -1,6 +1,6 @@
 (() => {
   const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh
-  const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext + (name === 'muse' ? '?v=vinyl' : '')
+  const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext + (name.startsWith('muse') ? '?v=conversation' : '')
 
   function node(tag, className, text) {
     const el = document.createElement(tag)
@@ -24,7 +24,7 @@
     const stage = node('div', 'demo-stage')
     const controls = node('div', 'demo-controls')
     demo.append(stage, controls)
-    project.querySelector('.project-content > .points').before(demo)
+    project.querySelector('.points').before(demo)
     return {stage, controls}
   }
 
@@ -161,20 +161,28 @@
     [t('行情调查', 'Markets'), 'holmes-stock', t('伊顿公司的历史行情快照', 'Archived price chart for Eaton'), t('换一个调查对象，先从伊顿公司的历史行情中选一段波动，再对照同期财报与新闻。图中为存档数据。', 'A separate case starts with a move in Eaton’s share price. Compare the selected period with earnings reports and news from the same dates. This view uses archived data.')]
   ], t('从一个问题到一份卷宗', 'From question to dossier'), t('界面实拍 · 5 个视图', '5 screenshots · Chinese interface'))
 
+  gallery('ward', [
+    [t('查报价', 'Price'), 'ward-lookup', t('词鉴查出核电站按空厂房计价', 'WARD traces a power plant valuation to the price of an empty factory building'), t('“核电站怎么只值 50 万？”示例词库把它归到了厂房。词鉴调出原始记录，发现这个报价只算一间空厂房，没算土地和设备。', 'Why only 500,000 for a nuclear power plant? WARD traces the quote to an empty factory building. The sample price excludes land and equipment.')],
+    [t('追问影响', 'Impact'), 'ward-effect', t('词鉴列出与核电站共用价格的词条', 'Entries that share the factory price'), t('接着问“改了会影响谁？”词鉴沿用上一个问题里的核电站，找出共用价格的厂房、汽车工厂和纺织厂。', '“What else would change?” WARD remembers the power plant and lists three entries sharing that price, including a car factory and a textile mill.')],
+    [t('人工决定', 'Decision'), 'ward-note', t('查看核电站的人工审核记录', 'Reviewing the saved decision for the power plant'), t('维护者决定给核电站单独建词条。下次查词时能看到这条决定，游戏里的原价仍然保留，等待审核发布。', 'A reviewer proposes a separate entry for the plant. WARD can retrieve that note on the next visit. The game price stays unchanged pending review.')],
+    [t('服务告警', 'Alert'), 'ward-health', t('示例请求触发服务端错误告警', 'A burst of simulated server errors triggers a service alert'), t('模拟一段时间内多次请求失败，查看词鉴记录的错误、响应时间和待恢复的结算。', 'A simulated burst of failed requests triggers an alert. The panel shows errors, response times and any matches awaiting settlement.')],
+    [t('恢复记录', 'Recovery'), 'ward-timeline', t('同一告警的触发和解除记录', 'Timeline of the same alert opening and clearing'), t('“今天网站告警有什么变化？”词鉴列出触发和解除的时间。解除说明当前已不满足告警条件，根因还要继续查。', '“What changed today?” WARD shows when the alert opened and cleared. The current error rate has fallen below the threshold. The cause still needs investigation.')]
+  ], t('词鉴值班室', 'Inside WARD'), t('本地界面实拍 · 示例数据', 'Local build · Sample data'))
+
   function muse() {
     const {stage, controls} = mount('muse', t('Muse 黑胶点唱机使用演示', 'Muse record player demo'))
     const chapters = [
-      [0, t('选择歌单', 'Playlist'), t('打开歌单，选中「黄昏散步」，点击「播放整个清单」，把六首歌加入播放队列。', 'Open “Evening Walk” and select Play All to add six songs to the queue.')],
-      [6, t('取碟落针', 'Pickup'), t('唱片环转到《落日航线》，机械臂取出唱片、翻转并放上转盘。唱针落下后，小臂接着整理后面的唱片。', 'The carousel turns to “Sunset Route.” The arm picks up the record, flips it and sets it on the turntable. As the needle drops, the smaller arm sorts the next records.')],
-      [15.8, t('播放换碟', 'Next track'), t('拖动进度条，再点下一首。曲目切到《微光》，机械臂收回上一张唱片，换上新碟。', 'Scrub through the song, then skip to “Glimmer.” The arm puts the previous record away and loads the next one.')]
+      [0, t('说心情', 'Mood'), t('“我好累啊。”Muse 排出 20 首适合休息的歌，先放林俊杰的《她说》。唱机取出第一张唱片，小臂开始整理后面的歌。', '“I’m exhausted.” Muse queues 20 songs to unwind to, starting with JJ Lin’s “She Says.” One arm lifts the first record while the other arranges the rest.')],
+      [13, t('换歌手', 'Artist'), t('“我想听王力宏。”Muse 重新选出 10 首歌，从《依然爱你》开始。唱机收回上一张唱片，换上新碟。', '“I want to hear Leehom Wang.” Muse builds a ten-song selection and the player swaps records to start “Still in Love with You.”')],
+      [27, t('点单曲', 'Song'), t('“我想听火力全开。”这次 Muse 直接找出王力宏的《火力全开》，把单曲交给唱机。机械臂换好唱片，唱针落下，歌曲开始播放。', '“Play Huo Li Quan Kai.” Muse finds the requested track by Leehom Wang and sends it straight to the player. The arm changes the record and the needle drops.')]
     ]
     const description = node('div', 'demo-copy')
-    const list = watch(stage, 'muse', t('Muse 黑胶点唱机，从选择歌单到机械臂换碟，静音录屏', 'Silent recording of Muse, from choosing a playlist to changing a record'),
+    const list = watch(stage, 'muse', t('Muse 黑胶点唱机，从三轮对话选曲到机械臂换碟，静音录屏', 'Silent recording of Muse, from three typed requests to a change of record'),
       chapters, i => { description.textContent = chapters[i][2] })
     const shots = node('div', 'muse-shots')
     for (const [name, label, alt] of [
-      ['muse-playlist', t('歌单', 'Playlist'), t('「黄昏散步」歌单与曲目列表', 'The Evening Walk playlist and its six tracks')],
-      ['muse-pickup', t('取碟', 'Pickup'), t('机械臂从唱片环取出《落日航线》', 'The arm lifts Sunset Route from the carousel')]
+      ['muse-playlist', t('歌单', 'Playlist'), t('王力宏精选歌单，前三首是《依然爱你》《唯一》和《心中的日月》', 'The first three tracks in the Leehom Wang selection')],
+      ['muse-pickup', t('取碟', 'Pickup'), t('机械臂为王力宏精选歌单取出《依然爱你》', 'The arm lifts a record from the Leehom Wang selection')]
     ]) {
       const image = node('img')
       image.loading = 'lazy'
@@ -188,8 +196,8 @@
       open.append(image, node('span', '', label + ' ↗'))
       shots.append(open)
     }
-    controls.append(node('div', 'demo-meta', t('操作录屏 · 26 秒 · 静音 · 示例曲库', '26 s · Silent · Sample library')),
-      node('h4', '', t('从歌单到唱盘', 'From playlist to turntable')), list, description, shots)
+    controls.append(node('div', 'demo-meta', t('42 秒 · 静音 · 示例曲库 · 等待已加速', '42 s · Silent · Sample library · Waits shortened')),
+      node('h4', '', t('三句话，唱机换了三张碟', 'Three requests, three records')), list, description, shots)
   }
   muse()
 
