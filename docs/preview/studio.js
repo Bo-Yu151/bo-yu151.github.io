@@ -11,7 +11,8 @@ const exhibits = {
     title: 'Holmes', sub: '侦探猫 · AI 调研与证据工作台', link: '查看完整卷宗与技术细节',
     text: '侦探猫一边讲解，一边在人物关系图和时间线上标出对应的证据。选中卡片问“这条的出处呢？”，就能在旁边查看摘录和原始链接。',
     reels: [
-      ['讲解与追问', 'holmes-brief', '乔布斯卷宗的语音讲解与卡片追问', true],
+      ['旧版讲解', 'holmes-classic', '乔布斯卷宗的完整讲解', true],
+      ['新版交互', 'holmes-brief', '乔布斯卷宗的语音讲解与卡片追问', true],
       ['人物卷宗', 'holmes-case', '人物卷宗中的关系和事件卡片'],
       ['时间线', 'holmes-timeline', '按年份排列的事件与作品'],
       ['行情调查', 'holmes-stock', '财报和历史行情调查视图']
@@ -84,7 +85,7 @@ function select(key) {
     pause()
     mark(choices, i)
     const [label, file, description, isVideo] = reels[i]
-    const asset = ext => '../media/' + file + ext + (file === 'muse' ? '?v=conversation' : '')
+    const asset = ext => '../media/' + file + ext + (file === 'holmes-brief' ? '?v=sync2' : file === 'muse' ? '?v=conversation' : '')
     const cover = document.createElement(isVideo ? 'button' : 'a')
     const img = new Image()
     img.src = asset('.webp')
