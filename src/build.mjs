@@ -99,7 +99,9 @@ function section(id, title, contents) {
 
 function home(l) {
   const { profile: person, education, internship, projects } = l.data
-  const greeting = person.greetings[0].map(([style, value]) => `<span class="${style}">${value}</span>`).join('')
+  // Both locales use the English welcome.md panel.
+  const { greetings, intro, tags } = en.profile
+  const greeting = greetings[0].map(([style, value]) => `<span class="${style}">${value}</span>`).join('')
   const projectMarkup = `
   <div class="tabs" aria-label="${l.tabs}">
     ${projects.map(p => `<a href="#${p.id}" id="tab-${p.id}"${p.tab ? ` aria-label="${p.name}"` : ''}>${p.tab || p.name}</a>`).join('\n')}
@@ -139,12 +141,12 @@ function home(l) {
     <a href="${l.resume}" class="resume-link">${documentIcon}${l.cv}</a>
   </aside>
   <main id="main">
-    <div class="intro panel">
-      <div class="command" lang="en"><span>~</span> $ cat welcome.md</div>
+    <div class="intro panel" lang="en">
+      <div class="command"><span>~</span> $ cat welcome.md</div>
       <div class="greeting" aria-hidden="true">${greeting}</div>
-      <script type="application/json" id="lines">${JSON.stringify(person.greetings)}</script>
-      <ul class="about">${person.intro.map(([what, text]) => `<li>${what} — ${text}</li>`).join('\n')}</ul>
-      ${chips(person.tags)}
+      <script type="application/json" id="lines">${JSON.stringify(greetings)}</script>
+      <ul class="about">${intro.map(([what, text]) => `<li>${what} — ${text}</li>`).join('\n')}</ul>
+      ${chips(tags)}
     </div>
     ${section('education', l.education, education.map(row => entry(...row)).join('\n'))}
     ${section('internship', l.internship, entry(internship.lab, internship.position, internship.dates, list(internship.details)))}
