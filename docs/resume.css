@@ -1,0 +1,73 @@
+* {box-sizing:border-box}
+body {--ink:#17181a;--line:#d3d3d3;--accent:#77531c;margin:0;color:var(--ink);background:#e9e9ea;font:13px/1.72 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,ul {margin:0}
+a {color:inherit;text-decoration:none;border-bottom:1px solid #cecece}
+a:hover {color:var(--accent);border-color:currentColor}
+nav {position:sticky;top:0;z-index:2;display:flex;justify-content:center;align-items:center;gap:10px;background:#fafafa;border-bottom:1px solid var(--line);padding:10px}
+[hidden] {display:none}
+nav a,nav button {display:inline-block;cursor:pointer;font:inherit;line-height:1.4;padding:9px 18px;border:1px solid var(--line);color:var(--ink);background:white;border-radius:10px}
+nav .download {color:#fff;background:#191919;border-color:#191919}
+nav button:hover,nav a:hover {color:var(--accent);border-color:currentColor}
+nav .download:hover {color:#fff;background:#373737}
+body.focus {background:#fff}
+.focus .sheet {box-shadow:none}
+.sheet {max-width:210mm;background:white;margin:6px auto 18px;padding:19mm 21mm;border-radius:5px;box-shadow:0 8px 34px #0001}
+header,.school {display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.heading {border-bottom:1px solid var(--line);align-items:flex-end;padding-bottom:13px}
+h1 {line-height:1.4;font-size:28px;letter-spacing:.02em;margin-bottom:3px}
+h1 span {font-size:.7em;letter-spacing:normal;font-weight:500}
+.address {text-align:right;display:grid;justify-items:end;line-height:1.65;font-size:12px}
+h2 {font-size:12.5px;display:flex;align-items:center;gap:10px;letter-spacing:.08em;margin:17px 0 10px;font-weight:600}
+h2::after {content:"";height:1px;flex:1;background:var(--line)}
+h3 {font-size:inherit;font-weight:650}
+h3 span {font-weight:400;font-size:.95em}
+.school h3 span {margin-left:10px}
+.school+.school {margin-top:10px}
+small {color:#52545a;font:11px/1.4 Consolas,monospace;white-space:nowrap}
+ul {padding:0;list-style:none}
+li {position:relative;padding-left:14px}
+li+li {margin-top:4px}
+li::before {content:"";position:absolute;top:.86em;left:0;width:6px;height:1px;background:var(--accent)}
+li strong {margin-right:.42em;font-weight:600}
+.skills li::before {top:.72em;width:4px;height:4px;transform:rotate(45deg)}
+.intern {border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 14px;background:#f7f7f7;border-radius:0 10px 10px 0}
+.intern p {margin-top:3px}
+article ul {margin-top:6px}
+.work+.work {margin-top:17px;padding-top:13px;border-top:1px solid #e4e4e4}
+.continued {color:#52545a;font-size:12px}
+footer {display:none}
+@media screen and (max-width:800px) {
+  body {background:white}
+  .sheet {margin:0;box-shadow:none;border-radius:0;padding:32px 5vw 0}
+  .sheet+.sheet {padding:0 5vw 40px}
+  .continued,.sheet+.sheet h2 {display:none}
+  .sheet+.sheet section {margin-top:17px;border-top:1px solid #e4e4e4;padding-top:13px}
+  nav {gap:6px}
+  nav a,nav button {font-size:12px;padding:9px 11px}
+}
+@media screen and (max-width:650px) {
+  .heading,.work header {flex-direction:column;align-items:flex-start;gap:4px}
+  .address {display:flex;text-align:left;gap:4px 16px;flex-wrap:wrap}
+  .school span {display:block}
+  .school h3 span {margin-left:0}
+  .intern {padding:10px 12px}
+  small {white-space:normal}
+  .school small,.intern small {white-space:nowrap;font-size:10px}
+  li+li {margin-top:7px}
+}
+@page {size:A4;margin:0}
+@media print {
+  body {background:white;font-size:12.6px;line-height:1.57;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  nav {display:none}
+  .sheet {margin:0;width:210mm;min-height:296.7mm;padding:14mm 16mm 15mm;box-shadow:none;border-radius:0;position:relative}
+  .sheet+.sheet {break-before:page}
+  .heading {padding-bottom:10px}
+  h2 {margin:14px 0 8px;font-size:12px}
+  .school+.school {margin-top:6px}
+  .work+.work {margin-top:12px;padding-top:10px}
+  .sheet+.sheet .work+.work {margin-top:18px;padding-top:15px}
+  .sheet+.sheet li+li {margin-top:6px}
+  .intern {padding:9px 13px}
+  footer {display:block;position:absolute;right:16mm;bottom:7mm;color:#686868;font:11px Consolas,monospace}
+  article {break-inside:avoid}
+}

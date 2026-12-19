@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>于博 Bo Yu | 个人简历</title>
+  <meta name="description" content="于博 Bo Yu 的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bo-yu151.github.io/resume.html">
+  <meta property="og:title" content="于博 Bo Yu | 个人简历">
+  <meta property="og:description" content="于博 Bo Yu 的个人主页，收录智能体研究、浙江大学 Blockchain 实验室实习经历和八个研发项目。">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://bo-yu151.github.io/resume.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="resume.css">
+  <script src="resume.js" defer></script>
+</head>
+<body>
+
+  <nav aria-label="简历工具">
+    <a href="./index.html">← 返回主页</a>
+    <button type="button" hidden>专注模式</button>
+    <a class="download" href="output/pdf/Bo-Yu.pdf" download="Bo-Yu.pdf">下载 PDF</a>
+  </nav>
+  <main>
+    <div class="sheet">
+      <header class="heading">
+        <div><h1>于博 <span>Bo Yu</span></h1><p>LLM Agents｜Agent Runtime｜Evaluation｜Agent Memory</p></div>
+        <div class="address"><a href="https://github.com/Bo-Yu151">github.com/Bo-Yu151</a><a href="https://bo-yu151.github.io/">bo-yu151.github.io</a></div>
+      </header>
+      <section>
+        <h2>核心能力</h2>
+        <ul class="skills"><li><strong>智能体开发</strong> 用 Python 和 JavaScript 开发桌面语音助手、调研工具和游戏智能体。通过 MCP 接入桌面工具，使用 vLLM 部署本地推理服务。</li>
+<li><strong>实验与评测</strong> 复现基线，在同种子对局中比较策略，通过消融实验、执行回执与状态回放定位失败原因。</li>
+<li><strong>数据与系统</strong> 使用 NetworkX 和 Neo4j 分析交易图，通过 FastAPI 回传任务进度，用 Node.js 和 Cloudflare Workers 开发多人应用与数据服务。</li></ul>
+      </section>
+      <section>
+        <h2>教育背景</h2>
+        <div class="school"><h3>莫纳什大学<span>人工智能专业 · 硕士研究生</span></h3><small>2025.02 - 2026.12</small></div>
+<div class="school"><h3>曼彻斯特大学<span>计算机科学专业 · 学士学位</span></h3><small>2021.09 - 2024.07</small></div>
+      </section>
+      <section>
+        <h2>实习经历</h2>
+        <article class="intern">
+          <header><h3>浙江大学 Blockchain 实验室</h3><small>2025.12 - 至今</small></header>
+          <p>研究助理（实习） · <a href="https://bo-yu151.github.io/#xblockflow">XBlockFlow</a> 项目负责人</p>
+          <p>参与链上智能体研发、研究数据构建与模型训练，使用 vLLM 部署本地推理服务。在复现 XBlockFlow 追踪算法的基础上，提出多分支调查方案并主导开发与评测。论文投稿中。</p>
+          <ul class="points"><li><strong>多分支追踪</strong> 将路径扩展与账户筛选拆成两个阶段。大模型为同一案件生成多组追踪配置，各分支独立探索交易图，保留实际经过的地址、交易记录和停止原因。</li>
+<li><strong>跨分支判断</strong> 不同路径可能指向同一批账户。对各分支的非空候选名单计算平均 Dice 相似度，选出与其他分支共识最高的一组，同时保留可回查的交易路径。</li>
+<li><strong>基线评测</strong> 在 CryptoFlowBench 和 AMLGuard 衍生的两组开发样本上分别运行五轮。与单轨迹基线相比，多分支方案的账户级宏平均 F1 分别从 0.327 提高到 0.427、从 0.468 提高到 0.527。</li></ul>
+        </article>
+      </section>
+      <section>
+        <h2>项目经验</h2>
+        <article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#edith">伊迪丝</a><span> / Windows 桌面语音智能体</span></h3><small>Python · SenseVoice · MCP · DeepSeek Harness</small></header>
+    <ul class="points"><li><strong>语音识别与任务分流</strong> 通过 VAD 切分语音，结合 SenseVoice 本地转写和 CAM++ 声纹识别。高频指令由本地规则直接处理，需要理解屏幕内容的任务交给 DeepSeek Harness 规划。</li>
+<li><strong>桌面工具与授权</strong> 通过 MCP 接入截图、键鼠与应用工具，在控制面板逐步回显执行进度。遇到需要授权的操作时暂停执行，通过语音和弹窗请求确认。</li>
+<li><strong>并发调度与中断</strong> 为任务分配独立的 Worker 进程并维护预热池。后台任务可以并发，涉及鼠标和键盘的操作通过 GUI Lease 互斥执行，用户可以用语音单独中止某项任务。</li></ul>
+  </article><article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#shepherd">牧羊犬</a><span> / 实时策略游戏 Agent 与评测</span></h3><small>JavaScript · Node.js · RA2WEB · Chrono Divide</small></header>
+    <ul class="points"><li><strong>战术编译</strong> 以共享 Schema 约束模型对战术板的修改。每张战术卡记录触发条件、动作参数和完成判据，校验引擎能力与参数后，局内即可启用新版本。</li>
+<li><strong>动作回执</strong> 发出指令后读取引擎状态，核对预期变化是否发生。将回执关联到战术卡 ID 和版本，支持玩家在局中接管，赛后逐步回查策略在哪一步偏离预期。</li>
+<li><strong>同种子评测</strong> 搭建无头对局环境，固定地图、阵营和随机种子，批量比较不同经济策略。在新引擎的 32 局固定评测中，调整矿车配置后，胜局从 17 局增至 20 局。</li></ul>
+  </article>
+      </section>
+      <footer>1 / 2</footer>
+    </div>
+    <div class="sheet">
+      <header class="continued"><b>于博 &nbsp; Bo Yu</b><a href="https://bo-yu151.github.io/">bo-yu151.github.io</a></header>
+      <section>
+        <h2>项目经验<span>（续）</span></h2>
+        <article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#holmes">Holmes</a><span> / 福尔摩斯 · AI 调研与证据工作台</span></h3><small>Python · FastAPI · OpenAI · SerpAPI</small></header>
+    <ul class="points"><li><strong>多阶段调研</strong> 将调研流程拆为规划、检索、复核、证据归集和报告生成五个阶段。Planner 拆分问题，Executor 联网检索，Judge 核对结果，再将证据交给后续环节整理。</li>
+<li><strong>证据归集</strong> 通过 FastAPI 实时回传调查进度，按线索保存原始链接、发布日期与引用内容，关联 Twelve Data 行情、SEC EDGAR 财报和 SerpAPI 新闻。</li>
+<li><strong>金融事件聚类</strong> 为避免同一事件被多篇报道重复计入，在新闻标题向量的余弦距离上叠加日期惩罚，用平均链接层次聚类归并报道。每组报道共用事件 ID，保留各自的来源。</li></ul>
+  </article><article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#touditai">投递台</a><span> / 岗位驱动的求职工作台</span></h3><small>JavaScript · Cloudflare Workers · D1 · R2</small></header>
+    <ul class="points"><li><strong>岗位采集</strong> 将不同招聘来源的职位整理成统一的岗位记录。一次接入核验中，从京东招聘获取并去重 236 条职位，其中应届生岗位 132 条、实习岗位 104 条。</li>
+<li><strong>简历事实校验</strong> 改写建议必须匹配履历原句，单独核对新增数字，信息不足时向用户追问。用户确认后再写入岗位草稿，保留基础履历与实际提交版本。</li>
+<li><strong>多端版本一致性</strong> 按账号隔离工作区，先将不可变快照写入 R2，再按版本号有条件地更新 D1 索引。发生版本冲突时备份本地草稿并刷新远端版本，避免覆盖其他设备上的修改。</li></ul>
+  </article><article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#word-auction">接龙拍卖场</a><span> / LLM 估价与在线多人游戏</span></h3><small>Node.js · DeepSeek · GitHub Actions</small></header>
+    <ul class="points"><li><strong>多人回合与计分</strong> 支持单人、同屏和 2 至 8 人好友房。通过提交 ID、对局版本和 gameId 识别重试请求，避免同一次出词被重复计分，或已结束的对局再次结算。</li>
+<li><strong>房间恢复</strong> 按房间保存对局快照。玩家掉线重连或服务重启后，从最近保存的回合恢复游戏状态，继续未完成的对局。</li>
+<li><strong>推理预算</strong> 统一通过 ModelGuard 检查并发、队列长度、请求速率与每日 Token 预算。复用审核词库和估价缓存，按局记录实际 Token 用量、耗时与缓存命中情况。</li></ul>
+  </article><article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#subconscious-ai">潜意识 AI</a><span> / 智能体记忆与恢复机制实验</span></h3><small>Python · Node.js · RaidWorld · Chrono Divide</small></header>
+    <ul class="points"><li><strong>记忆门控与回写</strong> 在决策时用门控机制筛选相关的失败记忆，局后离线整合经验，再将整理后的记忆写回，分别观察即时干预和跨局记忆的影响。</li>
+<li><strong>消融实验</strong> 在 RaidWorld 简化仿真中对每组重复 30 次，记录误报率和风险区分能力。单独启用门控时误报增多，完整机制在两个主要指标上与基线的差异均未达到统计显著。</li>
+<li><strong>对局预实验</strong> 在 Chrono Divide 上完成 5 组、共 1,020 局无头对局预实验，发现原先的对手设置与恢复指标难以判断智能体是否从失败中恢复。</li></ul>
+  </article><article class="work">
+    <header><h3><a href="https://bo-yu151.github.io/#muse">Muse</a><span> / 语音交互与音乐推荐原型</span></h3><small>Python · Vite · three.js · OpenAI</small></header>
+    <ul class="points"><li><strong>个人曲库</strong> 支持导入哔哩哔哩收藏和网易云音乐歌单，缓存歌曲标签，供后续检索和本地排序复用。</li>
+<li><strong>语音选曲</strong> 将开放式语音请求解析成结构化条件，结合曲库中已有的标签匹配候选歌曲，在本地排序后更新播放队列。</li>
+<li><strong>三维播放界面</strong> 将播放状态绑定到 three.js 场景中的唱片环、机械臂和转盘。切换场景时保留当前歌曲、播放进度和后续队列。</li></ul>
+  </article>
+      </section>
+      <footer>2 / 2</footer>
+    </div>
+  </main>
+</body>
+</html>
