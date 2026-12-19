@@ -23,7 +23,7 @@
     const stage = node('div', 'demo-stage')
     const controls = node('div', 'demo-controls')
     demo.append(stage, controls)
-    project.querySelector('.project-content > p').after(demo)
+    project.querySelector('.project-content > .points').before(demo)
     return {stage, controls}
   }
 

@@ -71,11 +71,6 @@
 .demo-modes button,.demo-modes button[aria-pressed] {border:none;background:none;border-radius:0;padding:0}
 .demo-modes button[aria-pressed=true] {box-shadow:0 2px var(--green)}
 .demo-toolbar {display:flex;justify-content:space-between;align-items:center;gap:8px}
-.row .play-link {
-  display:inline-block;white-space:nowrap;margin-left:8px;padding:6px 12px;border-radius:8px;
-  font:500 13px/1.5 var(--mono);color:var(--green);background:var(--tint);border:1px solid var(--outline);
-}
-.row .play-link:hover {color:var(--ink);background:#30d15822}
 .demo .auction-shots button {
   padding:0;overflow:hidden;aspect-ratio:8/5;position:relative;background:#090909;
 }
@@ -86,7 +81,6 @@
 @container (max-width:675px) {
   #word-auction .row h3 {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   #word-auction .row h3 a:first-child {word-break:keep-all;overflow-wrap:anywhere}
-  .row .play-link {margin-left:0}
 }
 .muse-shots {display:flex;gap:18px;border-top:1px solid var(--rule);padding-top:12px}
 .demo .muse-shots button {display:flex;align-items:center;gap:8px;border:none;padding:0;background:none}

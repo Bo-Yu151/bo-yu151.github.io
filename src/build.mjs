@@ -32,8 +32,10 @@ function page(file, title, style, body) {
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="${style}.css${style === 'home' ? '?v=portrait' : ''}">
   <script src="${style}.js" defer></script>${style === 'home' ? `
-  <link rel="stylesheet" href="demos.css?v=auction">
-  <script src="demos.js?v=auction" defer></script>` : ''}
+  <link rel="stylesheet" href="game-address.css">
+  <script src="game-address.js" defer></script>
+  <link rel="stylesheet" href="demos.css?v=address">
+  <script src="demos.js?v=address" defer></script>` : ''}
 </head>
 <body>
 ${body}
@@ -75,8 +77,9 @@ const projectMarkup = `
       <span lang="en">~/projects/${p.id}</span>
     </header>
     <div class="project-content">
-      <div class="row"><h3><a href="${resume}#${p.id}">${p.name} — ${p.title}</a>${p.playUrl ? ` <a class="play-link" href="${p.playUrl}" target="_blank" rel="noopener noreferrer">进入游戏${more}</a>` : ''}</h3>${chips(p.stack)}</div>
-      <p>${p.summary}</p>
+      <div class="row"><h3><a href="${resume}#${p.id}">${p.name} — ${p.title}</a></h3>${chips(p.stack)}</div>
+      <p>${p.summary}</p>${p.playUrl ? `
+      <div class="game-address"><code>${p.playUrl}</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>` : ''}
       ${list(p.details)}
     </div>
   </article>`).join('\n')}`

@@ -26,7 +26,7 @@ const exhibits = {
     ]
   },
   'word-auction': {
-    title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '进入游戏', url: 'https://holmesagent.com/',
+    title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '查看项目介绍',
     text: '对手刚出了「鸡腿」，你可以接「推土机」。只要读音接得上，拍品就从餐桌跳到了工地。AI 给每件拍品估价，五轮后按双方总价决出胜负。',
     reels: [
       ['拍品估价', 'auction-price', '推土机的游戏估价为 50 万'],
@@ -60,15 +60,15 @@ function mark(list, index) {
 function select(key) {
   if (!Object.hasOwn(exhibits, key) || selected === key) return
   selected = key
-  const {title, sub, text, link, url, reels} = exhibits[key]
+  const {title, sub, text, link, reels} = exhibits[key]
   const index = items.findIndex(el => el.hash === '#' + key)
   mark(items, index)
   get('title').textContent = title
   get('subtitle').textContent = sub
   get('body').textContent = text
-  get('detail').href = url || '../index.html#' + key
-  get('detail').target = url ? '_blank' : '_self'
-  get('detail').rel = url ? 'noopener noreferrer' : ''
+  get('detail').href = '../index.html#' + key
+  get('detail').hidden = key === 'word-auction'
+  get('game-address').hidden = key !== 'word-auction'
   get('options').classList.toggle('auction-options', key === 'word-auction')
   get('detail').textContent = link + ' ↗'
   const choices = reels.map(([label], i) => {
