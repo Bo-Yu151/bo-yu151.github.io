@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>于博 Bo Yu · 智能体研究笔记</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="research.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+  <a href="#top">研究笔记 <i lang="en">Research Notes</i></a>
+  <nav aria-label="个人资料"><a href="../resume.html">简历 ↗</a><a href="https://github.com/Bo-Yu151">GitHub ↗</a></nav>
+</header>
+<main id="main">
+  <aside>
+    <div class="author">
+      <img class="portrait" src="../avatar.jpg" alt="" width="94" height="113">
+      <h1>于博 <i lang="en">Bo Yu</i></h1>
+    </div>
+    <p>我研究智能体如何搜集证据、<wbr>修正判断，以及如何测量这些变化。</p>
+    <p class="bio">浙江大学 Blockchain 实验室<br> 研究助理（实习）<br>莫纳什大学 · 人工智能硕士</p>
+    <nav aria-label="笔记目录"><a href="#flow"><span>01</span> 交易图上的路径追踪</a><a href="#memory"><span>02</span> 失败记忆与误报</a></nav>
+  </aside>
+  <div class="notes">
+    <article id="flow">
+      <header><span>01</span> XBlockFlow <em>浙江大学 · 论文投稿中</em></header>
+      <h2>一笔小额转账，<span>为什么会截断追踪？</span></h2>
+      <p>复现 XBlockFlow 时，我发现一笔钱分成几份转出后，如果按转出比例过滤，小额中转账户就可能被跳过。哪怕它随后把资金转给一个关键账户，我们也看不到那一步。</p>
+      <figure>
+        <fieldset>
+          <legend>路径追踪示意</legend>
+          <input type="radio" name="mode" id="single"><label for="single">单路径</label>
+          <input type="radio" name="mode" id="multiple" checked><label for="multiple">多分支</label>
+          <div class="drawing">
+            <svg viewBox="0 0 560 202" role="img" aria-label="同一笔资金分成两路转出。切换追踪方式，对比下方的小额路径能否到达下游账户。">
+              <defs>
+                <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path fill="#778493" d="M0 0 6 3 0 6Z"/></marker>
+                <marker id="blue" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path fill="#2259ac" d="M0 0 6 3 0 6Z"/></marker>
+              </defs>
+              <g class="lines">
+                <path d="M68 96 C134 96 146 45 218 45"/>
+                <path d="M246 45H351"/><path d="M380 45H488"/>
+                <path class="alternate" d="M68 104 C134 104 146 145 218 145"/>
+                <path class="alternate" d="M246 145H351"/><path class="alternate" d="M380 145H488"/>
+              </g>
+              <g class="nodes">
+                <circle cx="54" cy="100" r="12" fill="#253e60" stroke="none"/>
+                <circle cx="233" cy="45" r="10"/><circle cx="366" cy="45" r="10"/><circle cx="503" cy="45" r="10"/>
+                <g class="alternate"><circle cx="233" cy="145" r="10"/><circle cx="366" cy="145" r="10"/><circle cx="503" cy="145" r="10"/>
+                <circle cx="503" cy="145" r="17" opacity=".38" fill="none"/></g>
+              </g>
+              <g class="labels" text-anchor="middle">
+                <text x="54" y="72">起点</text><text x="233" y="22">大额分支</text>
+                <text x="233" y="182">小额中转</text><text x="503" y="182">下游账户</text>
+                <text class="continued" x="366" y="117" fill="#2259ac">继续追踪</text>
+                <g class="stopped" fill="#a33c21"><path d="M140 116l14 14m0-14-14 14" stroke="#a33c21" stroke-width="3"/><text x="145" y="159">被过滤</text></g>
+              </g>
+            </svg>
+          </div>
+          <p class="annotation stopped">小额转账低于过滤阈值，追踪在这里停下，后面的账户也随之漏掉。</p>
+          <p class="annotation continued">先沿两条路径继续查。中转账户可以提供线索，是否列入名单再单独判断。</p>
+        </fieldset>
+        <figcaption>图 1　追踪规则示意，图中节点为虚构账户。</figcaption>
+      </figure>
+      <h3>怎样判断这套方法有没有用？</h3>
+      <p>我把路径探索和账户筛选分开，保留每个分支的证据，再比较两种方案识别可疑账户的效果。两组开发样本各跑五轮，表中是账户级宏平均 F1 的五轮均值。</p>
+      <table>
+        <caption>表 1　开发样本上的账户识别结果</caption>
+        <thead><tr><th scope="col">数据来源</th><th scope="col">案件数</th><th scope="col">单轨迹</th><th scope="col">多分支</th></tr></thead>
+        <tbody><tr><th scope="row">CryptoFlowBench</th><td>22</td><td>0.327</td><td>0.427</td></tr>
+        <tr><th scope="row">AMLGuard</th><td>51</td><td>0.468</td><td>0.527</td></tr></tbody>
+      </table>
+      <p class="note">多分支方案用了更多追踪次数。这组对照能说明整套方案的表现，无法单独估算某一步带来的提升。</p>
+      <a class="read" href="../index.html#xblockflow">查看算法设计与证据复核过程 ↗</a>
+    </article>
+    <article id="memory">
+      <header><span>02</span> Agent Memory <em>独立实验 · RaidWorld</em></header>
+      <h2>记住一次失败，<span>会让智能体过度防守吗？</span></h2>
+      <p>如果一次开局突袭就让智能体输掉整局，它会不会把相似的安全局面也当成威胁？我把高影响记忆暂时隔离，再让它在局后比较相似经历，找出真正预示危险的条件。</p>
+      <figure class="bars">
+        <div><span>基线</span><div style="--rate:45%"></div><b>45%</b></div>
+        <div><span>仅记忆门控</span><div style="--rate:74%"></div><b>74%</b></div>
+        <figcaption>图 2　RaidWorld 的误报率。每组运行 30 次。</figcaption>
+      </figure>
+      <p>只启用记忆门控时，误报率反而升高。加入局后整合后，完整机制与基线在两项主要指标上的差异均未达到统计显著。</p>
+      <p>换到实时策略游戏，我发现对手本来就经常在早期突袭。下一步要把对手的实际威胁控制住，才能判断持续防守是不是那次失败留下的影响。</p>
+      <a class="read" href="../index.html#subconscious-ai">查看消融实验与对局复盘 ↗</a>
+    </article>
+    <a class="archive" href="../index.html#projects">浏览全部八个项目 <span>↗</span></a>
+  </div>
+</main>
+<footer class="compare">
+  <a href="index.html">比较三版设计</a>
+  <nav aria-label="切换预览">
+    <a href="profile.html">A 简介</a>
+    <a href="studio.html">B 作品</a>
+    <a href="research.html" aria-current="page">C 研究</a>
+  </nav>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+</body>
+</html>

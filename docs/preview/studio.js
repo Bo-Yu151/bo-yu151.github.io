@@ -1,0 +1,135 @@
+const exhibits = {
+  shepherd: {
+    title: '牧羊犬', sub: '实时策略游戏里的 AI 搭档', link: '查看项目与实战记录',
+    text: '你教它一套打法，它先在沙盘上演给你看。看它怎样派兵探路、集结进攻，又在基地遇袭时掉头回防。',
+    reels: [
+      ['战术预演', 'shepherd', '牧羊犬在沙盘上预演玩家的战术', '00:18'],
+      ['实战节选', 'battle', '一局实战中的建设、集结、回防与反击', '00:57']
+    ]
+  },
+  holmes: {
+    title: 'Holmes', sub: '把调研资料铺到一张画布上', link: '查看完整卷宗与技术细节',
+    text: '调查一个人时，时间、作品和人物关系常常散落在不同报道里。Holmes 把它们连成一张图，点开事件就能回到原始出处。',
+    reels: [
+      ['人物卷宗', 'holmes-case', '人物卷宗中的关系和事件卡片'],
+      ['时间线', 'holmes-timeline', '按年份排列的事件与作品'],
+      ['行情调查', 'holmes-stock', '财报和历史行情调查视图']
+    ]
+  },
+  muse: {
+    title: 'Muse', sub: '听得懂追加要求的音乐播放器', link: '浏览全部 11 个场景',
+    text: '先说「放点适合晚上写代码的歌」，再补一句「慢一点，别放现场版」。Muse 会保留前面的偏好，在你的收藏里重新选歌。',
+    reels: [
+      ['深海鲸歌', 'muse', '深海鲸歌及后续场景', '00:56', 0],
+      ['午夜放映室', 'muse', '从午夜放映室开始播放', '00:56', 4 * 122 / 24],
+      ['云端电台', 'muse', '从云端电台开始播放', '00:56', 9 * 122 / 24]
+    ]
+  },
+  'word-auction': {
+    title: '接龙拍卖场', sub: '把词语接龙变成一场拍卖', link: '试玩三回合',
+    text: '接出一个物品名，AI 给它估价。既要满足接龙规则，又要尽量卖个好价钱。同一局里重复出现的物品沿用第一次的价格。',
+    reels: [
+      ['游戏首页', 'auction', '接龙拍卖场首页'],
+      ['玩法选择', 'auction-modes', '单人、同屏与在线对战'],
+      ['新手指南', 'auction-guide', '接龙拍卖场操作指南']
+    ]
+  }
+}
+
+const get = id => document.getElementById(id)
+const screenArea = get('screen')
+const items = Array.from(document.querySelectorAll('.strip a'))
+for (const item of items) item.href = item.hash
+let selected
+function pause() { screenArea.querySelector('video')?.pause() }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
+window.addEventListener('pagehide', pause)
+function mark(list, index) {
+  list.forEach((el, i) => {
+    if (i === index) el.setAttribute('aria-current', 'true')
+    else el.removeAttribute('aria-current')
+  })
+}
+
+function select(key) {
+  if (!Object.hasOwn(exhibits, key) || selected === key) return
+  selected = key
+  const {title, sub, text, link, reels} = exhibits[key]
+  const index = items.findIndex(el => el.hash === '#' + key)
+  mark(items, index)
+  get('title').textContent = title
+  get('subtitle').textContent = sub
+  get('body').textContent = text
+  get('detail').href = '../index.html#' + key
+  get('detail').textContent = link + ' ↗'
+  const choices = reels.map(([label], i) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = label
+    button.onclick = () => show(i, true)
+    return button
+  })
+  get('options').replaceChildren(...choices)
+
+  function show(i, direct = false) {
+    pause()
+    mark(choices, i)
+    const [label, file, description, duration, offset = 0] = reels[i]
+    const asset = '../media/' + file
+    get('medium').textContent = '0' + (index + 1) + ' / 04　' + (duration ? '录屏' : '界面实拍')
+    get('duration').textContent = duration ? duration + ' · 静音' : '0' + (i+1) + ' / 0' + reels.length
+    const cover = document.createElement(duration ? 'button' : 'a')
+    const img = new Image()
+    img.src = asset + '.webp'
+    img.alt = description
+    cover.append(img)
+    if (duration) {
+      cover.type = 'button'
+      cover.className = 'play'
+      cover.setAttribute('aria-label', '播放' + title + label)
+      cover.onclick = () => {
+        const video = document.createElement('video')
+        video.playsInline = video.controls = true
+        video.setAttribute('aria-label', description)
+        video.poster = img.src
+        video.src = asset + '.mp4'
+        video.currentTime = offset
+        screenArea.replaceChildren(video)
+        if (!direct) video.focus({preventScroll:true})
+        video.play().catch(error => {
+          if (!video.isConnected || error.name === 'AbortError' || error.name === 'NotAllowedError') return
+          const fallback = document.createElement('a')
+          fallback.href = video.src
+          fallback.textContent = '打开原视频 ↗'
+          screenArea.replaceChildren(fallback)
+        })
+      }
+    } else {
+      cover.href = img.src
+      cover.target = '_blank'
+      cover.rel = 'noopener'
+      cover.className = 'zoom'
+      cover.setAttribute('aria-label', '放大查看' + description)
+    }
+    screenArea.replaceChildren(cover)
+    if (duration && direct) cover.click()
+  }
+  show(0)
+}
+
+function sync() {
+  const hash = location.hash.slice(1)
+  if (Object.hasOwn(exhibits, hash)) select(hash)
+  else if (!hash || !selected) select('shepherd')
+}
+items.forEach(item => item.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return
+  event.preventDefault()
+  if (location.hash !== item.hash) history.pushState(null, '', item.hash)
+  sync()
+  if (document.querySelector('.feature').getBoundingClientRect().top < -40) {
+    document.querySelector('.feature').scrollIntoView({block:'start'})
+  }
+}))
+window.addEventListener('hashchange', sync)
+sync()

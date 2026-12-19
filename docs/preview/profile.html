@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>于博 Bo Yu · AI 智能体研发与评测</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="wordmark" href="#top" lang="en"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 6l11 11L27 6M16 17v10" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="6" cy="6" r="4"/><circle cx="26" cy="6" r="4"/><circle cx="16" cy="26" r="4"/></g></svg>Bo Yu</a>
+  <nav aria-label="个人主页">
+    <a href="#projects">项目</a><a href="#about">经历</a><a href="https://github.com/Bo-Yu151" lang="en">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="intro" aria-labelledby="name">
+    <div class="intro-copy">
+      <h1 id="name">于博 <span>AI 智能体研发与评测</span></h1>
+      <p>我在莫纳什大学读人工智能硕士，在浙江大学 Blockchain 实验室做研究。<br class="wide">我做桌面和游戏智能体，也研究怎样验证一条指令是否真的执行了。</p>
+      <div class="actions">
+        <a href="../resume.html">查看简历 <span>↗</span></a>
+        <a href="../output/pdf/Bo-Yu.pdf" download="Bo-Yu.pdf"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>下载 PDF</a>
+      </div>
+    </div>
+    <img class="portrait" src="../avatar.jpg" alt="于博" width="130" height="158">
+  </section>
+  <section class="work" id="projects">
+    <div class="section-title"><h2>代表项目</h2><a href="../index.html#projects">全部 8 个项目 ↗</a></div>
+    <details>
+      <summary>
+        <svg class="diagram" viewBox="0 0 156 96" aria-hidden="true">
+          <path d="M0 24H156M0 48H156M0 72H156M30 0V96M62 0V96M94 0V96M126 0V96" class="grid"/>
+          <g class="branch"><path d="M16 50C33 50 31 75 51 75S71 55 88 55S116 76 137 76M51 24C66 24 70 55 88 55L136 34M51 75L86 84"/><circle cx="51" cy="75" r="4"/><circle cx="86" cy="84" r="3"/><circle cx="88" cy="55" r="5"/><circle cx="137" cy="76" r="4"/><circle cx="136" cy="34" r="4"/></g>
+          <path d="M16 50C32 50 34 24 51 24S72 36 90 36S115 15 135 15" stroke-width="2.4"/>
+          <circle cx="16" cy="50" r="6" class="fill"/><circle cx="51" cy="24" r="5"/><circle cx="90" cy="36" r="5"/><circle cx="135" cy="15" r="5" class="fill"/>
+        </svg>
+        <span class="text"><strong>XBlockFlow <small>链上资金追踪</small></strong>
+          <span class="description">一笔小额转账被过滤，后面整条资金路径都可能漏掉。我把路径追踪和账户筛选分开，让系统能沿着线索继续查。</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p>在浙江大学 Blockchain 实验室复现追踪算法时，我发现一次过滤就可能截断整条下游路径。我提出多分支调查方案并负责立项、算法设计和评测。系统保留各分支调查记录，方便复核每个账户入选的依据。</p>
+        <p>在两组开发样本上，各跑五轮后，账户级宏平均 F1 分别由 0.327 提至 0.427、由 0.468 提至 0.527。多分支方案也用了更多追踪次数。</p>
+        <a href="research.html#flow">查看追踪示意与实验结果 →</a>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <svg class="diagram voice" viewBox="0 0 156 96" aria-hidden="true">
+          <rect x="33" y="13" width="99" height="59" rx="5" class="branch"/>
+          <rect x="22" y="23" width="99" height="59" rx="5"/><path d="M22 36H121M30 30h1m5 0h1m5 0h1"/>
+          <path d="M35 58h4m5-5v10m5-16v21m5-17v13m5-9v6m5-16v25m5-19v14m5-17v20m5-12v4m5-8v12m5-6h5" stroke-width="2.6"/>
+          <path d="M106 52l20 15-10 1-4 10z" class="fill"/>
+        </svg>
+        <span class="text"><strong>伊迪丝 Edith <small>桌面语音智能体</small></strong>
+          <span class="description">用语音指挥 Windows 跨应用操作，随时插话或叫停任务。在合成语音滚动测试中，指令的中位延迟缩短了 17.7%。</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p>后台任务可以并行，鼠标和键盘一次只交给一个任务。伊迪丝优先读取控件树，遇到无法识别的区域再看截图，操作后检查目标窗口或控件有没有变化。</p>
+        <p>我用 60 次合成语音滚动指令做对照测试。加入句末预识别后，从最后一个音节结束到窗口收到指令的中位耗时由 1,058 毫秒降至 870 毫秒，缩短了 17.7%。</p>
+        <a href="../index.html#edith">查看调度与执行设计 ↗</a>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <svg class="diagram tactics" viewBox="0 0 156 96" aria-hidden="true">
+          <g class="branch"><path d="M-6 63L76 15L166 65M-7 45L50 12M98 10L163 46M-8 80L76 34L161 81M6 90L76 52L149 92M24 98L77 69L127 98"/><path d="M-3 30L122 98M30 14L154 82M154 31L32 98M124 14L0 82"/></g>
+          <path d="M40 65Q62 34 91 34H116M56 77Q92 74 106 53" stroke-width="2.2" stroke-dasharray="4 5"/>
+          <path d="M109 28l8 6-8 6M98 55l9-4 1 9" stroke-width="2.2"/>
+          <path d="M25 58l9 5v11l-9 5-9-5V63zM44 69l9 5v10l-9 5-9-5V74z" class="fill"/>
+          <path d="M128 17v34m0-34 15 6-15 7" stroke-width="2" class="fill"/>
+        </svg>
+        <span class="text"><strong>牧羊犬 <small>游戏 AI 与战术推演</small></strong>
+          <span class="description">把一句战术指令变成游戏动作。比如要求建一座兵营，系统会跟踪生产队列和地图，直到兵营真正落地。</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p>玩家可以先在沙盘看战术预演，再让智能体打四局。复盘时，把指令、动作和游戏状态放在同一条时间线上，就能找到第一次偏离计划的时刻。</p>
+        <a href="studio.html#shepherd">看战术预演和实战录屏 →</a>
+      </div>
+    </details>
+  </section>
+  <section id="about">
+    <div class="section-title"><h2>实习与教育</h2></div>
+    <dl>
+      <div><dt>浙江大学 Blockchain 实验室</dt><dd>研究助理实习 · XBlockFlow 项目负责人</dd><dd>2025.12 – 至今</dd></div>
+      <div><dt>莫纳什大学</dt><dd>人工智能硕士</dd><dd>2025.02 – 2026.12</dd></div>
+      <div><dt>曼彻斯特大学</dt><dd>计算机科学学士</dd><dd>2021.09 – 2024.07</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="compare">
+  <a href="index.html">比较三版设计</a>
+  <nav aria-label="切换预览">
+    <a href="profile.html" aria-current="page">A 简介</a>
+    <a href="studio.html">B 作品</a>
+    <a href="research.html">C 研究</a>
+  </nav>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+</body>
+</html>
