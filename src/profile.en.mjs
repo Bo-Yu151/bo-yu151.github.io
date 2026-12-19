@@ -6,13 +6,13 @@ export const profile = {
   headline: 'LLM agent harnesses, environments, evaluation and memory',
   greetings: [
     [['plain', "Hi, I'm "], ['keyword', 'Bo Yu'], ['plain', '.']],
-    [['plain', 'I build agents that '], ['keyword', 'listen, act and learn'], ['plain', '.']],
-    [['plain', 'How do we '], ['keyword', 'verify'], ['plain', ' an agent’s work?']],
-    [['plain', 'I look at the trace and '], ['keyword', 'what changed'], ['plain', '.']]
+    [['plain', 'I build '], ['function', 'AI agents'], ['plain', ' and use them '], ['string', 'every day'], ['plain', '.']],
+    [['plain', 'I study AI at '], ['keyword', 'Monash University'], ['plain', '.']],
+    [['plain', 'Can I '], ['function', 'step in'], ['plain', ' without '], ['string', 'starting over'], ['plain', '?']]
   ],
   intro: [
-    ['Research', 'While reproducing a blockchain tracing algorithm, I found that a small transfer below the cutoff could hide an entire downstream path. That led me to ask whether an agent could follow several leads at once.'],
-    ['Engineering', 'I build agents for desktops, games and web research. I follow a request from the first tool call to what I can verify on screen, in a match replay or in the original reporting.']
+    ['As a user', 'I work with coding agents every day. When I was deciding how to present my projects, I had an agent build three layouts for this site so I could try each one.'],
+    ['As a builder', 'I design agents around the moments when I want to step in. My desktop assistant lets me revise one task while the others keep running. In a strategy game, I can take over one squad and leave the rest to my AI teammate.']
   ],
   tags: ['Agent runtimes', 'Multimodal interaction', 'Interactive environments', 'Trajectory evaluation', 'Memory and adaptation'],
   skills: [
