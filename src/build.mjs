@@ -30,7 +30,7 @@ function page(file, title, style, body) {
   <meta property="og:type" content="profile">
   <meta property="og:url" content="${url}">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="${style}.css">
+  <link rel="stylesheet" href="${style}.css${style === 'home' ? '?v=portrait' : ''}">
   <script src="${style}.js" defer></script>${style === 'home' ? `
   <link rel="stylesheet" href="demos.css">
   <script src="demos.js" defer></script>` : ''}
