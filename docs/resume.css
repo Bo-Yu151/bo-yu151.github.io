@@ -92,6 +92,13 @@ article header {margin-bottom:4px}
   .work:nth-of-type(n+5) .points li {font-size:10.8px;line-height:1.46;padding-block:1px}
   .chips {max-width:60%}
   .chips li {font-size:9px;padding:1px 6px}
+  /* The first page holds the research experience and the lead project. */
+  .sheet > section:not(.portfolio) {margin-bottom:14px}
+  .sheet > section:not(.portfolio) h2 {margin-bottom:7px}
+  .sheet .skills li {font-size:11.6px;line-height:1.58;padding-block:2px}
+  .sheet .intern,.sheet .work:first-of-type {padding-block:10px}
+  .sheet .intern .points li,.sheet .work:first-of-type .points li {font-size:11.3px;line-height:1.58;padding-block:2.5px}
+  .sheet .work:first-of-type p {line-height:1.55;margin-bottom:6px}
   .work:nth-of-type(2),.work:nth-of-type(5) {break-before:page}
   html:lang(en) .work {padding:6px 9px;margin-bottom:8px}
   html:lang(en) .work .points li {line-height:1.42;padding-block:1px}

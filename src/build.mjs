@@ -26,7 +26,6 @@ const locales = [
   }
 ]
 const absolute = file => base + (file === 'index.html' ? '' : file)
-const version = 'classic'
 const documentIcon = `<svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
   <path d="M3 1.5h6.5L14 6v10.5H3zM9 1.5v5h5M5.5 10h6M5.5 13H11"/>
 </svg>`
@@ -43,6 +42,7 @@ function language(current, style) {
 }
 
 function page(l, style, body) {
+  const version = style === 'home' ? 'classic' : 'research'
   const file = l[style]
   const url = absolute(file)
   const title = style === 'home' ? l.heading : l.cvTitle

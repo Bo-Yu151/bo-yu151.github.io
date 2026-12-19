@@ -33,9 +33,10 @@ export const internship = {
   position: 'Research Assistant Intern · Project Lead, XBlockFlow',
   dates: 'Dec 2025 - Present',
   details: [
-    ['Tracing split transfers', 'I worked on blockchain agents, research datasets and model training, and deployed local inference with vLLM. While reproducing XBlockFlow, I found that pruning by a single transfer ratio could lose an intermediary and every subsequent hop when funds split. I proposed and led a multi-branch investigation project, from algorithm design through evaluation. I separated two questions. Can we find the path? Which accounts on it have enough evidence to warrant investigation?'],
-    ['Following up on leads', 'An LLM plans account lookups, path sampling and multi-hop traces from the case summary and seed accounts. Each round records observations and keeps a separate list of accounts reached but still unexplored. The executor merges rule-based follow-ups with the model’s suggestions, removes duplicates and validates each action. It stops when it runs out of actions, new evidence or tool calls. The trace shows whether we missed a path or reached an account and later filtered it out.'],
-    ['Account-level evaluation', 'I ran each agent five times on 22 cases derived from CryptoFlowBench and 51 from AMLGuard. I computed F1, AUROC, AUPRC and AP per case, macro-averaged within each dataset and reported the mean and standard deviation across runs. On these development sets, macro F1 rose from 0.327 to 0.427 and from 0.468 to 0.527. The multi-branch agent used more tracing calls, so these gains reflect the full system. I also replayed two selection rules on fixed candidate lists to isolate their effects. Paper submitted for review.']
+    ['Fund tracing', 'Reproduced XBlockFlow and found that a transfer below the cutoff could hide an entire chain of transactions. Proposed a multi-branch investigation agent and led its design, development and evaluation.'],
+    ['Agent design', 'Separated fund tracing from account screening. An LLM uses the latest transaction records to decide which accounts to investigate next. The agent can follow funds through a low-risk account without flagging it as suspicious.'],
+    ['Model training and deployment', 'Helped build research datasets and train models. Deployed a local inference service with vLLM.'],
+    ['Results', 'The multi-branch agent outperformed the single-path baseline at identifying suspicious accounts on both development sets. Paper submitted for review.']
   ]
 }
 
