@@ -10,9 +10,7 @@ nav {position:fixed;inset:0 0 auto;z-index:2;display:flex;justify-content:center
 nav a,nav button {display:inline-block;cursor:pointer;font-weight:500;padding:7px 0;border:none;color:#333;background:none}
 nav button {font:inherit}
 nav button:hover,nav a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.language {display:flex;align-items:center;gap:10px}
-.language span {font-weight:600;color:var(--accent)}
-.language > :first-child {border-right:1px solid var(--line);padding-block:0;padding-right:10px}
+section[id] {scroll-margin-top:74px}
 .sheet {width:210mm;max-width:100%;background:white;margin:64px auto 24px;padding:20mm 22mm;border:1px solid #ddd}
 .focus .sheet {margin-top:24px}
 header,.school {display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -43,18 +41,21 @@ article header {margin-bottom:4px}
 .work p {font-size:12px;line-height:1.65;margin-bottom:6px;color:#353535}
 .chips {display:flex;gap:4px;flex-wrap:wrap;max-width:51%;justify-content:flex-end}
 .chips li {font:500 9.5px/1.6 var(--mono);color:var(--accent);padding:1px 4px}
+@media screen {
+  .work header {display:block}
+  .work .chips {max-width:none;justify-content:flex-start;margin-top:4px}
+  .work .chips li {padding-inline:0 8px}
+}
 @media screen and (max-width:800px) {
   .sheet {margin:56px auto 20px;padding:24px 18px;border-radius:0}
-  .heading,.work header,.school {flex-direction:column}
+  .heading,.school {flex-direction:column}
   .address {display:flex;text-align:left;gap:4px 12px;flex-wrap:wrap}
   .address a {margin-left:0}
   .school {gap:2px}
-  .chips {max-width:none;justify-content:flex-start}
   .intern header {flex-wrap:wrap;gap:2px}
 }
 @media screen and (max-width:380px) {
-  nav {padding:10px;gap:8px}
-  nav {justify-content:space-evenly}
+  nav {padding:10px;gap:8px;justify-content:space-evenly}
   .school h3 span {display:block;margin:0}
 }
 @page {
@@ -62,7 +63,9 @@ article header {margin-bottom:4px}
   margin:12mm 16mm;
   @bottom-right {content:counter(page) " / " counter(pages);font:10px monospace;color:#666}
 }
+@page english {margin:11mm 12mm}
 @media print {
+  html:lang(en) .sheet {page:english}
   body {background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   nav,.download,.address .download {display:none}
   .sheet,.focus .sheet {border:none;margin:0;width:auto;padding:0;box-shadow:none;border-radius:0}
@@ -85,7 +88,8 @@ article header {margin-bottom:4px}
   .work:nth-of-type(2),.work:nth-of-type(5) {break-before:page}
   html:lang(en) .work {padding:6px 9px;margin-bottom:8px}
   html:lang(en) .work .points li {line-height:1.42;padding-block:1px}
-  html:lang(en) .work:nth-of-type(n+5) .points li {font-size:10.6px;line-height:1.37;padding-block:.8px}
+  html:lang(en) .work:nth-of-type(n+5) {padding-block:5px;margin-bottom:7px}
+  html:lang(en) .work:nth-of-type(n+5) .points li {font-size:10.6px;line-height:1.35;padding-block:.8px}
   html:lang(en) .work:nth-of-type(n+5) header {display:flex;align-items:baseline;gap:4px}
   html:lang(en) .work:nth-of-type(n+5) .chips {justify-content:flex-end;flex-shrink:0;gap:2px}
   html:lang(en) .work:nth-of-type(n+5) .chips li {padding-inline:3px;font-size:8.4px}

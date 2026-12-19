@@ -2,17 +2,24 @@ const navLinks = [...document.querySelectorAll('nav a')]
 const sections = navLinks.map(a => document.querySelector(a.hash))
 const tabs = [...document.querySelectorAll('.tabs a')]
 const panels = tabs.map(a => document.querySelector(a.hash))
-const languageLinks = document.querySelectorAll('.language a')
+const language = document.querySelector('.language')
+
+function currentSection() {
+  return sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .34)
+}
+
+language.addEventListener('submit', event => {
+  event.preventDefault()
+  const target = new URL(language.action)
+  const current = navLinks[currentSection()]?.hash
+  target.hash = current === '#projects'
+    ? tabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.hash || current
+    : current || location.hash
+  location.assign(target)
+})
 
 function markSection() {
-  const line = innerHeight * .34
-  const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= line)
-  // Scrolling to a section can leave the URL at an earlier anchor.
-  let hash = navLinks[current]?.hash || location.hash
-  if (hash === '#projects') hash = tabs[panels.findIndex(panel => !panel.hidden)]?.hash || hash
-  for (const link of languageLinks) {
-    if (link.hash !== hash) link.hash = hash
-  }
+  const current = currentSection()
   navLinks.forEach((a, i) => {
     if (i === current) a.setAttribute('aria-current', 'location')
     else a.removeAttribute('aria-current')

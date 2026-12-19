@@ -16,7 +16,7 @@ const locales = [
     tools: '简历工具', back: '返回主页', focus: '专注模式', download: '下载 PDF', skills: '核心能力'
   },
   {
-    lang: 'en', label: 'EN', data: en, home: 'en.html', resume: 'resume-en.html', pdf: 'Bo-Yu-EN.pdf',
+    lang: 'en', label: 'English', data: en, home: 'en.html', resume: 'resume-en.html', pdf: 'Bo-Yu-EN.pdf',
     heading: 'Bo Yu | AI agent research and engineering', cvTitle: 'Bo Yu | Résumé',
     description: 'Bo Yu’s research and engineering portfolio. Agent runtimes, interactive environments, evaluation and memory, including XBlockFlow at Zhejiang University.',
     navigation: 'Sections', skip: 'Skip to content', degree: 'Master of Artificial Intelligence', cv: 'View résumé',
@@ -27,13 +27,17 @@ const locales = [
 ]
 const sections = ['education', 'internship', 'projects']
 const absolute = file => base + (file === 'index.html' ? '' : file)
-const version = 'bilingual'
+const version = 'ward'
 
 function language(current, style) {
-  return `<div class="language">${locales.map(l => l === current
-    ? `<span aria-current="true">${l.label}</span>`
-    : `<a lang="${l.lang}" hreflang="${l.lang}" href="${l[style]}" aria-label="${l === locales[0] ? '切换到中文' : 'Switch to English'}">${l.label}</a>`
-  ).join('')}</div>`
+  const other = locales.find(l => l !== current)
+  return `<form class="language" action="${other[style]}">
+    <button type="submit" lang="${other.lang}">
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10h16"/>
+      </svg>${other.label}
+    </button>
+  </form>`
 }
 
 function page(l, style, body) {
@@ -56,6 +60,7 @@ function page(l, style, body) {
   <meta property="og:type" content="profile">
   <meta property="og:url" content="${url}">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="language.css?v=${version}">
   ${assets.map(name => `<link rel="stylesheet" href="${name}.css?v=${version}">
   <script src="${name}.js?v=${version}" defer></script>`).join('\n  ')}
 </head>
@@ -135,7 +140,7 @@ function home(l) {
     ${section('education', l.education, education.map(row => entry(...row)).join('\n'))}
     ${section('internship', l.internship, entry(internship.lab, internship.position, internship.dates, list(internship.details)))}
     ${section('projects', l.projects, projectMarkup)}
-    <footer><span>© ${person.year} ${person.name}</span><a href="${l.resume}">${l.cv}${more}</a>${language(l, 'home')}</footer>
+    <footer><span>© ${person.year} ${person.name}</span><a href="${l.resume}">${l.cv}${more}</a></footer>
   </main>`)
 }
 
@@ -153,7 +158,7 @@ function resume(l) {
 
   page(l, 'resume', `  <nav aria-label="${l.tools}">
     <a href="${l.home}" class="back">← ${l.back}</a>
-    <button type="button" hidden>${l.focus}</button>
+    <button class="focus-toggle" type="button" hidden>${l.focus}</button>
     ${language(l, 'resume')}
   </nav>
   <main class="sheet">
@@ -162,16 +167,16 @@ function resume(l) {
       <div class="address"><a class="download" href="output/pdf/${l.pdf}" download="${l.pdf}">${l.download}</a>
         <a href="${github}">github.com/${person.github}</a>${siteLink}</div>
     </header>
-    <section>
+    <section id="skills">
       <h2>${l.skills}</h2>
       ${list(person.skills, 'skills')}
     </section>
-    <section>
+    <section id="education">
       <h2>${l.education}</h2>
       ${education.map(([school, detail, dates]) =>
         `<div class="school"><h3>${school}<span>${detail}</span></h3><small>${dates}</small></div>`).join('\n')}
     </section>
-    <section>
+    <section id="internship">
       <h2>${l.internship}</h2>
       <article class="intern">
         <header><h3>${internship.lab}</h3><small>${internship.dates}</small></header>

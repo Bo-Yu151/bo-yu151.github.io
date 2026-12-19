@@ -1,0 +1,18 @@
+.language {margin:0;justify-self:end}
+.language button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:82px;
+  padding:8px 11px;
+  font:500 13px/1.35 system-ui,sans-serif;
+  color:inherit;
+  background:transparent;
+  border:1px solid var(--outline,var(--line));
+  border-radius:5px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.language button:hover {color:var(--green,var(--accent));border-color:currentColor;text-decoration:none}
+.language button:focus-visible {outline:2px solid currentColor;outline-offset:3px}

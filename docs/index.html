@@ -14,19 +14,26 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="home.css?v=bilingual">
-  <script src="home.js?v=bilingual" defer></script>
-  <link rel="stylesheet" href="game-address.css?v=bilingual">
-  <script src="game-address.js?v=bilingual" defer></script>
-  <link rel="stylesheet" href="demos.css?v=bilingual">
-  <script src="demos.js?v=bilingual" defer></script>
+  <link rel="stylesheet" href="language.css?v=ward">
+  <link rel="stylesheet" href="home.css?v=ward">
+  <script src="home.js?v=ward" defer></script>
+  <link rel="stylesheet" href="game-address.css?v=ward">
+  <script src="game-address.js?v=ward" defer></script>
+  <link rel="stylesheet" href="demos.css?v=ward">
+  <script src="demos.js?v=ward" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <aside>
     <div class="identity">
       <img class="avatar" src="avatar.jpg" width="80" height="80" alt="">
-      <div class="language"><span aria-current="true">中文</span><a lang="en" hreflang="en" href="en.html" aria-label="Switch to English">EN</a></div>
+      <form class="language" action="en.html">
+    <button type="submit" lang="en">
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10h16"/>
+      </svg>English
+    </button>
+  </form>
       <h1>于博 <span lang="en">Bo Yu</span></h1>
       <p>人工智能硕士<br>莫纳什大学</p>
     </div>
@@ -166,11 +173,12 @@
     <div class="project-content">
       <div class="row">
         <h3><a href="resume.html#word-auction">接龙拍卖场 <span>LLM 估价与在线多人对局系统</span></a></h3>
-        <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul>
+        <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Security Agent</li><li>ModelGuard</li></ul>
       </div>
-      <p>将 DeepSeek 估价接入词语接龙的回合计分，支持单人、同屏与 2 至 8 人线上好友房。围绕模型调用耗时、网络重试与服务重启，统一管理出词裁定、回合推进和推理预算。</p>
+      <p>玩家用上一个词的尾音接出新拍品，由 DeepSeek 估价，按累计总价决出胜负。支持单人、同屏与 2 至 8 人线上好友房。内置 WARD（词鉴）安全智能体，协助排查异常估价和服务告警。</p>
       <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
       <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
+<li><strong>WARD 安全智能体</strong> “墙纸”和“壁纸”曾被分别估为 50 和 100。WARD 在同类拍品中查找同义词，按价差筛选后交给模型复核，调价由人工确认。在 667 件拍品的离线测试中，细化同义判断标准后，候选词对从 227 对降至 23 对。WARD 还监测登录失败、请求限流和结算写入异常。维护者追问“第二条告警恢复了吗”时，系统按原列表定位事件，再用最新记录核实状态。</li>
 <li><strong>提交幂等与结算一致性</strong> 针对网络抖动造成的重复出词，将提交 ID、座位和对局版本关联。重复请求返回原裁定，同一 ID 更换词语或操作类型时拒绝处理。对局结束后以 gameId 标识结算记录，玩家档案遇到已计入的对局时跳过更新，避免重试导致战绩重复累计。</li>
 <li><strong>断线重连与中断恢复</strong> 服务端用私有快照保存房间、座位、规则、提交回执和结算状态。重连时先查询服务端进度，已完成的估价沿用原结果。重启前仍在推理的请求恢复为可重试失败，旧 ID 保留失败回执，用户以新 ID 再次出词，避免不确定的模型结果被计分。</li>
 <li><strong>推理调用与成本归属</strong> 在模型请求入口实现 ModelGuard，统一检查并发上限、有限等待队列、分钟速率和每日 Token 预留量。复用词库与估价缓存，多房间同时等待同一词的估价时只向发起对局归集一次调用。按局记录实际 Token、耗时和缓存命中，用于回查推理开销。</li></ul>
@@ -190,7 +198,7 @@
     </div>
   </article>
   </section>
-    <footer><span>© 2026 于博</span><a href="resume.html">查看简历<span aria-hidden="true"> ↗</span></a><div class="language"><span aria-current="true">中文</span><a lang="en" hreflang="en" href="en.html" aria-label="Switch to English">EN</a></div></footer>
+    <footer><span>© 2026 于博</span><a href="resume.html">查看简历<span aria-hidden="true"> ↗</span></a></footer>
   </main>
 </body>
 </html>

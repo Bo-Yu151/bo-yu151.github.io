@@ -14,19 +14,26 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://bo-yu151.github.io/en.html">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="home.css?v=bilingual">
-  <script src="home.js?v=bilingual" defer></script>
-  <link rel="stylesheet" href="game-address.css?v=bilingual">
-  <script src="game-address.js?v=bilingual" defer></script>
-  <link rel="stylesheet" href="demos.css?v=bilingual">
-  <script src="demos.js?v=bilingual" defer></script>
+  <link rel="stylesheet" href="language.css?v=ward">
+  <link rel="stylesheet" href="home.css?v=ward">
+  <script src="home.js?v=ward" defer></script>
+  <link rel="stylesheet" href="game-address.css?v=ward">
+  <script src="game-address.js?v=ward" defer></script>
+  <link rel="stylesheet" href="demos.css?v=ward">
+  <script src="demos.js?v=ward" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside>
     <div class="identity">
       <img class="avatar" src="avatar.jpg" width="80" height="80" alt="">
-      <div class="language"><a lang="zh-CN" hreflang="zh-CN" href="index.html" aria-label="切换到中文">中文</a><span aria-current="true">EN</span></div>
+      <form class="language" action="index.html">
+    <button type="submit" lang="zh-CN">
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10h16"/>
+      </svg>中文
+    </button>
+  </form>
       <h1>Bo Yu</h1>
       <p>Master of Artificial Intelligence<br>Monash University</p>
     </div>
@@ -166,14 +173,15 @@
     <div class="project-content">
       <div class="row">
         <h3><a href="resume-en.html#word-auction">Word Auction <span>Multiplayer word chains with AI pricing</span></a></h3>
-        <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Idempotency</li><li>Inference Budget</li></ul>
+        <ul class="chips"><li>LLM Judge</li><li>Multiplayer</li><li>Security Agent</li><li>ModelGuard</li></ul>
       </div>
-      <p>DeepSeek assigns a price to each item in a word chain. Players can play solo, share a screen or join private rooms for two to eight. I designed scoring and turn progression around inference delays, retries and server restarts.</p>
+      <p>Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.</p>
       <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">Copy URL</button><small role="status">Paste this URL into your address bar to play Word Auction.</small></div>
-      <ul class="points"><li><strong>Checking valuations</strong> The model returns a structured item, category and in-game reference price. For banned words, I check the ruling against the matched term and the current rule set. Missing or contradictory fields leave the request in a failed state, keeping invalid prices out of the score.</li>
-<li><strong>Preventing duplicates</strong> Each submission ID is tied to a seat and game revision. Retries return the original ruling. Reusing an ID for a different word or action fails. Final results are keyed by game ID so a repeated settlement cannot count twice in a player’s record.</li>
-<li><strong>Recovering a room</strong> Private snapshots retain rooms, seats, rules, receipts and settlement status. Reconnecting clients check server progress and reuse completed valuations. Requests interrupted mid-inference keep a failure receipt under the old ID. Players retry with a new ID to avoid scoring an uncertain result.</li>
-<li><strong>Inference costs</strong> ModelGuard enforces concurrency, queue length, per-minute limits and a daily token reserve. A dictionary and price cache let rooms waiting for the same word share one call, charged to the initiating match. Each game records actual tokens, latency and cache hits.</li></ul>
+      <ul class="points"><li><strong>Checking valuations</strong> I validate the item, category and price, then check banned words against the rules for that match. Incomplete or contradictory responses never enter the score.</li>
+<li><strong>WARD security agent</strong> Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. Refining the criteria cut candidate pairs from 227 to 23 in an offline test on 667 items. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.</li>
+<li><strong>Preventing duplicates</strong> I bind submissions to a seat and game revision. Retries return the original ruling. Changing the word or action requires a new ID. Results count once per game ID.</li>
+<li><strong>Recovering a room</strong> Snapshots preserve seats, rules, receipts and results. After reconnecting, players keep completed valuations. An interrupted call keeps its failure receipt and requires a fresh submission ID.</li>
+<li><strong>Inference costs</strong> ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.</li></ul>
     </div>
   </article>
 <article class="project" id="muse">
@@ -190,7 +198,7 @@
     </div>
   </article>
   </section>
-    <footer><span>© 2026 Bo Yu</span><a href="resume-en.html">View résumé<span aria-hidden="true"> ↗</span></a><div class="language"><a lang="zh-CN" hreflang="zh-CN" href="index.html" aria-label="切换到中文">中文</a><span aria-current="true">EN</span></div></footer>
+    <footer><span>© 2026 Bo Yu</span><a href="resume-en.html">View résumé<span aria-hidden="true"> ↗</span></a></footer>
   </main>
 </body>
 </html>

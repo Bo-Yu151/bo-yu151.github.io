@@ -105,12 +105,13 @@ const copy = {
   },
   'word-auction': {
     name: 'Word Auction', title: 'Multiplayer word chains with AI pricing',
-    summary: 'DeepSeek assigns a price to each item in a word chain. Players can play solo, share a screen or join private rooms for two to eight. I designed scoring and turn progression around inference delays, retries and server restarts.',
+    summary: 'Players link items by sound and compete for the highest total valuation from DeepSeek. The game supports solo play, shared screens and private rooms for two to eight. I built WARD to monitor pricing and service alerts.',
     details: [
-      ['Checking valuations', 'The model returns a structured item, category and in-game reference price. For banned words, I check the ruling against the matched term and the current rule set. Missing or contradictory fields leave the request in a failed state, keeping invalid prices out of the score.'],
-      ['Preventing duplicates', 'Each submission ID is tied to a seat and game revision. Retries return the original ruling. Reusing an ID for a different word or action fails. Final results are keyed by game ID so a repeated settlement cannot count twice in a player’s record.'],
-      ['Recovering a room', 'Private snapshots retain rooms, seats, rules, receipts and settlement status. Reconnecting clients check server progress and reuse completed valuations. Requests interrupted mid-inference keep a failure receipt under the old ID. Players retry with a new ID to avoid scoring an uncertain result.'],
-      ['Inference costs', 'ModelGuard enforces concurrency, queue length, per-minute limits and a daily token reserve. A dictionary and price cache let rooms waiting for the same word share one call, charged to the initiating match. Each game records actual tokens, latency and cache hits.']
+      ['Checking valuations', 'I validate the item, category and price, then check banned words against the rules for that match. Incomplete or contradictory responses never enter the score.'],
+      ['WARD security agent', 'Two words for wallpaper received prices of 50 and 100. WARD finds synonyms and flags price gaps for model review. A human approves any price change. Refining the criteria cut candidate pairs from 227 to 23 in an offline test on 667 items. WARD also tracks login failures, rate limits and failed settlements. Asked “Has the second alert cleared?”, it checks the original event against the latest records.'],
+      ['Preventing duplicates', 'I bind submissions to a seat and game revision. Retries return the original ruling. Changing the word or action requires a new ID. Results count once per game ID.'],
+      ['Recovering a room', 'Snapshots preserve seats, rules, receipts and results. After reconnecting, players keep completed valuations. An interrupted call keeps its failure receipt and requires a fresh submission ID.'],
+      ['Inference costs', 'ModelGuard caps concurrency, queue length, call rate and daily tokens. Rooms share cached prices. I attribute each shared call to the match that initiated it. I log tokens, latency and cache hits per match.']
     ]
   },
   muse: {
