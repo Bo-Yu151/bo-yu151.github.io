@@ -67,6 +67,7 @@
 .demo-gallery {grid-template-columns:repeat(6,1fr)}
 .demo-gallery button {grid-column:span 2}
 .demo-gallery button:nth-child(n+4) {grid-column:span 3}
+#ward .demo-gallery button {grid-column:span 2}
 .demo-modes {display:flex;gap:20px;border-bottom:1px solid #ffffff13;padding-bottom:1px;margin-bottom:3px}
 .demo-modes button,.demo-modes button[aria-pressed] {border:none;background:none;border-radius:0;padding:0}
 .demo-modes button[aria-pressed=true] {box-shadow:0 2px var(--green)}

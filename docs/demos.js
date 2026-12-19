@@ -1,6 +1,11 @@
 (() => {
   const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh
-  const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext + (name.startsWith('muse') ? '?v=conversation' : '')
+  function asset(name, ext = 'webp') {
+    const path = 'media/' + name + '.' + ext
+    if (name.startsWith('ward-')) return path + '?v=ward-ui'
+    if (name.startsWith('muse')) return path + '?v=conversation'
+    return path
+  }
 
   function node(tag, className, text) {
     const el = document.createElement(tag)
@@ -162,10 +167,11 @@
   ], t('从一个问题到一份卷宗', 'From question to dossier'), t('界面实拍 · 5 个视图', '5 screenshots · Chinese interface'))
 
   gallery('ward', [
+    [t('值班首页', 'Overview'), 'ward-home', t('词鉴值班室列出需要复核的肠粉和核电站', 'WARD lists two entries for review, rice noodle rolls and a nuclear power plant'), t('“肠粉”多次被拒，“核电站”却按空厂房计价。词鉴把这两条记录列在首页，点开就能查原因。', 'The game repeatedly rejected “rice noodle rolls” and priced a nuclear power plant as an empty factory. WARD flags both entries for review.')],
     [t('查报价', 'Price'), 'ward-lookup', t('词鉴查出核电站按空厂房计价', 'WARD traces a power plant valuation to the price of an empty factory building'), t('“核电站怎么只值 50 万？”示例词库把它归到了厂房。词鉴调出原始记录，发现这个报价只算一间空厂房，没算土地和设备。', 'Why only 500,000 for a nuclear power plant? WARD traces the quote to an empty factory building. The sample price excludes land and equipment.')],
     [t('追问影响', 'Impact'), 'ward-effect', t('词鉴列出与核电站共用价格的词条', 'Entries that share the factory price'), t('接着问“改了会影响谁？”词鉴沿用上一个问题里的核电站，找出共用价格的厂房、汽车工厂和纺织厂。', '“What else would change?” WARD remembers the power plant and lists three entries sharing that price, including a car factory and a textile mill.')],
-    [t('人工决定', 'Decision'), 'ward-note', t('查看核电站的人工审核记录', 'Reviewing the saved decision for the power plant'), t('维护者决定给核电站单独建词条。下次查词时能看到这条决定，游戏里的原价仍然保留，等待审核发布。', 'A reviewer proposes a separate entry for the plant. WARD can retrieve that note on the next visit. The game price stays unchanged pending review.')],
-    [t('服务告警', 'Alert'), 'ward-health', t('示例请求触发服务端错误告警', 'A burst of simulated server errors triggers a service alert'), t('模拟一段时间内多次请求失败，查看词鉴记录的错误、响应时间和待恢复的结算。', 'A simulated burst of failed requests triggers an alert. The panel shows errors, response times and any matches awaiting settlement.')],
+    [t('人工决定', 'Decision'), 'ward-note', t('在词鉴的人工决定表单中填写核电站的处理意见', 'Recording a review decision for the power plant'), t('维护者在「人工决定」里写下“为核电站单独建词条，保留其他厂房的价格”。保存后可以查回这条意见，游戏里的报价保持不变。', 'A reviewer proposes a separate entry for the plant. WARD can retrieve that note on the next visit. The game price stays unchanged pending review.')],
+    [t('安全巡检', 'Monitoring'), 'ward-health', t('词鉴的站外巡检结果和站内服务错误告警', 'External checks and a server error alert in WARD'), t('这次本地演练中，首页和健康接口都能访问，游戏服务却接连报错。词鉴把站外巡检结果和站内告警放在一起，方便对照。', 'In this local simulation, the home page and health endpoint respond while the game logs a burst of errors. WARD shows both sets of observations together.')],
     [t('恢复记录', 'Recovery'), 'ward-timeline', t('同一告警的触发和解除记录', 'Timeline of the same alert opening and clearing'), t('“今天网站告警有什么变化？”词鉴列出触发和解除的时间。解除说明当前已不满足告警条件，根因还要继续查。', '“What changed today?” WARD shows when the alert opened and cleared. The current error rate has fallen below the threshold. The cause still needs investigation.')]
   ], t('词鉴值班室', 'Inside WARD'), t('本地界面实拍 · 示例数据', 'Local build · Sample data'))
 
