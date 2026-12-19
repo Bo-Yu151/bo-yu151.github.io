@@ -32,8 +32,8 @@ function page(file, title, style, body) {
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="${style}.css${style === 'home' ? '?v=portrait' : ''}">
   <script src="${style}.js" defer></script>${style === 'home' ? `
-  <link rel="stylesheet" href="demos.css">
-  <script src="demos.js" defer></script>` : ''}
+  <link rel="stylesheet" href="demos.css?v=vinyl">
+  <script src="demos.js?v=vinyl" defer></script>` : ''}
 </head>
 <body>
 ${body}

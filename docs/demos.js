@@ -1,5 +1,5 @@
 (() => {
-  const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext
+  const asset = (name, ext = 'webp') => 'media/' + name + '.' + ext + (name === 'muse' ? '?v=vinyl' : '')
 
   function node(tag, className, text) {
     const el = document.createElement(tag)
@@ -60,17 +60,19 @@
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
   document.body.append(dialog)
 
+  function expandImage(src, description) {
+    zoom.src = src
+    zoom.alt = caption.textContent = description
+    fit()
+    dialog.showModal()
+  }
+
   function still(stage, name, description) {
     const image = node('img')
     image.src = asset(name)
     image.alt = description
     image.loading = 'lazy'
-    const open = button('', () => {
-      zoom.src = image.src
-      zoom.alt = caption.textContent = description
-      fit()
-      dialog.showModal()
-    }, 'demo-still')
+    const open = button('', () => expandImage(image.src, description), 'demo-still')
     open.setAttribute('aria-label', '放大查看' + description)
     open.append(image, node('span', 'demo-expand', '放大 ↗'))
     stage.replaceChildren(open)
@@ -157,13 +159,34 @@
   ], '从一个问题到一份卷宗', '界面实拍 · 5 个视图')
 
   function muse() {
-    const demo = mount('muse', 'Muse 场景录屏')
-    const scenes = ['深海鲸歌', '落日磁带店', '樱花邮局', '像素口袋', '午夜放映室',
-      '星轨采样站', '潮汐瓶信', '软盘工作站', '林间八音盒', '云端电台', '棱镜光盘']
-    const chapters = scenes.map((name, i) => [i * 122 / 24, name])
-    const list = watch(demo.stage, 'muse', 'Muse 的 11 个三维播放场景，静音录屏', chapters)
-    demo.controls.append(node('div', 'demo-meta', '场景录屏 · 56 秒 · 无声'),
-      node('h4', '', '选一个场景播放'), list)
+    const {stage, controls} = mount('muse', 'Muse 黑胶点唱机使用演示')
+    const chapters = [
+      [0, '选择歌单', '打开歌单，选中「黄昏散步」，点击「播放整个清单」，把六首歌加入播放队列。'],
+      [6, '取碟落针', '唱片环转到《落日航线》，机械臂取出唱片、翻转并放上转盘。唱针落下后，小臂接着整理后面的唱片。'],
+      [15.8, '播放换碟', '拖动进度条，再点下一首。曲目切到《微光》，机械臂收回上一张唱片，换上新碟。']
+    ]
+    const description = node('div', 'demo-copy')
+    const list = watch(stage, 'muse', 'Muse 黑胶点唱机，从选择歌单到机械臂换碟，静音录屏',
+      chapters, i => { description.textContent = chapters[i][2] })
+    const shots = node('div', 'muse-shots')
+    for (const [name, label, alt] of [
+      ['muse-playlist', '歌单', '「黄昏散步」歌单与曲目列表'],
+      ['muse-pickup', '取碟', '机械臂从唱片环取出《落日航线》']
+    ]) {
+      const image = node('img')
+      image.loading = 'lazy'
+      image.alt = ''
+      image.src = asset(name)
+      const open = button('', () => {
+        stage.querySelector('video')?.pause()
+        expandImage(image.src, alt)
+      })
+      open.setAttribute('aria-label', '放大查看' + label)
+      open.append(image, node('span', '', label + ' ↗'))
+      shots.append(open)
+    }
+    controls.append(node('div', 'demo-meta', '操作录屏 · 26 秒 · 静音 · 示例曲库'),
+      node('h4', '', '从歌单到唱盘'), list, description, shots)
   }
   muse()
 

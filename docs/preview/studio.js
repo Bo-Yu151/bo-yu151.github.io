@@ -17,12 +17,12 @@ const exhibits = {
     ]
   },
   muse: {
-    title: 'Muse', sub: '听得懂追加要求的音乐播放器', link: '浏览全部 11 个场景',
-    text: '先说「放点适合晚上写代码的歌」，再补一句「慢一点，别放现场版」。Muse 会保留前面的偏好，在你的收藏里重新选歌。',
+    title: 'Muse', sub: '从歌单到唱盘', link: '查看歌单、取碟细节与项目介绍',
+    text: '在「黄昏散步」里按下播放，唱片环转到第一首。机械臂取碟、翻面、落针，小臂把接下来的歌排好。试着跳到换碟那一段，看它怎样收回旧唱片、送上下一张。录屏使用示例曲库。',
     reels: [
-      ['深海鲸歌', 'muse', '深海鲸歌及后续场景', '00:56', 0],
-      ['午夜放映室', 'muse', '从午夜放映室开始播放', '00:56', 4 * 122 / 24],
-      ['云端电台', 'muse', '从云端电台开始播放', '00:56', 9 * 122 / 24]
+      ['选择歌单', 'muse', '在黑胶点唱机里选择「黄昏散步」歌单', '00:26', 0],
+      ['取碟落针', 'muse', '机械臂取出唱片并放上转盘', '00:26', 6],
+      ['播放换碟', 'muse', '拖动播放进度，再切换到下一张唱片', '00:26', 15.8]
     ]
   },
   'word-auction': {
@@ -75,12 +75,12 @@ function select(key) {
     pause()
     mark(choices, i)
     const [label, file, description, duration, offset = 0] = reels[i]
-    const asset = '../media/' + file
+    const asset = ext => '../media/' + file + ext + (file === 'muse' ? '?v=vinyl' : '')
     get('medium').textContent = '0' + (index + 1) + ' / 04　' + (duration ? '录屏' : '界面实拍')
     get('duration').textContent = duration ? duration + ' · 静音' : '0' + (i+1) + ' / 0' + reels.length
     const cover = document.createElement(duration ? 'button' : 'a')
     const img = new Image()
-    img.src = asset + '.webp'
+    img.src = asset('.webp')
     img.alt = description
     cover.append(img)
     if (duration) {
@@ -92,8 +92,13 @@ function select(key) {
         video.playsInline = video.controls = true
         video.setAttribute('aria-label', description)
         video.poster = img.src
-        video.src = asset + '.mp4'
+        video.src = asset('.mp4')
         video.currentTime = offset
+        if (reels.every(reel => reel[1] === file)) {
+          video.addEventListener('timeupdate', () => {
+            mark(choices, reels.findLastIndex(reel => video.currentTime >= (reel[4] || 0)))
+          })
+        }
         screenArea.replaceChildren(video)
         if (!direct) video.focus({preventScroll:true})
         video.play().catch(error => {
