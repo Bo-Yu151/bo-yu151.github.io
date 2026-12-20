@@ -127,7 +127,7 @@ Holmes 目前可以围绕人物、事件、金融等主题开展多阶段调查�
         ['保留人工决定', '维护者可以写下处理理由，之后按词条查回近期的审核决定。对话只能查询，保存备注也不会改变游戏里的价格。正式改价仍需人工审核和发布。']
       ]
     },
-    playUrl: 'https://holmesagent.com/',
+    playUrl: 'https://bidaword.com/',
     stack: ['LLM Judge', 'Multiplayer', 'Security Agent', 'ModelGuard'],
     summary: '玩家用上一个词的尾音接出新拍品，由 DeepSeek 估价，按累计总价决出胜负。支持单人、同屏与 2 至 8 人线上好友房。我还为游戏开发了安全智能体「词鉴」，负责巡查估价和服务异常。',
     details: [

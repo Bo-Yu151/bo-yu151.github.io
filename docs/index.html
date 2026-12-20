@@ -197,7 +197,7 @@
       </div>
       <div id="auction-game">
         <p>玩家用上一个词的尾音接出新拍品，由 DeepSeek 估价，按累计总价决出胜负。支持单人、同屏与 2 至 8 人线上好友房。我还为游戏开发了安全智能体「词鉴」，负责巡查估价和服务异常。</p>
-        <div class="game-address"><code>https://holmesagent.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
+        <div class="game-address"><code>https://bidaword.com/</code><button hidden type="button">复制网址</button><small role="status">复制到浏览器地址栏，打开《挥金如土》。</small></div>
         <ul class="points"><li><strong>模型裁定与规则校验</strong> 约束估价模型按物品、类别和游戏内参考价返回结构化结果。涉及本局禁词时，额外核对裁定与命中词是否一致、返回词是否属于本局规则集。对字段缺失或相互矛盾的响应保留失败状态，避免异常估价直接进入回合计分。</li>
 <li><strong>提交幂等与结算一致性</strong> 针对网络抖动造成的重复出词，将提交 ID、座位和对局版本关联。重复请求返回原裁定，同一 ID 更换词语或操作类型时拒绝处理。对局结束后以 gameId 标识结算记录，玩家档案遇到已计入的对局时跳过更新，避免重试导致战绩重复累计。</li>
 <li><strong>断线重连与中断恢复</strong> 服务端用私有快照保存房间、座位、规则、提交回执和结算状态。重连时先查询服务端进度，已完成的估价沿用原结果。重启前仍在推理的请求恢复为可重试失败，旧 ID 保留失败回执，用户以新 ID 再次出词，避免不确定的模型结果被计分。</li>
