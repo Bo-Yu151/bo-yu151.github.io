@@ -62,8 +62,8 @@ const copy = {
     ]
   },
   shepherd: {
-    name: 'Shepherd', title: 'A real-time strategy teammate you can coach',
-    summary: 'I built Shepherd, an AI teammate for Red Alert 2, using RA2WEB and Chrono Divide. Players can describe a strategy by text or voice, refine it on a visual tactics board and test it in accelerated simulations. They can also give orders during a match. If the current rules cannot handle an order, Shepherd writes a script and uses test feedback to fix errors before loading it into the match. It then uses the post-match replay to assess the strategy and suggest improvements.',
+    name: 'Shepherd', title: 'An AI teammate for real-time strategy and tactical simulation',
+    summary: 'I built Shepherd, an AI teammate for Red Alert 2, with RA2WEB and Chrono Divide. Players can describe a strategy by text or voice, map it out on a tactics board and test it in accelerated simulations. During a match, Shepherd revises and runs tactical scripts as the battle changes or players give new orders to build, move or attack. Afterward, it uses the replay to review key decisions and assess the strategy.',
     details: [
       ['Compiling instructions', '“Once the barracks are ready, train two dogs and scout in different directions” specifies a trigger, production order, count and division of work. I check each change to the tactics board against the original instruction. Executable rules yield a short summary of the opening, attack and defense. The preview highlights each step as it happens.'],
       ['Writing and revising scripts', 'One order was to send the three tanks closest to an approaching enemy to defend the base. The first script sent none. Shepherd used feedback from isolated QuickJS tests to revise and retest the code. In a live match, the revised script dispatched three tanks and released them once the threat passed.'],
@@ -73,8 +73,12 @@ const copy = {
     ]
   },
   holmes: {
-    name: 'Holmes', title: 'Detective Cat · AI research and evidence workspace',
-    summary: 'I wanted a research agent that could point to evidence as it spoke and let readers ask about what they saw. Detective Cat investigates people, events and markets in stages. As it narrates a briefing, the view moves between a relationship map and a timeline, highlighting cards in sync with the captions.',
+    name: 'Holmes', title: 'Detective Cat · AI research and interactive visual briefings',
+    summary: `I built Holmes to explore how an AI agent could combine visuals, text and speech and let people ask questions about what they see.
+
+Holmes researches people, events and financial topics in stages. It presents the findings in narrated briefings, moving the camera to the evidence as it speaks. Viewers can click any card to ask a follow-up question.
+
+A structured script drives reusable components that lay out cards, guide the camera and sync captions with speech. Holmes can cover a new topic without regenerating the page or animation code.`,
     details: [
       ['Reusable scenes', 'The model returns a JSON storyboard linking each passage to a card. I built reusable components for layout, camera movement and highlights, saving the tokens it would take to generate page and animation code for every brief.'],
       ['Follow-up questions', 'During a briefing on Steve Jobs, select Steve Wozniak’s card and ask “What’s the source for that?” Excerpts and links appear beside the card. If the dossier lacks an answer, readers can start a new search with the selected person and question.'],
@@ -126,8 +130,8 @@ const copy = {
     ]
   },
   muse: {
-    name: 'Muse', title: 'A voice-controlled 3D record player',
-    summary: 'I built an AI plug-in for Muse that takes requests in multiple languages by text or in Mandarin by voice. Listeners can ask for “Huo Li Quan Kai,” name an artist like Leehom Wang or simply say “I’m exhausted” for a relaxing playlist. Muse also chats and explains music theory. The agent sends the queue to a 3D turntable that changes records automatically.',
+    name: 'Muse', title: 'AI music selection and a 3D record player',
+    summary: 'I built Muse to explore how AI could turn an everyday remark into music that fits the moment. The plug-in lets listeners describe what they want to hear in any language. They can request a track like “Huo Li Quan Kai,” ask for Leehom Wang or simply say “I’m exhausted.” Muse picks up on their mood and builds a playlist around it. It can also chat and explain the basics of music theory. Once the music is chosen, the agent sends the queue to the 3D record player, which automatically retrieves and changes records.',
     details: [
       ['Conversation context', 'Muse uses the recent conversation, current track and active filters to tell a new request from a refinement. Follow-ups update only the preferences mentioned. Pause and resume run locally.'],
       ['Recognizing versions', 'I combined NetEase Cloud Music playlists, Bilibili favorites and local audio under shared track IDs. Cached artist, genre and style tags support retrieval. Separating originals, covers, live takes, clips and tutorials helps preserve the requested recording and filter out unrelated videos.'],

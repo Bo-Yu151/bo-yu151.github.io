@@ -101,8 +101,12 @@ function projectTitle(p) {
   return p.title ? p.name + ' — ' + p.title : p.name
 }
 
+function paragraphs(text) {
+  return text.split('\n\n').map(part => `<p>${part}</p>`).join('\n      ')
+}
+
 function projectBody(p, l) {
-  if (!p.ward) return `<p>${p.summary}</p>
+  if (!p.ward) return `${paragraphs(p.summary)}
       ${list(p.details)}`
   const { ward } = p
   return `<div class="auction-tabs" aria-label="${ward.sections}">
@@ -184,7 +188,7 @@ function resume(l) {
   function printProject(p) {
     return `<article class="work" id="${p.id}">
       <header><h3><a href="${homeUrl}#${p.id}">${projectTitle(p)}</a></h3>${chips(p.stack)}</header>
-      <p>${p.summary}</p>
+      ${paragraphs(p.summary)}
       ${list(p.details)}
     </article>`
   }
