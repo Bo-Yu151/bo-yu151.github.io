@@ -106,7 +106,7 @@ function paragraphs(text) {
 }
 
 function projectBody(p, l) {
-  if (!p.ward) return `${paragraphs(p.summary)}
+  if (!p.ward) return `${paragraphs(p.homeSummary ?? p.summary)}
       ${list(p.details)}`
   const { ward } = p
   return `<div class="auction-tabs" aria-label="${ward.sections}">

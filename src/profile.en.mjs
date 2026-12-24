@@ -89,6 +89,7 @@ A structured script drives reusable components that lay out cards, guide the cam
   },
   'subconscious-ai': {
     name: 'Subconscious AI', tab: 'Memory', title: 'How agents recover after a loss',
+    homeSummary: 'Once bitten, twice shy. After one devastating raid, will an AI defend against every opening that looks familiar? Between games, I let the agent “dream” by comparing the defeat with similar openings that ended safely. Can it learn to spot a real raid without jumping at every false alarm?',
     summary: 'After one disastrous raid, an agent may defend heavily in every similar opening. I tested whether gating memories during play and revising them afterward could reduce false alarms and help the agent recover.',
     details: [
       ['Memory gating', 'Changes in state value and prediction error determine how strongly an experience affects the agent. I temporarily isolate high-impact memories and retrieve similar states by cosine similarity. Separate switches control access to the memory and the warning or action limit triggered by a learned rule.'],
